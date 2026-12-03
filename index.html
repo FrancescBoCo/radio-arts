@@ -1,0 +1,2564 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio Arts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* Disseny: Radix Themes (accent indigo, grisos slate, radi medium, escala 100%).
+   Els valors de color són els oficials de Radix Colors; la taula de so (SVG) conserva el seu estil de maquinari. */
+:root {
+  --font: system-ui, -apple-system, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+  --font-hw: 'Lexend', system-ui, sans-serif;
+  --lcd: 'VT323', ui-monospace, monospace;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 40px; --space-8: 48px; --space-9: 64px;
+  --radius-1: 3px; --radius-2: 4px; --radius-3: 6px; --radius-4: 8px; --radius-5: 12px; --radius-6: 16px;
+  --font-size-1: 12px; --font-size-2: 14px; --font-size-3: 16px; --font-size-4: 18px; --font-size-5: 20px; --font-size-6: 24px; --font-size-7: 28px; --font-size-8: 35px;
+  --line-height-1: 16px; --line-height-2: 20px; --line-height-3: 24px; --line-height-4: 26px; --line-height-5: 28px; --line-height-6: 30px; --line-height-7: 36px; --line-height-8: 40px;
+  --gray-1:#fcfcfd; --gray-2:#f9f9fb; --gray-3:#f0f0f3; --gray-4:#e8e8ec; --gray-5:#e0e1e6; --gray-6:#d9d9e0; --gray-7:#cdced6; --gray-8:#b9bbc6; --gray-9:#8b8d98; --gray-10:#80838d; --gray-11:#60646c; --gray-12:#1c2024;
+  --accent-1:#fdfdfe; --accent-2:#f7f9ff; --accent-3:#edf2fe; --accent-4:#e1e9ff; --accent-5:#d2deff; --accent-6:#c1d0ff; --accent-7:#abbdf9; --accent-8:#8da4ef; --accent-9:#3e63dd; --accent-10:#3358d4; --accent-11:#3a5bc7; --accent-12:#1f2d5c;
+  --green-3:#e6f6eb; --green-11:#218358; --amber-3:#fff7c2; --amber-11:#ab6400; --red-3:#feebec; --red-9:#e5484d; --red-11:#ce2c31;
+  --accent-contrast:#fff; --color-background:var(--gray-1); --color-panel-solid:#fff;
+  --shadow-5: 0 0 0 1px rgba(0,0,0,.06), 0 12px 32px -16px rgba(0,0,0,.28), 0 12px 60px rgba(0,0,0,.12);
+  /* noms de l'app, assignats als tokens Radix */
+  --bg: var(--gray-2); --surface: var(--color-panel-solid); --ink: var(--gray-12); --muted: var(--gray-11); --line: var(--gray-6);
+  --accent: var(--accent-9); --stage: var(--gray-3);
+  --ok: var(--green-11); --okbg: var(--green-3); --warn: var(--amber-11); --warnbg: var(--amber-3); --err: var(--red-11); --errbg: var(--red-3); --info: var(--accent-11); --infobg: var(--accent-3);
+  color-scheme: only light;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--font-size-3)/var(--line-height-3) var(--font); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, h5 { text-wrap: balance; margin: 0; font-weight: 700; letter-spacing: -.005em; }
+p { margin: 0; }
+button, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent-9); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.muted { color: var(--muted); } .sm { font-size: .875rem; }
+
+/* Capçalera */
+.top { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); align-items: center; justify-content: space-between; padding: var(--space-3) var(--space-5); background: var(--color-panel-solid); border-bottom: 1px solid var(--gray-6); }
+.brand { display: flex; align-items: center; gap: var(--space-3); }
+.brand h1 { font-size: var(--font-size-5); line-height: var(--line-height-5); }
+.brand .logo-h1 { display: flex; align-items: flex-start; gap: var(--space-2); font-size: 42px; line-height: 1; }
+.logo-h1 span { margin-top: 2px; }
+.logo-h1 img { height: 62px; width: auto; display: block; }
+.brand p { font-size: var(--font-size-2); line-height: var(--line-height-2); color: var(--gray-11); }
+.nav { display: flex; gap: var(--space-1); }
+.nav a { display: inline-flex; align-items: center; gap: var(--space-2); height: 40px; padding: 0 var(--space-4); border-radius: var(--radius-4); color: var(--gray-12); text-decoration: none; font-weight: 500; font-size: var(--font-size-3); }
+.nav a:hover { background: var(--gray-3); }
+.nav a b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: var(--radius-2); background: var(--gray-4); color: var(--gray-12); font-size: var(--font-size-1); }
+.nav a[aria-current="page"] { background: var(--accent-3); color: var(--accent-11); }
+.nav a[aria-current="page"] b { background: var(--accent-9); color: var(--accent-contrast); }
+
+main { max-width: 1320px; margin: 0 auto; padding: var(--space-5) var(--space-5) var(--space-9); }
+.card { background: var(--surface); border: 1px solid var(--gray-6); border-radius: var(--radius-4); padding: var(--space-5); }
+/* Botons Radix: sòlid (principal), soft (secundari), mida 3 (40 px) i mida 2 (.sm, 32 px) */
+.btn-primary, .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: 40px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-4); font-weight: 500; font-size: var(--font-size-3); line-height: 1; }
+.btn-primary { background: var(--accent-9); color: var(--accent-contrast); }
+.btn-primary:hover { background: var(--accent-10); }
+.btn-ghost { background: var(--accent-3); color: var(--accent-11); }
+.btn-ghost:hover { background: var(--accent-4); }
+.btn-primary.sm, .btn-ghost.sm { height: 32px; padding: 0 var(--space-3); border-radius: var(--radius-3); font-size: var(--font-size-2); }
+
+/* Planificador */
+.ask-wrap { max-width: 1100px; display: grid; gap: 16px; }
+.ask-wrap h2 { font-size: 2rem; line-height: 1.15; }
+.lead { color: var(--muted); font-size: 1.05rem; max-width: 62ch; }
+.ask { display: grid; gap: 10px; }
+.ask label { font-weight: 600; font-size: .9rem; }
+textarea { width: 100%; border: 1px solid var(--line); border-radius: var(--radius-3); padding: 12px 14px; background: var(--bg); resize: vertical; line-height: 1.5; }
+.ask-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ex-l { color: var(--muted); font-size: .875rem; margin-left: 6px; }
+.chip-b { border: 0; background: var(--gray-3); height: 32px; border-radius: var(--radius-2); padding: 6px 12px; font-size: .84rem; }
+.chip-b:hover { border-color: var(--accent-11); color: var(--accent-11); }
+.understood { font-size: .9rem; min-height: 1.5em; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chip-u { background: var(--infobg); color: var(--info); border-radius: var(--radius-2); padding: 2px 10px; font-weight: 500; font-size: .84rem; }
+.tune summary { cursor: pointer; font-weight: 600; }
+.tune-grid { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: flex-start; margin-top: 14px; }
+.stp { display: grid; gap: 6px; }
+.stp-l { font-size: .84rem; color: var(--muted); font-weight: 500; }
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: var(--radius-3); overflow: hidden; }
+.stepper button { width: 40px; height: 40px; border: 0; background: var(--bg); font-size: 1.2rem; }
+.stepper button:hover { background: var(--line); }
+.stepper output { min-width: 44px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.togs { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; min-width: 280px; }
+.tog { min-height: 40px; border: 1px solid var(--gray-7); background: var(--color-panel-solid); border-radius: var(--radius-2); padding: 8px 14px; font-size: .9rem; }
+.tog[aria-pressed="true"] { background: var(--accent-9); border-color: var(--accent-9); color: var(--accent-contrast); }
+.sub { font-size: 1rem; margin-top: 20px; }
+.mic-list { display: grid; gap: 8px; margin-top: 10px; }
+.mic-row { display: grid; grid-template-columns: 22px minmax(150px, 1fr) minmax(150px, 220px) 150px; gap: 10px; align-items: center; }
+.mic-row select { border: 1px solid var(--line); border-radius: var(--radius-2); padding: 8px 10px; background: var(--bg); }
+.mr-n small { display: block; color: var(--muted); font-size: .78rem; }
+.sw { display: inline-block; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--ink); vertical-align: -3px; margin-right: 8px; }
+.mic-row .sw { margin: 0; }
+.sw.dark { background: #2a2d33; }
+@media (max-width: 700px) { .mic-row { grid-template-columns: 22px 1fr; } .mic-row select { grid-column: 2; } }
+
+.plan-result { display: grid; gap: 16px; margin-top: 28px; max-width: 1100px; }
+.res-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.res-head h2 { font-size: 1.5rem; }
+.res-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.card h3 { font-size: 1.05rem; margin-bottom: 10px; }
+.diagram-card { padding: 14px; }
+.diagram { width: 100%; height: auto; display: block; }
+.dg-box { fill: var(--stage); stroke: var(--ink); stroke-width: 3; }
+.dg-title { font: 600 30px var(--font); fill: var(--ink); }
+.dg-d { font: 600 19px var(--font); fill: var(--ink); }
+.dg-s { font: 400 15px var(--font); fill: var(--muted); }
+.dg-m { font: 400 12.5px var(--font); fill: var(--muted); }
+.dg-j { font: 500 14px var(--font); fill: var(--muted); }
+.dg-jack { fill: var(--surface); stroke: var(--muted); stroke-width: 3; }
+.dg-jack.used { stroke-width: 6; }
+.dg-ico { fill: var(--surface); stroke: var(--ink); stroke-width: 3; }
+.dg-line { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.dg-line.big { stroke-width: 5; }
+.dg-edge { fill: none; stroke: var(--ink); opacity: .22; stroke-width: 14; stroke-linecap: round; }
+.dg-cab { fill: none; stroke-width: 8; stroke-linecap: round; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 22px; list-style: none; margin: 10px 4px 2px; padding: 0; font-size: .9rem; }
+.legend small { color: var(--muted); }
+.notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.notes li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: start; padding: 10px 12px; border-radius: var(--radius-3); background: var(--infobg); }
+.notes li.warn { background: var(--warnbg); }
+.notes .mk { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-weight: 700; font-size: .78rem; background: var(--info); color: var(--surface); }
+.notes li.warn .mk { background: var(--warn); }
+.steps { margin: 0; padding-left: 1.3rem; display: grid; gap: 14px; }
+.steps > li::marker { font-weight: 700; color: var(--accent-11); }
+.steps ul { margin: 6px 0 0; padding-left: 1.1rem; display: grid; gap: 4px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; font-size: .92rem; }
+.kv dt { font-weight: 600; } .kv dd { margin: 0; color: var(--muted); }
+.mat { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px; }
+
+.scenarios { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--space-4); }
+.scn { display: grid; grid-template-rows: auto 1fr; padding: 0; overflow: hidden; text-align: left; background: var(--surface); border: 1px solid var(--gray-6); border-radius: var(--radius-4); }
+.scn:hover { border-color: var(--accent-8); }
+.scn-img svg { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--gray-6); }
+.scn-txt { display: grid; gap: var(--space-1); padding: var(--space-3) var(--space-4) var(--space-4); }
+.scn-txt b { font-size: var(--font-size-4); line-height: var(--line-height-4); font-weight: 700; }
+.scn-txt span { color: var(--gray-11); font-size: var(--font-size-2); line-height: var(--line-height-2); }
+.scn[aria-pressed="true"] { border-color: var(--accent-9); box-shadow: inset 0 0 0 1px var(--accent-9); background: var(--accent-2); }
+.scn[aria-pressed="true"] .scn-txt b { color: var(--accent-11); }
+
+/* Manual */
+.mbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+.pill { border: 1px solid currentColor; border-radius: var(--radius-2); padding: 6px 14px; font-weight: 600; font-size: .9rem; background: var(--surface); }
+.pill.ok { color: var(--ok); background: var(--okbg); } .pill.warn { color: var(--warn); background: var(--warnbg); }
+.pill.err { color: var(--err); background: var(--errbg); } .pill.info { color: var(--info); background: var(--infobg); }
+.status-line { color: var(--muted); font-size: .92rem; }
+.actbar { display: grid; gap: var(--space-3); margin-bottom: var(--space-4); }
+.actbar .qa { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.actbar .fault { max-width: 760px; }
+.manual-note { margin-top: var(--space-1); color: var(--gray-11); font-size: var(--font-size-2); line-height: var(--line-height-2); }
+.mgrid { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 20px; align-items: start; }
+.console-wrap { overflow-x: auto; border-radius: var(--radius-4); background: var(--stage); border: 1px solid var(--line); padding: 6px; }
+.console { min-width: 680px; }
+.side { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-4); }
+.ptabs { display: flex; position: sticky; top: 0; background: var(--surface); border-bottom: 1px solid var(--line); z-index: 2; }
+.ptab { flex: 1; border: 0; background: none; padding: 12px 6px; font-size: .84rem; font-weight: 500; color: var(--muted); border-bottom: 2px solid transparent; }
+.ptab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent-9); font-weight: 600; }
+.badge:not(:empty) { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: var(--radius-2); background: var(--red-9); color: #fff; font-size: .72rem; line-height: 18px; text-align: center; }
+.pp { padding: 16px; display: grid; gap: 12px; align-content: start; }
+.pp[hidden] { display: none; }
+.pp h3 { font-size: 1.15rem; }
+.readout { background: var(--infobg); color: var(--info); border-radius: var(--radius-2); padding: 6px 10px; font-weight: 600; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.blk h4 { font-size: .74rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 3px; }
+.blk.scope { background: var(--accent-2); border: 1px solid var(--accent-6); border-radius: var(--radius-3); padding: var(--space-3); display: grid; gap: var(--space-2); }
+.blk.scope h4 { color: var(--accent-11); margin: 0; }
+.blk.radio { border-left: 4px solid var(--accent); padding-left: 12px; }
+.info-empty { display: grid; gap: 10px; color: var(--muted); }
+.info-empty h3 { color: var(--ink); }
+.qa { display: flex; flex-wrap: wrap; gap: 6px; }
+.gh { font-size: .74rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-top: 6px; }
+.jr { display: grid; grid-template-columns: 1fr minmax(120px, 1.1fr) auto; gap: 8px; align-items: center; font-size: .85rem; }
+.jr select { border: 1px solid var(--line); border-radius: var(--radius-2); padding: 5px 6px; background: var(--bg); font-size: .82rem; min-width: 0; }
+.talk { display: inline-flex; gap: 5px; align-items: center; font-size: .8rem; }
+.fault { background: var(--warnbg); color: var(--warn); border-radius: var(--radius-3); padding: 10px 12px; font-size: .9rem; display: grid; gap: 6px; }
+.fault.good { background: var(--okbg); color: var(--ok); }
+.solution { font-weight: 600; }
+
+.dg { border: 1px solid var(--line); border-radius: var(--radius-4); overflow: hidden; }
+.dg header { display: flex; gap: 8px; align-items: center; padding: 8px 12px; background: var(--bg); }
+.dg.err header { background: var(--errbg); } .dg.warn header { background: var(--warnbg); } .dg.ok header { background: var(--okbg); }
+.dg h5 { font-size: .9rem; }
+.dg ul { list-style: none; margin: 0; padding: 4px 12px 10px; display: grid; gap: 8px; }
+.dg li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; font-size: .88rem; padding-top: 6px; }
+.ic { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: .72rem; font-weight: 700; background: var(--line); color: var(--ink); }
+.ic.err { background: var(--err); color: var(--surface); } .ic.warn { background: var(--warn); color: var(--surface); }
+.ic.ok { background: var(--ok); color: var(--surface); } .ic.info { background: var(--info); color: var(--surface); }
+.fix { color: var(--muted); margin-top: 2px; }
+.where { margin-top: 4px; border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius-2); padding: 2px 10px; font-size: .78rem; font-weight: 500; }
+.where:hover { border-color: var(--accent-11); color: var(--accent-11); }
+.lesson { text-align: left; display: grid; gap: 2px; border: 1px solid var(--line); background: var(--bg); border-radius: var(--radius-4); padding: 12px 14px; }
+.lesson:hover { border-color: var(--accent); }
+.lesson span { color: var(--muted); font-size: .84rem; }
+.lsteps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.lsteps li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; padding: 8px 10px; border-radius: var(--radius-3); font-size: .9rem; }
+.lsteps li.cur { background: var(--infobg); outline: 2px solid var(--info); }
+.lsteps li.done { color: var(--muted); }
+.lsteps li.done > div:first-of-type { text-decoration: line-through; text-decoration-color: var(--line); }
+.lact { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+
+.jmenu { position: fixed; z-index: 20; background: var(--surface); border: 0; border-radius: var(--radius-4); padding: 6px; box-shadow: var(--shadow-5); display: grid; gap: 2px; min-width: 220px; }
+.jmenu[hidden], .tip[hidden] { display: none; }
+.jm-t { padding: 6px 10px; font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.jmenu button { border: 0; background: none; text-align: left; padding: 8px 10px; border-radius: var(--radius-2); }
+.jmenu button:hover, .jmenu button:focus-visible { background: var(--infobg); }
+.jmenu button.cur { font-weight: 700; }
+.jmenu .rm { color: var(--err); }
+.tip { position: fixed; z-index: 30; background: var(--gray-12); color: var(--gray-1); padding: 4px 9px; border-radius: var(--radius-2); font-size: .8rem; pointer-events: none; font-variant-numeric: tabular-nums; max-width: 340px; }
+
+/* Taula (SVG) */
+#l8 { --font: var(--font-hw); width: 100%; height: auto; display: block; user-select: none; -webkit-user-select: none; touch-action: none; }
+#l8 .ctl { cursor: pointer; outline: none; }
+#l8 .knob, #l8 .fader, #l8 .enc { cursor: grab; }
+#l8 .hit { fill: rgba(0, 0, 0, .001); }
+.hw-body { fill: #1a1b1e; } .hw-top { fill: #46474b; } .hw-low { fill: #37383c; } .hw-bar { fill: #cfd2d8; } .hw-blue { fill: #2d40c4; } .hw-under { fill: #232428; stroke: #3a3c41; stroke-width: 2; }
+.lb { fill: #d6d9df; font: 500 21px var(--font); }
+.lb.sm { font-size: 19px; } .lb.xxs { font-size: 13px; }
+.lb.xs { font-size: 16px; } .lb.bright { fill: #fff; } .lb.ch { font-size: 27px; font-weight: 600; }
+.bar { fill: #1a1c20; font: 600 20px var(--font); letter-spacing: .08em; }
+.brand-t, text.brand { fill: #9aa0ab; font: 600 30px var(--font); letter-spacing: .1em; }
+.bt-base { fill: #2a2b2e; stroke: #62646a; stroke-width: 2; }
+.ctl:hover .bt-base { stroke: #fff; }
+.bt-led { opacity: .2; }
+.bt-led.amber { fill: #ffa51f; } .bt-led.red { fill: #ff3a2e; } .bt-led.blue { fill: #6e9cff; } .bt-led.white { fill: #ffffff; }
+.btn[data-s] .bt-led { opacity: 1; filter: drop-shadow(0 0 7px currentColor); }
+.btn[data-s="green"] .bt-led { fill: #35e06a; }
+.btn[data-s="blinkr"] .bt-led { animation: blk .8s steps(2) infinite; fill: #ff3a2e; }
+.btn[data-s="blinkg"] .bt-led { animation: blk .8s steps(2) infinite; fill: #35e06a; }
+.btn[data-s="red"] .bt-led.amber { fill: #ff3a2e; }
+.led { fill: #35373b; stroke: #1b1c1f; stroke-width: 2; }
+.led[data-s] { fill: #ffa51f; filter: drop-shadow(0 0 6px #ffa51f); }
+.led[data-s="blink"] { animation: blk .7s steps(2) infinite; }
+@keyframes blk { 50% { opacity: .15; } }
+.sig-led { fill: #3a3c40; stroke: #1b1c1f; stroke-width: 2; }
+.sig[data-s="g"] .sig-led { fill: #35e06a; filter: drop-shadow(0 0 6px #35e06a); }
+.sig[data-s="r"] .sig-led { fill: #ff3a2e; filter: drop-shadow(0 0 6px #ff3a2e); }
+.mt { fill: #2a2b2e; }
+.mt.on.grn { fill: #35e06a; } .mt.on.amb { fill: #ffa51f; } .mt.on.red { fill: #ff3a2e; }
+.kn-body { fill: #222326; stroke: #7a7d84; stroke-width: 3; }
+.ctl:hover .kn-body { stroke: #fff; }
+.kn-tick { stroke: #c9a23a; stroke-width: 3; stroke-linecap: round; }
+.kn-ptr line { stroke: #fff; stroke-width: 6; stroke-linecap: round; }
+.kn-hub { fill: #0e0f11; }
+.kn-hub.hub-blue { fill: #2f50ff; } .kn-hub.hub-red { fill: #e5322d; } .kn-hub.hub-green { fill: #2fd56a; }
+.fd-track { fill: #0c0d0f; } .fd-tick { stroke: #868a91; stroke-width: 2; }
+.fd-cap rect:first-child { fill: #8d9097; stroke: #1e1f23; stroke-width: 3; }
+.fd-cap.red rect:first-child { fill: #d93a31; } .fd-cap.blue rect:first-child { fill: #3b50d8; }
+.fd-line { fill: #eceef2; }
+.fd-mark { fill: #ffa51f; display: none; }
+.jk-out { fill: #0c0c0e; stroke: #7a7d84; stroke-width: 3; }
+.jk-in { fill: #050506; } .jk-hole { fill: #2a2b2e; stroke: #6b6e74; stroke-width: 2; } .jk-pin { fill: #9aa0a8; } .jk-sil { fill: #c4c7cd; }
+.jk-ring { fill: none; stroke: transparent; stroke-width: 7; }
+.jack.plugged .jk-ring { stroke: var(--ring, #fff); }
+.ctl:hover .jk-out { stroke: #fff; }
+.sw-slot { fill: #0e0f11; stroke: #7a7d84; stroke-width: 2; } .sw-lever { fill: #dfe2e7; }
+.pw-slot { fill: #0e0f11; stroke: #7a7d84; stroke-width: 2; } .pw-lever { fill: #9aa0ab; transition: x .12s; }
+.power[data-s] .pw-lever { fill: #35e06a; }
+.usb-port, .sd-slot { fill: #0c0c0e; stroke: #7a7d84; stroke-width: 3; }
+.jack.plugged .usb-port, .jack.plugged .sd-slot { stroke: #35e06a; }
+.sd-card { fill: #2358d6; }
+.lcd-bg { fill: #dfe6da; stroke: #0b0c0e; stroke-width: 5; }
+.lcd-t { font: 400 26px var(--lcd); fill: #12160f; white-space: pre; }
+.enc-body { fill: #17181b; stroke: #7a7d84; stroke-width: 3; } .enc-ptr line { stroke: #fff; stroke-width: 6; stroke-linecap: round; }
+.chip rect { fill: #101216; stroke-width: 4; } .chip text { fill: #fff; font: 600 23px var(--font); }
+.cab { fill: none; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.cab-edge { fill: none; stroke: rgba(255, 255, 255, .35); stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; }
+.halo { fill: none; stroke: #ffa51f; stroke-width: 7; pointer-events: none; }
+.halo.pulse { animation: hp .65s ease-in-out 4; }
+.halo.guide { stroke: #31d6ff; animation: hg 1.3s ease-in-out infinite; }
+.halo.sel { stroke: #3e63dd; stroke-width: 6; }
+.halo.focus { stroke: #fff; stroke-dasharray: 14 8; }
+@keyframes hp { 50% { stroke-width: 14; opacity: .5; } }
+@keyframes hg { 50% { stroke-width: 12; opacity: .6; } }
+@media (prefers-reduced-motion: reduce) { .halo, .btn[data-s] .bt-led, .led[data-s] { animation: none !important; } }
+
+@media (max-width: 1060px) {
+  .mgrid { grid-template-columns: 1fr; }
+  .side { position: static; max-height: none; }
+}
+.fault .btn-ghost { justify-self: start; }
+
+.lopts { border: 0; padding: 0; margin: var(--space-3) 0; display: grid; gap: var(--space-2); }
+.lopts legend { font-weight: 700; margin-bottom: var(--space-2); padding: 0; }
+.lopt { display: grid; gap: 2px; text-align: left; padding: var(--space-3); border: 1px solid var(--gray-7); border-radius: var(--radius-3); background: var(--color-panel-solid); }
+.lopt b { font-weight: 700; }
+.lopt span { color: var(--gray-11); font-size: var(--font-size-2); line-height: var(--line-height-2); }
+.lopt:hover { border-color: var(--accent-8); }
+.lopt[aria-pressed="true"] { border-color: var(--accent-9); box-shadow: inset 0 0 0 1px var(--accent-9); background: var(--accent-2); }
+.lopt[aria-pressed="true"] b { color: var(--accent-11); }
+
+.title-row { display: flex; align-items: flex-start; flex-wrap: wrap; gap: var(--space-2); }
+.proj-w { margin-top: var(--space-2); font-size: var(--font-size-5); line-height: var(--line-height-5); font-weight: 500; color: var(--gray-11); }
+.proj-bar { margin: var(--space-2) var(--space-1) 0 0; font-size: var(--font-size-5); line-height: var(--line-height-5); color: var(--gray-8); }
+.info-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; margin: var(--space-1) 0 0 var(--space-2); padding: 0; border: 0; border-radius: 50%; background: var(--accent-3); color: var(--accent-11); }
+.info-btn:hover { background: var(--accent-4); }
+.dlg { max-width: 480px; width: calc(100% - 32px); border: 0; border-radius: var(--radius-5); padding: var(--space-5); background: var(--color-panel-solid); color: var(--ink); box-shadow: var(--shadow-5); }
+.dlg::backdrop { background: rgba(0, 0, 0, .4); }
+.dlg h2 { margin: 0 0 var(--space-3); font-size: var(--font-size-6); line-height: var(--line-height-6); }
+.dlg p { margin: 0 0 var(--space-3); }
+.dlg a { color: var(--accent-11); }
+.dlg-act { display: flex; justify-content: flex-end; margin-top: var(--space-4); }
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div>
+      <div class="title-row">
+        <span class="proj-w">Projecte</span><span class="proj-bar" aria-hidden="true">|</span>
+        <h1 class="logo-h1"><span>Radio</span> <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAACcCAMAAADyHmaGAAADAFBMVEX///////784Lr+/v2jiXrLup/7vXL+/v71wnLzkAD+//7HtqrKup7q5NmiiXrykAD//v7+/vz0wnL64bnRw73Kup/+/fr6vXLSw730wnH3s1bmn0zopV76vHL64bv+///+/fz+/Pno0rD98N/oqF7r5Nr9/Pv//v/ykQD++fH+/v/q0rH+9+764Ln2y4fxs2b++fLKu5/npl398+T++/fErpX0kQH97df18vHHtqn71qX49vL2slX97tm4pZn+/f3748D86MzTx8D1wXLxs2X9/fz937n85cb6vXP8+/r969PSxb32pjT2qjz++vb6+PXw7On99Ofy7uv1oCW0oJT2qz7++vTq5Nj+9/Coj4D30JPMvaL5vmy3opj858n979z98uLs49r+9uz3r0r+9erq49n3rUT726/83LL72azRxKz1w3T70Zr71aL85MPk3dD2pTH4zZPLvKH1xXv2yIH60JbJu57zkgT64r34t177+vf2qDf0mRPFrZT6y4361KD73rX54br1oy384b318uz1xHfJua74vGf4uWL6zpL96c75v3D5xXzZzbn3sU/9/v71oSn0nBrNv6Xr5tz29O/u6eDMvbH5wnfzlAfd0875vHHjnUr1niD41ZzOv7XUyLHt597zlgzq4tX6yYj//v3IsJb6wnrx7ebi2cz86s/42aj08ev5x4T5wXPRwrnlo1XioFPGtqrPwajf1sfe1MP6v3bnpVn6xIDZzcfPtJrXy7bn4NT3zo/ur2Ll3tnx7OP4s1Pz7+nb0L3u6ebmqWPJup7Xy8LvqlHYv6XmoVDJuKzo1bjArqT3tVjqo0753LDq4M7p2sLyr1T62KbIsZvjza34u2zfxabc08Dp49/77tfirXXcuZfUwbPyq0jjq2vu1rXTxrrh2dP58ubxunbLup743rnztmzfr3vRp3nuxI/Wv6zVu5/3tVvwtGrfsoPZs4qljH2qkoXuy5/txZXQvKveo1/MtqLNq4bw7er25dO7qJ3z27fw4MStlonntH3aSMsKAAAgAElEQVR42uya70sbeR7HM0zD1wyzm3FgAnNPkiA1abDioNiloRd7IUhKS06uTa3pVbHWbmO3HjFNrmlYS6+h2y3ZbaKlKdTN2pbV6u49iMKCSrt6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" alt="Arts, Institut Escola" width="119" height="62"></h1>
+        <button class="info-btn" type="button" id="info-open" aria-haspopup="dialog" aria-label="Informació sobre el projecte" title="Informació"><svg width="20" height="20" viewBox="0 0 15 15" fill="none" aria-hidden="true"><circle cx="7.5" cy="7.5" r="6.5" stroke="currentColor" stroke-width="1.2"/><path d="M7.5 6.5v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="7.5" cy="4.5" r=".85" fill="currentColor"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Seccions">
+    <a href="#planifica"><b>1</b> Planifica</a>
+    <a href="#manual"><b>2</b> Manual interactiu</a>
+  </nav>
+</header>
+
+<main id="view-plan">
+  <section class="ask-wrap">
+    <h2>Quin tipus de programa vols fer?</h2>
+    <p class="lead">Tria el que s’assembla més al teu programa i et proposo com connectar-ho tot a la taula, amb els colors dels cables.</p>
+    <div class="scenarios" role="group" aria-label="Tipus de programa">
+      <button class="scn" type="button" data-scn="tertulia" aria-pressed="false">
+        <span class="scn-img"><svg viewBox="0 0 240 150" aria-hidden="true" focusable="false"><rect width="240" height="150" fill="#f7f9ff"/><g transform="translate(45 88) scale(1)"><circle cx="0" cy="-30" r="12" fill="#b9bbc6"/><path d="M-20 0 q0 -22 20 -22 q20 0 20 22z" fill="#3e63dd"/></g><g transform="translate(95 88) scale(1)"><circle cx="0" cy="-30" r="12" fill="#b9bbc6"/><path d="M-20 0 q0 -22 20 -22 q20 0 20 22z" fill="#8da4ef"/></g><g transform="translate(145 88) scale(1)"><circle cx="0" cy="-30" r="12" fill="#b9bbc6"/><path d="M-20 0 q0 -22 20 -22 q20 0 20 22z" fill="#3e63dd"/></g><g transform="translate(195 88) scale(1)"><circle cx="0" cy="-30" r="12" fill="#b9bbc6"/><path d="M-20 0 q0 -22 20 -22 q20 0 20 22z" fill="#8da4ef"/></g><rect x="20" y="88" width="200" height="14" rx="4" fill="#cdced6" stroke="#1c2024" stroke-width="2"/><rect x="40" y="102" width="6" height="30" fill="#8b8d98"/><rect x="194" y="102" width="6" height="30" fill="#8b8d98"/><g transform="translate(45 72)"><rect x="-1.5" y="0" width="3" height="16" fill="#1c2024"/><rect x="-5" y="-14" width="10" height="16" rx="5" fill="#f5c518" stroke="#1c2024" stroke-width="2"/></g><g transform="translate(95 72)"><rect x="-1.5" y="0" width="3" height="16" fill="#1c2024"/><rect x="-5" y="-14" width="10" height="16" rx="5" fill="#e5484d" stroke="#1c2024" stroke-width="2"/></g><g transform="translate(145 72)"><rect x="-1.5" y="0" width="3" height="16" fill="#1c2024"/><rect x="-5" y="-14" width="10" height="16" rx="5" fill="#3e63dd" stroke="#1c2024" stroke-width="2"/></g><g transform="translate(195 72)"><rect x="-1.5" y="0" width="3" height="16" fill="#1c2024"/><rect x="-5" y="-14" width="10" height="16" rx="5" fill="#8e4ec6" stroke="#1c2024" stroke-width="2"/></g></svg></span>
+        <span class="scn-txt"><b>Tertúlia</b><span>4 persones al voltant d’una taula, cadascuna amb micro i auriculars.</span></span>
+      </button>
+      <button class="scn" type="button" data-scn="entrevista" aria-pressed="false">
+        <span class="scn-img"><svg viewBox="0 0 240 150" aria-hidden="true" focusable="false"><rect width="240" height="150" fill="#f7f9ff"/><g transform="translate(60 92) scale(1)"><circle cx="0" cy="-30" r="12" fill="#b9bbc6"/><path d="M-20 0 q0 -22 20 -22 q20 0 20 22z" fill="#3e63dd"/></g><g transform="translate(180 92) scale(1)"><circle cx="0" cy="-30" r="12" fill="#b9bbc6"/><path d="M-20 0 q0 -22 20 -22 q20 0 20 22z" fill="#8da4ef"/></g><rect x="30" y="92" width="180" height="14" rx="4" fill="#cdced6" stroke="#1c2024" stroke-width="2"/><rect x="50" y="106" width="6" height="28" fill="#8b8d98"/><rect x="184" y="106" width="6" height="28" fill="#8b8d98"/><g transform="translate(96 76)"><rect x="-1.5" y="0" width="3" height="16" fill="#1c2024"/><rect x="-5" y="-14" width="10" height="16" rx="5" fill="#f5c518" stroke="#1c2024" stroke-width="2"/></g><g transform="translate(144 76)"><rect x="-1.5" y="0" width="3" height="16" fill="#1c2024"/><rect x="-5" y="-14" width="10" height="16" rx="5" fill="#e5484d" stroke="#1c2024" stroke-width="2"/></g><path d="M82 40 q8 -8 16 0 M142 40 q8 -8 16 0" fill="none" stroke="#3e63dd" stroke-width="3" stroke-linecap="round"/></svg></span>
+        <span class="scn-txt"><b>Entrevista</b><span>Presentador i convidat cara a cara, amb gravació.</span></span>
+      </button>
+      <button class="scn" type="button" data-scn="musical" aria-pressed="false">
+        <span class="scn-img"><svg viewBox="0 0 240 150" aria-hidden="true" focusable="false"><rect width="240" height="150" fill="#f7f9ff"/><rect x="20" y="104" width="200" height="10" rx="5" fill="#cdced6"/><rect x="34" y="76" width="8" height="28" rx="4" fill="#3e63dd"/><rect x="48" y="58" width="8" height="46" rx="4" fill="#8da4ef"/><rect x="62" y="68" width="8" height="36" rx="4" fill="#3e63dd"/><rect x="76" y="46" width="8" height="58" rx="4" fill="#8da4ef"/><rect x="90" y="62" width="8" height="42" rx="4" fill="#3e63dd"/><rect x="104" y="38" width="8" height="66" rx="4" fill="#8da4ef"/><rect x="118" y="56" width="8" height="48" rx="4" fill="#3e63dd"/><rect x="132" y="68" width="8" height="36" rx="4" fill="#8da4ef"/><rect x="146" y="50" width="8" height="54" rx="4" fill="#3e63dd"/><rect x="160" y="72" width="8" height="32" rx="4" fill="#8da4ef"/><rect x="174" y="60" width="8" height="44" rx="4" fill="#3e63dd"/><rect x="188" y="78" width="8" height="26" rx="4" fill="#8da4ef"/><g fill="#1c2024"><ellipse cx="100" cy="46" rx="9" ry="7" transform="rotate(-20 100 46)"/><rect x="106" y="14" width="3" height="32"/><path d="M109 14 q14 4 14 18 q-6 -8 -14 -8z"/></g><g fill="#3e63dd"><ellipse cx="160" cy="38" rx="8" ry="6" transform="rotate(-20 160 38)"/><rect x="165" y="10" width="3" height="28"/><ellipse cx="190" cy="44" rx="8" ry="6" transform="rotate(-20 190 44)"/><rect x="195" y="16" width="3" height="28"/><rect x="165" y="10" width="33" height="6"/></g><rect x="18" y="16" width="48" height="20" rx="4" fill="#e5484d"/><text x="42" y="30" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#fff" letter-spacing="1">ON AIR</text></svg></span>
+        <span class="scn-txt"><b>Directe musical</b><span>Música de l’ordinador, jingles i emissió en directe.</span></span>
+      </button>
+      <button class="scn" type="button" data-scn="presentacio" aria-pressed="false">
+        <span class="scn-img"><svg viewBox="0 0 240 150" aria-hidden="true" focusable="false"><rect width="240" height="150" fill="#f7f9ff"/><g transform="translate(14 60)"><rect width="36" height="64" rx="5" fill="#1c2024"/><circle cx="18" cy="20" r="6" fill="#60646c"/><circle cx="18" cy="44" r="11" fill="#60646c"/><circle cx="18" cy="44" r="5" fill="#1c2024"/></g><g transform="translate(190 60)"><rect width="36" height="64" rx="5" fill="#1c2024"/><circle cx="18" cy="20" r="6" fill="#60646c"/><circle cx="18" cy="44" r="11" fill="#60646c"/><circle cx="18" cy="44" r="5" fill="#1c2024"/></g><g fill="none" stroke="#3e63dd" stroke-width="3" stroke-linecap="round"><path d="M58 76 q8 8 0 16"/><path d="M66 70 q14 14 0 28"/><path d="M182 76 q-8 8 0 16"/><path d="M174 70 q-14 14 0 28"/></g><g transform="translate(120 98) scale(1)"><circle cx="0" cy="-30" r="12" fill="#b9bbc6"/><path d="M-20 0 q0 -22 20 -22 q20 0 20 22z" fill="#3e63dd"/></g><path d="M96 98 h48 l-6 36 h-36z" fill="#cdced6" stroke="#1c2024" stroke-width="2"/><g transform="translate(120 70)"><rect x="-1.5" y="0" width="3" height="16" fill="#1c2024"/><rect x="-5" y="-14" width="10" height="16" rx="5" fill="#f5c518" stroke="#1c2024" stroke-width="2"/></g></svg></span>
+        <span class="scn-txt"><b>Presentació amb altaveus</b><span>Una veu que s’escolta a la sala per megafonia.</span></span>
+      </button>
+    </div>
+    <div id="understood" class="understood" aria-live="polite"></div>
+    <details class="card tune" open>
+      <summary>Ajusta-ho a mà</summary>
+      <div class="tune-grid">
+        <div class="stp">
+          <span class="stp-l">Micros</span>
+          <div class="stepper"><button type="button" data-step="mics:-1" aria-label="Un micro menys">−</button><output id="v-mics">4</output><button type="button" data-step="mics:1" aria-label="Un micro més">+</button></div>
+        </div>
+        <div class="stp">
+          <span class="stp-l">Auriculars</span>
+          <div class="stepper"><button type="button" data-step="phones:-1" aria-label="Un auricular menys">−</button><output id="v-phones">4</output><button type="button" data-step="phones:1" aria-label="Un auricular més">+</button></div>
+        </div>
+        <div class="togs" role="group" aria-label="Què més vols connectar">
+          <button class="tog" type="button" data-tog="computer" aria-pressed="true">Ordinador (USB)</button>
+          <button class="tog" type="button" data-tog="stream" aria-pressed="false">Emissió en directe</button>
+          <button class="tog" type="button" data-tog="phone" aria-pressed="false">Convidat per telèfon</button>
+          <button class="tog" type="button" data-tog="pads" aria-pressed="false">Jingles i efectes (pads)</button>
+          <button class="tog" type="button" data-tog="music" aria-pressed="false">Música de l’ordinador</button>
+          <button class="tog" type="button" data-tog="speakers" aria-pressed="false">Altaveus</button>
+          <button class="tog" type="button" data-tog="record" aria-pressed="false">Gravar a targeta SD</button>
+        </div>
+      </div>
+      <h3 class="sub">Els teus micros</h3>
+      <p class="muted sm">A l’escola no tenim micros de condensador: deixa’ls com a dinàmics i el 48V sempre apagat.</p>
+      <div id="mic-list" class="mic-list"></div>
+    </details>
+  </section>
+  <section id="plan-result" class="plan-result" aria-live="polite"></section>
+</main>
+
+<main id="view-manual" hidden>
+  <div class="mbar">
+    <button id="status-pill" class="pill ok" type="button" aria-label="Obre la revisió">✓ Tot correcte</button>
+    <p id="status-line" class="status-line" aria-live="polite">Clica o arrossega qualsevol control. Clica un connector de la taula per endollar-hi aparells.</p>
+  </div>
+  <div id="actbar" class="actbar">
+    <div class="qa" role="group" aria-label="Accions ràpides">
+      <button class="btn-ghost sm" type="button" data-act="safe">Tot a zero</button>
+      <button class="btn-ghost sm" type="button" data-act="radio">Posició de ràdio</button>
+      <button class="btn-ghost sm" type="button" data-act="plan">Carrega el meu esquema</button>
+      <button class="btn-ghost sm" type="button" data-act="fault">Provoca una avaria</button>
+    </div>
+    <div id="fault-box" aria-live="polite"></div>
+  </div>
+  <div class="mgrid">
+    <div class="console-wrap"><div id="console" class="console"></div></div>
+    <aside id="side" class="side" aria-label="Panell d’ajuda">
+      <div class="ptabs" role="tablist">
+        <button class="ptab" role="tab" data-tab="info" aria-selected="true">Explicació</button>
+        <button class="ptab" role="tab" data-tab="diag" aria-selected="false" tabindex="-1">Revisió <span id="tab-diag-badge" class="badge"></span></button>
+        <button class="ptab" role="tab" data-tab="lessons" aria-selected="false" tabindex="-1">Lliçons</button>
+      </div>
+      <div class="pp" id="panel-info" data-p="info" role="tabpanel"></div>
+      <div class="pp" id="panel-diag" data-p="diag" role="tabpanel" hidden></div>
+      <div class="pp" id="panel-lessons" data-p="lessons" role="tabpanel" hidden></div>
+    </aside>
+  </div>
+</main>
+
+<div id="jmenu" class="jmenu" hidden role="menu"></div>
+<div id="tip" class="tip" hidden></div>
+
+<script>
+/* Dades estàtiques: colors de cable, aparells, connectors, textos del manual i lliçons */
+const CABLE = [
+  { n: 'groc',    c: '#f2c200' },
+  { n: 'vermell', c: '#e5322d' },
+  { n: 'blau',    c: '#2f7bff' },
+  { n: 'lila',    c: '#8e44d6' },
+  { n: 'verd',    c: '#20b35a' },
+  { n: 'taronja', c: '#f2811d' }
+];
+
+const MIC_MODELS = ['EM-89D', 'M04 ticDivision', 'Altre micro'];
+
+const DEV = {
+  'mic-dyn':  { name: 'Micro dinàmic',          short: 'Micro' },
+  'mic-cond': { name: 'Micro de condensador',   short: 'Micro (cond.)' },
+  'line':     { name: 'Aparell de línia',       short: 'Línia' },
+  'guitar':   { name: 'Guitarra o baix passiu', short: 'Guitarra' },
+  'phones':   { name: 'Auriculars',             short: 'Auriculars' },
+  'speakers': { name: 'Altaveu amplificat',     short: 'Altaveu' },
+  'computer': { name: 'Ordinador (USB)',        short: 'Ordinador' },
+  'adapter':  { name: 'Adaptador AD-17',        short: 'Adaptador' },
+  'phone':    { name: 'Mòbil (cable TRRS)',     short: 'Mòbil' },
+  'sdcard':   { name: 'Targeta SD',             short: 'SD' }
+};
+
+const JACKS = {
+  in1: { accept: ['mic-dyn', 'mic-cond', 'line', 'guitar'], name: 'Entrada MIC/LINE 1', ch: 1 },
+  in2: { accept: ['mic-dyn', 'mic-cond', 'line', 'guitar'], name: 'Entrada MIC/LINE 2', ch: 2 },
+  in3: { accept: ['mic-dyn', 'mic-cond', 'line'], name: 'Entrada MIC/LINE 3', ch: 3 },
+  in4: { accept: ['mic-dyn', 'mic-cond', 'line'], name: 'Entrada MIC/LINE 4', ch: 4 },
+  in5: { accept: ['mic-dyn', 'mic-cond', 'line'], name: 'Entrada MIC/LINE 5', ch: 5 },
+  in6: { accept: ['mic-dyn', 'mic-cond', 'line'], name: 'Entrada MIC/LINE 6', ch: 6 },
+  line7: { accept: ['line'], name: 'Entrada LINE 7', ch: 7 },
+  line8: { accept: ['line'], name: 'Entrada LINE 8', ch: 8 },
+  sp:    { accept: ['phone'], name: 'Connector de mòbil (TRRS)' },
+  xlrL:  { accept: ['speakers'], name: 'MASTER OUT XLR L' },
+  xlrR:  { accept: ['speakers'], name: 'MASTER OUT XLR R' },
+  phM:   { accept: ['phones'], name: 'MASTER OUT PHONES' },
+  phA:   { accept: ['phones'], name: 'MONITOR OUT PHONES A' },
+  phB:   { accept: ['phones'], name: 'MONITOR OUT PHONES B' },
+  phC:   { accept: ['phones'], name: 'MONITOR OUT PHONES C' },
+  usb:   { accept: ['adapter', 'computer'], name: 'Port micro USB' },
+  sd:    { accept: ['sdcard'], name: 'Ranura de targeta SD' }
+};
+
+const FX_TYPES = [
+  { n: 'Hall 1',  p: ['TONE', 'DECAY'],     d: 'Reverberació de sala gran, brillant' },
+  { n: 'Hall 2',  p: ['TONE', 'DECAY'],     d: 'Reverberació de sala gran amb reflexions inicials llargues' },
+  { n: 'Room',    p: ['TONE', 'DECAY'],     d: 'Reverberació de sala petita, densa' },
+  { n: 'Plate',   p: ['TONE', 'DECAY'],     d: 'Simulació de reverberació de placa' },
+  { n: 'Delay',   p: ['TIME', 'FEEDBACK'],  d: 'Eco digital clar' },
+  { n: 'Chorus',  p: ['TONE', 'RATE'],      d: 'Chorus estèreo ample' },
+  { n: 'Vocal 1', p: ['TIME', 'DECAY'],     d: 'Eco + reverberació de placa, per a balades' },
+  { n: 'Vocal 2', p: ['TIME', 'DECAY'],     d: 'Eco + reverberació de sala, per a rock' }
+];
+
+/* Etiquetes dels 8 botons de funció segons el mode */
+const FN_LABELS = {
+  MIXER:    ['MASTER', 'MIX A', 'MIX B', 'MIX C', 'MIX COPY', 'MIX PASTE', 'AUDIO I/F', 'SOUND PAD'],
+  EFFECT:   ['Hall 1', 'Hall 2', 'Room', 'Plate', 'Delay', 'Chorus', 'Vocal 1', 'Vocal 2'],
+  SCENE:    ['1', '2', '3', '4', '5', '6', '7', 'RESET'],
+  RECORDER: ['REW', 'FF', 'TEMPO', 'SETTING', 'STOP', 'PLAY', 'REC', 'OVERDUB']
+};
+
+/* Textos del manual interactiu. Cada entrada és un objecte o una funció(param). */
+const R = (s, p) => String(s).replace(/\{i\}/g, p);
+const INFO = {
+  power: {
+    t: 'Interruptor POWER',
+    what: 'Engega i apaga la taula. En apagar-la, la mescla es desa al projecte de la targeta SD.',
+    how: 'Ordre segur per engegar: 1) altaveus apagats, 2) GAIN i faders al mínim, 3) connecta els aparells, 4) POWER a ON, 5) engega els altaveus. Per apagar: baixa el volum dels altaveus, apaga’ls i després POWER a OFF. Si no la toques durant 10 hores, s’apaga sola.',
+    radio: 'Engega la taula abans d’obrir cap micro i apaga-la en acabar el programa.'
+  },
+  usb: {
+    t: 'Port micro USB (part inferior)',
+    what: 'Serveix per alimentar la taula amb l’adaptador AD-17 (o una bateria externa) i per connectar-la a l’ordinador. Amb l’ordinador funciona com una targeta de so de 12 entrades i 4 sortides.',
+    how: 'Amb l’adaptador, la taula té corrent. Amb l’ordinador per USB, el programa de ràdio o l’emissió en directe pot rebre el so de la taula i enviar-hi música pels canals 7 i 8.',
+    radio: 'A l’ordinador, tria “ZOOM L-8” com a dispositiu d’àudio d’entrada i sortida. A Windows cal instal·lar abans el controlador de ZOOM.'
+  },
+  sd: {
+    t: 'Targeta SD',
+    what: 'Hi desa les gravacions (en projectes) i la configuració. Cal una targeta de classe 10 o superior.',
+    how: 'Posa-la i treu-la sempre amb la taula apagada, per no perdre dades. Sense targeta no es pot gravar ni reproduir.',
+    radio: 'Per gravar el programa, posa-hi una targeta formatejada abans d’engegar.'
+  },
+  battery: {
+    t: 'Piles AA',
+    what: 'La taula també pot funcionar amb 4 piles AA, útil per gravar fora de l’aula.',
+    how: 'Fes servir un sol tipus de piles alhora (alcalines, NiMH o liti).',
+    radio: 'A l’estudi, és millor l’adaptador de corrent.'
+  },
+  jack: (p) => {
+    const j = JACKS[p];
+    const base = { t: j.name, what: '', how: '', radio: 'Clica el connector per endollar-hi o treure’n un aparell.' };
+    if (/^in/.test(p)) {
+      base.what = 'Connector combinat (XLR o jack 6,3 mm) amb preamplificador de micro. Serveix per a micros, teclats i guitarres.';
+      base.how = 'Un micro amb cable XLR s’endolla aquí. Després ajusta el GAIN del canal ' + j.ch + '.';
+      base.radio = 'Micro ' + j.ch + ' → entrada ' + j.ch + ' amb el cable XLR de color ' + CABLE[j.ch - 1].n + '.';
+    } else if (/^line/.test(p)) {
+      base.what = 'Entrada de línia del canal ' + j.ch + ' (jack 6,3 mm sense balancejar). Per a teclats i reproductors d’àudio.';
+      base.how = 'Aquests canals no tenen GAIN: el volum es regula a l’aparell connectat. Cal triar LINE amb el botó INPUT SEL. El LINE del canal 7 i el mòbil del canal 8 no es poden usar alhora.';
+    } else if (p === 'sp') {
+      base.what = 'Connector de mòbil: entra per al canal 8 i torna al mòbil la mescla sense la veu del convidat (mix-minus), perquè no senti ecos.';
+      base.how = 'Cal un cable mini jack de 4 contactes (TRRS). Amb un cable estèreo normal el so entra, però no torna al mòbil. Tria “mòbil” amb INPUT SEL del canal 8.';
+      base.radio = 'Ideal per a un convidat que truca per telèfon.';
+    } else if (/^xlr/.test(p)) {
+      base.what = 'Sortida principal balancejada amb connector XLR. Dona el senyal després del fader MASTER.';
+      base.how = 'Connecta-hi un amplificador o altaveus amplificats. L i R són l’esquerra i la dreta.';
+      base.radio = 'Si els altaveus són a la mateixa sala que els micros, silencia’ls quan parlis per evitar el xiulet (acoblament).';
+    } else if (p === 'phM') {
+      base.what = 'Sortida d’auriculars que repeteix la mescla principal (igual que MASTER OUT).';
+      base.how = 'El volum es regula amb el botó d’aquesta sortida. No té selector: sempre surt la mescla MASTER.';
+      base.radio = 'Auricular 1 de l’esquema.';
+    } else if (/^ph/.test(p)) {
+      base.what = 'Sortida d’auriculars independent. Surt la mescla MASTER o la mescla pròpia MIX ' + p.slice(2) + ', segons el selector.';
+      base.how = 'El botó controla el volum i el selector tria entre MASTER i MIX ' + p.slice(2) + '.';
+      base.radio = 'Auricular ' + ({ A: 2, B: 3, C: 4 }[p.slice(2)]) + ' de l’esquema.';
+    } else if (p === 'usb' || p === 'sd') { /* gestionat a part */ }
+    return base;
+  },
+  p48: {
+    t: 'Interruptor 48V (alimentació fantasma)',
+    what: 'Envia +48 V a les entrades MIC/LINE 1–6. Els micros de condensador en necessiten per funcionar.',
+    how: 'A Arts no tenim micros de condensador, així que ha de quedar sempre apagat: comprova que la llum no estigui encesa. Només s’activaria amb un micro de condensador, i afecta les sis entrades alhora.',
+    radio: 'Cada vegada que engeguis la taula, comprova que el 48V estigui apagat.'
+  },
+  hiz: {
+    t: 'Hi-Z del canal {i}',
+    what: 'Canvia la impedància d’entrada per a guitarres i baixos passius (només canals 1 i 2).',
+    how: 'Activa’l només amb una guitarra o baix passius connectats amb jack. Amb un micro no s’ha d’activar.',
+    radio: 'A la ràdio ha de quedar apagat.'
+  },
+  pad26: {
+    t: '−26dB del canal {i}',
+    what: 'Redueix 26 dB el senyal d’entrada dels canals 3 a 6. Serveix per a aparells de nivell de línia.',
+    how: 'Activa’l quan connectes un teclat o un reproductor. Amb micros, deixa’l apagat o sonaran molt fluix.',
+    radio: 'Amb micros de veu ha de quedar apagat.'
+  },
+  gain: {
+    t: 'GAIN del canal {i}',
+    what: 'Ajusta quant s’amplifica el senyal del micro. Va de +10 a +54 dB (amb Hi-Z: −3 a +41; amb −26dB: −16 a +28).',
+    how: 'Parla fort, com faràs al programa, i puja el GAIN fins que el LED SIG es posi verd. Si es posa vermell, baixa’l.',
+    radio: 'Cada presentador ha de parlar mentre algú ajusta el seu GAIN. Un volum baix es corregeix aquí, no amb el fader.'
+  },
+  sig: {
+    t: 'LED SIG del canal {i}',
+    what: 'Mostra el nivell del senyal després del GAIN. Verd: entre −48 i −3 dBFS. Vermell: a prop de saturar.',
+    how: 'Ha de tornar-se verd quan parles i no ha de posar-se mai vermell.',
+    radio: 'Si el LED no s’encén, no arriba senyal: mira cable, 48V i GAIN.'
+  },
+  sel: {
+    t: 'SEL del canal {i}',
+    what: 'Tria el canal que vols retocar amb la zona CHANNEL STRIP (EFX, PAN, LOW CUT i equalitzador).',
+    how: 'Prem-lo perquè s’il·lumini i toca els botons de la zona blava. Els canals amb el SEL encès reben el canvi.',
+    radio: 'Primer tria el canal i després ajusta’n el to.'
+  },
+  rec: {
+    t: 'REC/PLAY del canal {i}',
+    what: 'Decideix si el canal es grava a la SD o si reprodueix una gravació.',
+    how: 'Apagat: entra el so del connector. Vermell: el canal es gravarà. Verd: reprodueix un fitxer gravat i el connector queda desactivat. Cada pulsació canvia l’estat.',
+    radio: 'Si un micro no sona i aquest botó és verd, és per això. Per al programa normal, deixa’l apagat o en vermell si graves.'
+  },
+  mute: {
+    t: 'MUTE del canal {i}',
+    what: 'Silencia el canal. Llum encesa vol dir silenciat. No afecta la gravació a la SD.',
+    how: 'Prem-lo per silenciar el micro i torna’l a prémer per recuperar-lo.',
+    radio: 'Útil per tallar un micro quan algú no parla. Si no se sent, comprova que no estigui encès.'
+  },
+  fader: {
+    t: 'Fader del canal {i}',
+    what: 'Regula el volum del canal a la mescla, de −∞ a +10 dB. La posició 0 és el nivell neutre.',
+    how: 'Arrossega’l amunt per pujar i avall per baixar. La mescla depèn del botó seleccionat (MASTER o MIX A–C): cada una té els seus propis nivells.',
+    radio: 'Ajusta el GAIN per al nivell correcte i fes servir el fader per balancejar les veus.'
+  },
+  insel: {
+    t: 'INPUT SEL del canal {i}',
+    what: 'Tria la font del canal. Canal 7: LINE → USB 1-2 → SOUND PAD 1-3. Canal 8: LINE → mòbil → USB 3-4 → SOUND PAD 4-6.',
+    how: 'Cada pulsació canvia la font i s’il·lumina el LED corresponent.',
+    radio: 'Per a jingles, tria SOUND PAD. Per a una trucada, tria mòbil al canal 8. Per a música de l’ordinador, tria USB.'
+  },
+  snd: {
+    t: 'SOUND PAD {i}',
+    what: 'Reprodueix un so (jingle, sintonia, efecte) desat en un fitxer WAV. Els pads 1–3 entren pel canal 7 i els 4–6 pel canal 8.',
+    how: 'Cal que INPUT SEL del canal corresponent estigui en SOUND PAD. Prem-lo per reproduir el so i ajusta’l amb el fader del canal.',
+    radio: 'Perfecte per a la sintonia d’entrada i els efectes del programa.'
+  },
+  efx: {
+    t: 'Botó EFX (enviament d’efecte)',
+    what: 'Decideix quanta senyal del canal seleccionat s’envia a l’efecte, de −∞ a +10 dB.',
+    how: 'Selecciona un canal amb SEL i gira el botó. Per escoltar l’efecte, el fader EFX RTN ha de ser amunt i el seu MUTE apagat.',
+    radio: 'Una mica de reverberació dona “cos” a la veu. Amb poc n’hi ha prou.'
+  },
+  pan: {
+    t: 'Botó PAN',
+    what: 'Situa el canal a l’esquerra o a la dreta de la mescla estèreo. Als canals 7 i 8 equilibra el volum esquerra i dreta.',
+    how: 'Al centre, el so surt igual pels dos costats.',
+    radio: 'Per a una conversa, pots obrir una mica les veus (un a cada costat).'
+  },
+  lowcut: {
+    t: 'LOW CUT',
+    what: 'Filtre que retalla els greus per sota de 75 Hz (12 dB per octava).',
+    how: 'Prem-lo per activar-lo al canal seleccionat.',
+    radio: 'Treu cops de respiració i soroll de peu de taula en una veu parlada.'
+  },
+  eq: (p) => ({
+    high: { t: 'HIGH (agudes)', what: 'Reforça o redueix els aguts, de −15 a +15 dB (a 10 kHz, tipus shelving).', how: 'Cap a la dreta dona més brillantor; cap a l’esquerra, menys.', radio: 'Un lleuger augment pot aclarir una veu apagada.' },
+    mid:  { t: 'MID (mitjos)', what: 'Reforça o redueix els mitjos, de −15 a +15 dB (a 2,5 kHz, tipus peaking).', how: 'Els mitjos són on viu la intel·ligibilitat de la veu.', radio: 'Si una veu es “perd”, prova a pujar-hi un parell de dB.' },
+    low:  { t: 'LOW (greus)', what: 'Reforça o redueix els greus, de −15 a +15 dB (a 100 Hz, tipus shelving).', how: 'Cap a l’esquerra treu cos; cap a la dreta, n’hi dona.', radio: 'Si la veu fa “bombo”, redueix els greus.' }
+  }[p]),
+  efxmute: {
+    t: 'MUTE de EFX RTN',
+    what: 'Silencia el retorn de l’efecte intern. Llum encesa vol dir silenciat.',
+    how: 'Ha d’estar apagat perquè se senti l’efecte.',
+    radio: 'Si has enviat un canal a l’efecte i no se sent, comprova aquest botó.'
+  },
+  efxfader: {
+    t: 'Fader EFX RTN',
+    what: 'Regula quant efecte s’afegeix a la mescla, de −∞ a +10 dB.',
+    how: 'Posa’l a 0 per començar i ajusta’l a gust.',
+    radio: 'Si l’efecte és massa fort, baixa’l aquí.'
+  },
+  mrec: {
+    t: 'REC/PLAY de MASTER',
+    what: 'Grava la mescla final (MASTER) a la SD o la reprodueix.',
+    how: 'Vermell: grava la mescla. Verd: reprodueix la mescla gravada i desactiva els REC/PLAY dels altres canals.',
+    radio: 'Per tenir el programa mesclat en una sola pista, grava la pista MASTER.'
+  },
+  mmute: {
+    t: 'MUTE de MASTER',
+    what: 'Silencia les sortides MASTER OUT i la sortida d’auriculars MASTER.',
+    how: 'Llum encesa vol dir silenciat.',
+    radio: 'Si ningú sent res i els canals tenen senyal, comprova aquest botó.'
+  },
+  mfader: {
+    t: 'Fader MASTER',
+    what: 'Volum general de la mescla MASTER, de −∞ a +10 dB.',
+    how: 'Posa’l a 0 dB per començar i ajusta els canals amb els seus faders.',
+    radio: 'Aquest fader afecta els altaveus i l’auricular MASTER.'
+  },
+  knob: (p) => {
+    if (p === 'phM') return { t: 'Volum MASTER OUT PHONES', what: 'Volum de la sortida d’auriculars MASTER.', how: 'Gira’l a poc a poc: comença sempre baix.', radio: 'Auricular 1.' };
+    return { t: 'Volum MONITOR OUT ' + p.slice(2), what: 'Volum de la sortida d’auriculars MONITOR OUT ' + p.slice(2) + '.', how: 'Cada persona regula el seu volum en aquest botó.', radio: 'Cap sortida és forta de sèrie: puja-la a poc a poc.' };
+  },
+  sw: (p) => ({
+    t: 'Selector MONITOR OUT ' + p.slice(2),
+    what: 'Tria què surt per aquesta sortida: MASTER (la mateixa mescla que els altaveus) o MIX ' + p.slice(2) + ' (una mescla pròpia).',
+    how: 'Amb MIX ' + p.slice(2) + ', prem MIXER i el botó MIX ' + p.slice(2) + ' per ajustar-ne els faders.',
+    radio: 'Per començar, deixa-ho a MASTER: tothom escolta el mateix. Fes servir MIX si algú vol sentir-se més.'
+  }),
+  lcd: {
+    t: 'Pantalla',
+    what: 'Mostra l’estat del mode actual: mescla, efecte, escena o gravadora.',
+    how: 'Canvia segons el botó de mode que hagis premut.',
+    radio: 'A RECORDER hi veus el temps gravat.'
+  },
+  enc: {
+    t: 'Selector giratori (PUSH ENTER)',
+    what: 'Es gira per canviar menús i valors i es prem per confirmar.',
+    how: 'Arrossega’l, usa la roda del ratolí o les fletxes. Clica’l per confirmar.',
+    radio: 'Es fa servir per ajustar els efectes i per confirmar escenes.'
+  },
+  mode: (p) => ({
+    MIXER: { t: 'Mode MIXER', what: 'Activa les funcions de mescla: triar la capa MASTER o MIX A–C, copiar mescles i configurar AUDIO I/F i SOUND PAD.', how: 'Prem-lo i després els botons de funció.', radio: 'Per fer mescles d’auriculars diferents.' },
+    EFFECT: { t: 'Mode EFFECT', what: 'Permet triar i ajustar l’efecte intern (hi ha 8 tipus).', how: 'Prem-lo, tria l’efecte amb els botons de funció i ajusta’n els paràmetres amb el selector.', radio: 'Room o Plate van bé per a veu.' },
+    SCENE: { t: 'Mode SCENE', what: 'Desa fins a 7 escenes (conjunts de valors de la mescla) i les recupera quan vulguis.', how: 'Prem el número, tria SAVE o RECALL amb el selector i confirma.', radio: 'Desa la mescla bona del teu programa i recupera-la el proper dia.' },
+    RECORDER: { t: 'Mode RECORDER', what: 'Activa la gravadora multipista: REW, FF, TEMPO, SETTING, STOP, PLAY, REC i OVERDUB.', how: 'Prem-lo per veure el temps i controlar la gravació.', radio: 'Requereix una targeta SD.' }
+  }[p]),
+  fn: (p) => ({ t: 'Botó de funció', what: 'La seva funció canvia segons el mode actiu. L’etiqueta il·luminada indica què fa ara.', how: 'Mira la pantalla i l’etiqueta d’aquest botó.', radio: '' })
+};
+
+/* Lliçons guiades. done(S, X) és opcional: X és el resultat de calcular el so. */
+const LESSONS = [
+  {
+    id: 'preparar', t: 'Preparar la taula', intro: 'Abans de res: la taula apagada, tot al mínim i els cables de suport posats.',
+    steps: [
+      { txt: 'Apaga la taula: POWER a OFF.', ids: ['power'], done: (S) => !S.power },
+      { txt: 'Comprova que els altaveus de l’estudi (si n’hi ha) estan apagats.', ids: [] },
+      { txt: 'Posa tots els GAIN i els faders al mínim.', ids: ['gain-1', 'gain-2', 'gain-3', 'gain-4', 'fader-1', 'fader-2', 'fader-3', 'fader-4', 'fader-M'], done: (S) => [1,2,3,4,5,6].every(c => S.gain[c] <= 0.03) && [1,2,3,4,5,6,7,8].every(c => S.fader.M[c] <= -60) && S.masterFader <= -60 },
+      { txt: 'Connecta el cable USB entre l’ordinador i el port micro USB (part inferior). Si no, fes servir l’adaptador AD-17.', ids: ['jack-usb'], done: (S) => !!S.jacks.usb },
+      { txt: 'Posa una targeta SD (classe 10 o superior) a la ranura, amb la taula apagada.', ids: ['jack-sd'], done: (S) => !!S.jacks.sd }
+    ]
+  },
+  {
+    id: 'engegar', t: 'Engegar la taula', intro: 'La seqüència segura perquè no peti cap altaveu ni s’espatlli res.',
+    steps: [
+      { txt: 'Apaga la taula: POWER a OFF.', ids: ['power'], done: (S) => !S.power },
+      { txt: 'Posa tots els GAIN i els faders al mínim.', ids: ['gain-1', 'gain-2', 'gain-3', 'gain-4', 'fader-1', 'fader-2', 'fader-3', 'fader-4', 'fader-M'], done: (S) => [1,2,3,4,5,6].every(c => S.gain[c] <= 0.03) && [1,2,3,4,5,6,7,8].every(c => S.fader.M[c] <= -60) && S.masterFader <= -60 },
+      { txt: 'Connecta els micros (entrades 1–4) i els auriculars. Clica un connector per triar l’aparell.', ids: ['jack-in1', 'jack-in2', 'jack-in3', 'jack-in4', 'jack-phM', 'jack-phA'], done: (S) => ['in1','in2','in3','in4'].some(j => S.jacks[j]) && ['phM','phA','phB','phC'].some(j => S.jacks[j]) },
+      { txt: 'Comprova que el botó 48V està apagat (llum apagada). A Arts no tenim micros de condensador, així que ha de quedar sempre apagat.', ids: ['p48'], note: 'Només cal mirar-ho: si la llum del 48V està encesa, prem el botó per apagar-lo. Confirma quan ho hagis comprovat.' },
+      { txt: 'Engega la taula: POWER a ON.', ids: ['power'], done: (S) => S.power }
+    ]
+  },
+  {
+    id: 'gain', t: 'Posar un micro a punt', intro: 'Aprèn a ajustar el GAIN perquè el micro soni fort però sense saturar.',
+    steps: [
+      { txt: 'Demana a algú que parli al micro 1 (a uns 5–10 cm de la boca), o pica’l suaument amb el dit.', ids: ['jack-in1'] },
+      { txt: 'Comprova que REC/PLAY del canal 1 estigui apagat (sense llum).', ids: ['rec-1'], done: (S) => S.recSt[1] === 0 },
+      { txt: 'Comprova que MUTE del canal 1 estigui apagat.', ids: ['mute-1'], done: (S) => !S.mute[1] },
+      { txt: 'Puja el GAIN del canal 1 fins que el LED SIG es posi verd.', ids: ['gain-1', 'sig-1'], done: (S, X) => X.sig[1] === 'g' },
+      { txt: 'Assegura’t que SIG no es posi mai vermell. Si ho fa, baixa el GAIN una mica.', ids: ['sig-1'], done: (S, X) => X.sig[1] === 'g' },
+      { txt: 'Posa el fader del canal 1 a 0 dB.', ids: ['fader-1'], done: (S) => Math.abs(S.fader.M[1]) <= 1.5 }
+    ]
+  },
+  {
+    id: 'auriculars', t: 'Escoltar-te als auriculars', intro: 'Per què no se sent res? Segueix el camí del so fins a l’auricular.',
+    steps: [
+      { txt: 'Posa el fader MASTER a 0 dB.', ids: ['fader-M'], done: (S) => Math.abs(S.masterFader) <= 1.5 },
+      { txt: 'Comprova que MUTE de MASTER estigui apagat.', ids: ['mute-M'], done: (S) => !S.mute.M },
+      { txt: 'Puja el volum de l’auricular MASTER (comença baix).', ids: ['knob-phM'], done: (S) => S.knob.phM > 0.1 },
+      { txt: 'Perquè l’auricular B tingui la seva pròpia mescla, posa el selector de MONITOR B a MIX B.', ids: ['sw-phB'], done: (S) => S.sw.phB === 'MIX' },
+      { txt: 'Prem MIXER i després el botó MIX B per veure’n els faders.', ids: ['mode-MIXER', 'fn-3'], done: (S) => S.mode === 'MIXER' && S.layer === 'B' },
+      { txt: 'Arrossega fins que el fader del canal 1 coincideixi amb la marca del triangle. Fins llavors no canviarà el volum.', ids: ['fader-1'] }
+    ]
+  },
+  {
+    id: 'mobil', t: 'Telèfon i jingles', intro: 'Els canals 7 i 8 tenen fonts diferents segons INPUT SEL.',
+    steps: [
+      { txt: 'Connecta el mòbil al connector de mòbil (cable TRRS).', ids: ['jack-sp'], done: (S) => !!S.jacks.sp },
+      { txt: 'Amb INPUT SEL del canal 8, tria la font mòbil (LED del mòbil encès).', ids: ['insel-8'], done: (S) => S.insel[8] === 'phone' },
+      { txt: 'El canal 8 no té GAIN: puja el fader 8 i regula el volum al mòbil.', ids: ['fader-8'] },
+      { txt: 'Amb INPUT SEL del canal 7, tria SOUND PAD (LED SOUND PAD 1–3).', ids: ['insel-7'], done: (S) => S.insel[7] === 'pad' },
+      { txt: 'Prem el SOUND PAD 1 per reproduir un jingle i puja el fader 7.', ids: ['snd-1', 'fader-7'] }
+    ]
+  },
+  {
+    id: 'to', t: 'To i efectes de la veu', intro: 'Retoca un canal amb la zona blava CHANNEL STRIP.',
+    steps: [
+      { txt: 'Selecciona el canal 1 amb el botó SEL.', ids: ['sel-1'], done: (S) => !!S.sel[1] },
+      { txt: 'Activa LOW CUT per treure greus de més a la veu.', ids: ['lowcut'], done: (S) => S.lowcut[1] },
+      { txt: 'Retoca els mitjos (MID) i els aguts (HIGH) a gust.', ids: ['eq-mid', 'eq-high'] },
+      { txt: 'Prem EFFECT i tria Room.', ids: ['mode-EFFECT', 'fn-3'], done: (S) => S.fxType === 2 },
+      { txt: 'Puja el botó EFX del canal seleccionat per enviar-hi veu.', ids: ['efx'], done: (S) => S.efx[1] > -90 },
+      { txt: 'Posa EFX RTN al fader a 0 i el seu MUTE apagat.', ids: ['fader-E', 'mute-E'], done: (S) => !S.mute.E && Math.abs(S.fader.M.E) <= 1.5 }
+    ]
+  },
+  {
+    id: 'gravar', t: 'Gravar el programa', intro: 'Grava a la targeta SD i torna-ho a escoltar. Primer tria com ho vols gravar.',
+    opts: {
+      label: 'Com vols gravar?',
+      def: 'mix',
+      choices: [
+        { v: 'mix', t: 'Tot el mix en una pista', d: 'El que fem normalment: un sol fitxer estèreo amb tot el que sona al programa.' },
+        { v: 'canals', t: 'Cada canal per separat', d: 'Un fitxer per cada micro. Serveix per retocar-ho després, però dona més feina.' }
+      ]
+    },
+    steps: (opt) => {
+      const mix = opt !== 'canals';
+      const mics = (S) => [1, 2, 3, 4, 5, 6].filter(c => S.jacks['in' + c]);
+      return [
+        { txt: 'Posa la targeta SD: apaga la taula, clica la ranura SD i torna a engegar.', ids: ['jack-sd', 'power'], done: (S) => !!S.jacks.sd },
+        { txt: 'Engega la taula i prem RECORDER.', ids: ['mode-RECORDER'], done: (S) => S.power && S.mode === 'RECORDER' },
+        mix
+          ? { txt: 'Prem REC/PLAY de MASTER fins que es posi vermell. Els canals dels micros han de quedar sense llum: tot el que sona a la mescla es grava junt en una sola pista.', ids: ['rec-M'], done: (S) => S.recSt.M === 1 && [1, 2, 3, 4, 5, 6, 7, 8].every(c => S.recSt[c] !== 1) }
+          : { txt: 'Prem REC/PLAY de cada canal que vols gravar (els dels micros connectats) fins que es posin vermells. Cada canal es grava en una pista pròpia.', ids: ['rec-1', 'rec-2', 'rec-3', 'rec-4'], done: (S) => { const m = mics(S); return m.length ? m.every(c => S.recSt[c] === 1) : [1, 2, 3, 4, 5, 6, 7, 8].some(c => S.recSt[c] === 1); } },
+        { txt: 'Prem REC (queda en espera) i torna a prémer REC per començar.', ids: ['fn-7'], done: (S) => S.rec.state === 'rec' },
+        { txt: 'Prem STOP per aturar.', ids: ['fn-5'], done: (S) => S.rec.state === 'stop' && S.rec.has },
+        mix
+          ? { txt: 'Per escoltar-ho: posa REC/PLAY de MASTER en verd i prem PLAY.', ids: ['rec-M', 'fn-6'], done: (S) => S.rec.state === 'play' }
+          : { txt: 'Per escoltar-ho: posa REC/PLAY dels canals en verd i prem PLAY.', ids: ['rec-1', 'fn-6'], done: (S) => S.rec.state === 'play' }
+      ];
+    }
+  }
+];
+
+</script>
+<script>
+/* Model de la taula: estat, càlcul de nivells i diagnòstic */
+const CH = [1, 2, 3, 4, 5, 6, 7, 8];
+const INF = -Infinity;
+const LAYERS = ['M', 'A', 'B', 'C'];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+/* Fader: fracció de la pista (0 dalt, 1 baix) <-> dB */
+const FPTS = [[0, 10], [0.2, 0], [0.55, -10], [0.7, -20], [0.86, -40], [1, -100]];
+function fToDb(f) {
+  f = clamp(f, 0, 1);
+  for (let i = 0; i < FPTS.length - 1; i++) {
+    const [f0, d0] = FPTS[i], [f1, d1] = FPTS[i + 1];
+    if (f <= f1) return d0 + (d1 - d0) * ((f - f0) / (f1 - f0));
+  }
+  return -100;
+}
+function dbToF(db) {
+  db = clamp(db, -100, 10);
+  for (let i = 0; i < FPTS.length - 1; i++) {
+    const [f0, d0] = FPTS[i], [f1, d1] = FPTS[i + 1];
+    if (db >= d1) return f0 + (f1 - f0) * ((d0 - db) / (d0 - d1));
+  }
+  return 1;
+}
+const isOff = (db) => db <= -60;
+const fmtDb = (db) => (db <= -60 ? '−∞' : (db > 0 ? '+' : db < 0 ? '−' : '') + Math.abs(db).toFixed(1).replace('.0', '') + ' dB');
+
+function newState() {
+  const S = {
+    power: true, battery: false,
+    jacks: {}, talk: {}, labels: {},
+    p48: false, hiz: { 1: false, 2: false }, pad26: { 3: false, 4: false, 5: false, 6: false },
+    gain: {}, sel: { 1: true }, selMain: 1,
+    recSt: { M: 0 }, mute: { E: false, M: false },
+    fader: { M: {}, A: {}, B: {}, C: {} }, masterFader: -100, phys: {}, picked: {},
+    eq: {}, pan: {}, efx: {}, lowcut: {}, insel: { 7: 'line', 8: 'line' },
+    knob: { phM: 0, phA: 0, phB: 0, phC: 0 }, sw: { phA: 'M', phB: 'M', phC: 'M' },
+    layer: 'M', mode: 'MIXER', fxType: 0, fxp: FX_TYPES.map(() => [0.5, 0.5]), fxSel: 0,
+    scenes: Array(7).fill(null), scr: null, copyBuf: null,
+    rec: { state: 'stop', t: 0, has: false, overdub: false, proj: projName(), msg: null, msgUntil: 0 },
+    tempo: 120
+  };
+  Object.keys(JACKS).forEach(j => (S.jacks[j] = null));
+  S.jacks.usb = 'adapter';
+  CH.forEach(c => {
+    S.gain[c] = 0; S.recSt[c] = 0; S.mute[c] = false;
+    S.eq[c] = { hi: 0, mid: 0, low: 0 }; S.pan[c] = 0; S.efx[c] = -100; S.lowcut[c] = false;
+    LAYERS.forEach(l => (S.fader[l][c] = -100));
+    S.phys[c] = -100; S.picked[c] = true;
+  });
+  LAYERS.forEach(l => (S.fader[l].E = -100));
+  S.phys.E = -100; S.picked.E = true;
+  return S;
+}
+function projName() {
+  const d = new Date(), p = (n) => String(n).padStart(2, '0');
+  return String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + '_' + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds());
+}
+const isOn = (S) => S.power && (!!S.jacks.usb || S.battery);
+
+/* ---------- Guany i nivells ---------- */
+function isMic(dev) { return dev === 'mic-dyn' || dev === 'mic-cond'; }
+function gainRange(S, c) {
+  const dev = S.jacks['in' + c];
+  if (c <= 2) return (S.hiz[c] && !isMic(dev)) ? [-3, 41] : [10, 54];
+  return S.pad26[c] ? [-16, 28] : [10, 54];
+}
+function gainDb(S, c) { const [a, b] = gainRange(S, c); return a + S.gain[c] * (b - a); }
+const SRC = { 'mic-dyn': -50, 'mic-cond': -38, 'line': -22, 'guitar': -32 };
+function psum(list) {
+  let s = 0;
+  list.forEach(x => { if (x > -200) s += Math.pow(10, x / 10); });
+  return s > 0 ? 10 * Math.log10(s) : INF;
+}
+const knobDb = (k) => (k < 0.02 ? INF : -40 * (1 - k));
+
+/* Nivell abans del fader (dBFS) del canal c. env: objecte amb desplaçaments en directe, o null per al nivell nominal. */
+function preLevel(S, c, env) {
+  if (!isOn(S)) return INF;
+  if (c <= 6) {
+    const dev = S.jacks['in' + c];
+    if (S.recSt[c] === 2) return S.rec.state === 'play' ? -18 : INF;
+    if (!dev) return INF;
+    if (dev === 'mic-cond' && !S.p48) return INF;
+    let off = 0;
+    if (env) { if (!S.talk['in' + c]) return INF; off = env['in' + c] || 0; }
+    return SRC[dev] + gainDb(S, c) + off;
+  }
+  if (S.recSt[c] === 2) return S.rec.state === 'play' ? -18 : INF;
+  const mode = S.insel[c];
+  let base = INF, key = 'ch' + c;
+  if (mode === 'line') {
+    if (c === 7 && S.insel[8] === 'phone') return INF;
+    if (S.jacks['line' + c] === 'line') base = -18;
+  } else if (mode === 'phone') {
+    if (c === 8 && S.jacks.sp === 'phone') base = -20;
+  } else if (mode === 'usb') {
+    if (S.jacks.usb === 'computer') base = -18;
+  } else if (mode === 'pad') {
+    if (!env) return -14;
+    const f = env['pad' + c];
+    return f == null ? INF : -14 + f;
+  }
+  if (base === INF) return INF;
+  if (env) { if (!S.talk[key]) return INF; return base + (env[key] || 0); }
+  return base;
+}
+
+function calc(S, env) {
+  const X = { pre: {}, sig: {}, post: {}, efxRet: {}, bus: {}, ph: {}, master: INF };
+  CH.forEach(c => (X.pre[c] = preLevel(S, c, env)));
+  [1, 2, 3, 4, 5, 6].forEach(c => {
+    const p = X.pre[c];
+    X.sig[c] = p === INF || p < -48 ? 'o' : p >= -3 ? 'r' : 'g';
+  });
+  LAYERS.forEach(l => {
+    X.post[l] = {};
+    CH.forEach(c => (X.post[l][c] = S.mute[c] ? INF : X.pre[c] + S.fader[l][c]));
+    const sends = CH.map(c => (S.mute[c] || S.efx[c] <= -90 ? INF : X.pre[c] + S.efx[c]));
+    const s = psum(sends);
+    X.efxRet[l] = S.mute.E || s === INF ? INF : s + S.fader[l].E;
+    X.bus[l] = psum(CH.map(c => X.post[l][c]).concat([X.efxRet[l]]));
+  });
+  let busM = X.bus.M;
+  if (S.recSt.M === 2) busM = S.rec.state === 'play' && isOn(S) ? -12 : INF;
+  X.master = S.mute.M || !isOn(S) ? INF : busM + S.masterFader;
+  X.ph.phM = X.master + knobDb(S.knob.phM);
+  ['A', 'B', 'C'].forEach(k => {
+    const key = 'ph' + k;
+    const base = S.sw[key] === 'M' ? X.master : X.bus[k];
+    X.ph[key] = base + knobDb(S.knob[key]);
+  });
+  X.ph.xlr = X.master;
+  return X;
+}
+
+/* ---------- Fonts i sortides actives ---------- */
+function srcLabel(S, key) {
+  if (S.labels[key]) return S.labels[key];
+  const m = /^in(\d)$/.exec(key);
+  if (m) {
+    const dev = S.jacks[key];
+    return (isMic(dev) ? 'Micro ' : dev === 'guitar' ? 'Guitarra ' : 'Línia ') + m[1];
+  }
+  const c = +key.slice(2), mode = S.insel[c];
+  return 'Canal ' + c + ' · ' + ({ line: 'línia', phone: 'mòbil', usb: 'USB', pad: 'pads' }[mode]);
+}
+function sources(S) {
+  const out = [];
+  [1, 2, 3, 4, 5, 6].forEach(c => { if (S.jacks['in' + c]) out.push({ key: 'in' + c, ch: c, label: srcLabel(S, 'in' + c), dev: S.jacks['in' + c] }); });
+  [7, 8].forEach(c => {
+    const m = S.insel[c];
+    const present = (m === 'line' && S.jacks['line' + c] && !(c === 7 && S.insel[8] === 'phone')) ||
+      (m === 'phone' && c === 8 && S.jacks.sp) || (m === 'usb' && S.jacks.usb === 'computer') || m === 'pad';
+    if (present) out.push({ key: 'ch' + c, ch: c, label: srcLabel(S, 'ch' + c), dev: m });
+  });
+  return out;
+}
+const OUT_NAMES = { phM: 'Auricular MASTER', phA: 'Auricular MONITOR A', phB: 'Auricular MONITOR B', phC: 'Auricular MONITOR C', xlr: 'Altaveus (MASTER OUT)' };
+function outputs(S) {
+  const out = [];
+  ['phM', 'phA', 'phB', 'phC'].forEach(k => {
+    if (!S.jacks[k]) return;
+    const mon = k !== 'phM';
+    const mix = mon && S.sw[k] === 'MIX';
+    out.push({ key: k, label: OUT_NAMES[k], layer: mix ? k.slice(2) : 'M', master: !mix, knob: k });
+  });
+  if (S.jacks.xlrL || S.jacks.xlrR) out.push({ key: 'xlr', label: OUT_NAMES.xlr, layer: 'M', master: true, knob: null });
+  return out;
+}
+
+/* Recorregut d'una font cap a una sortida */
+function trace(S, s, o) {
+  if (!isOn(S)) return { st: 'no', why: 'La taula està apagada o sense corrent' };
+  const c = s.ch;
+  let pre = preLevel(S, c, null);
+  if (c <= 6) {
+    if (S.recSt[c] === 2) return { st: 'no', why: 'REC/PLAY del canal ' + c + ' en verd: el micro està desactivat' };
+    if (s.dev === 'mic-cond' && !S.p48) return { st: 'no', why: 'Micro de condensador sense 48V' };
+    if (pre < -48) return { st: 'no', why: 'GAIN massa baix: no arriba senyal (LED SIG apagat)' };
+  } else if (pre === INF) return { st: 'no', why: 'Aquesta font no dona senyal' };
+  if (S.mute[c]) return { st: 'no', why: 'Canal ' + c + ' en MUTE' };
+  const fd = S.fader[o.layer][c];
+  if (isOff(fd)) return { st: 'no', why: 'Fader del canal ' + c + ' al mínim' + (o.layer === 'M' ? '' : ' a la mescla MIX ' + o.layer) };
+  let lvl = pre + fd;
+  if (o.master) {
+    if (S.mute.M) return { st: 'no', why: 'MASTER en MUTE' };
+    if (isOff(S.masterFader)) return { st: 'no', why: 'Fader MASTER al mínim' };
+    lvl += S.masterFader;
+  }
+  if (o.knob) {
+    if (S.knob[o.knob] < 0.03) return { st: 'no', why: 'Volum de l’auricular a zero' };
+    lvl += knobDb(S.knob[o.knob]);
+  }
+  if (lvl < -50) return { st: 'low', why: 'Se sent molt baix' };
+  if (c <= 6 && pre >= -3) return { st: 'clip', why: 'Distorsiona: SIG vermell' };
+  return { st: 'ok', why: 'Arriba correctament' };
+}
+
+/* ---------- Diagnòstic ---------- */
+function diagnose(S) {
+  const groups = [];
+  const add = (title, focus) => { const g = { title, items: [], focus }; groups.push(g); return g; };
+  const item = (g, sev, text, fix, focus) => g.items.push({ sev, text, fix: fix || '', focus: focus || [] });
+
+  const gT = add('Taula', ['power']);
+  if (!S.power) item(gT, 'err', 'La taula està apagada.', 'Posa l’interruptor POWER a ON.', ['power']);
+  else if (!S.jacks.usb && !S.battery) item(gT, 'err', 'La taula no té corrent.', 'Connecta l’adaptador AD-17 al port micro USB o posa piles.', ['usb']);
+  else item(gT, 'ok', 'La taula està encesa i té corrent.');
+  const on = isOn(S);
+  const srcs = sources(S), outs = outputs(S);
+  const mics = srcs.filter(s => s.ch <= 6);
+  const hasCond = mics.some(s => s.dev === 'mic-cond');
+  if (!mics.length && !srcs.length) item(gT, 'info', 'Encara no hi ha cap micro connectat.', 'Clica una entrada MIC/LINE per endollar-hi un micro.', ['jack-in1']);
+  if (!outs.length) item(gT, 'info', 'No hi ha cap auricular ni altaveu connectat.', 'Endolla auriculars a PHONES o MONITOR OUT.', ['jack-phM']);
+  if (S.layer !== 'M' || true) {
+    const bad = CH.concat(['E']).filter(c => !S.picked[c] && Math.abs(S.phys[c] - S.fader[S.layer][c]) > 1.5);
+    if (bad.length) item(gT, 'info', 'Els faders físics no coincideixen amb els valors de la mescla ' + (S.layer === 'M' ? 'MASTER' : 'MIX ' + S.layer) + '.', 'Mou el fader fins a la marca (triangle). Mentrestant el volum no canvia.', bad.slice(0, 3).map(c => 'fader-' + c));
+  }
+  if (S.hiz[1] || S.hiz[2]) { /* es comprova per canal */ }
+  if (hasCond && !S.p48 && mics.length) { /* detall al canal */ }
+  if (!hasCond && S.p48 && mics.length) item(gT, 'warn', '48V encès però només hi ha micros dinàmics.', 'Apaga 48V: només cal per a micros de condensador.', ['p48']);
+  const anyRecArmed = CH.some(c => S.recSt[c] === 1) || S.recSt.M === 1;
+  if (anyRecArmed && !S.jacks.sd) item(gT, 'warn', 'Hi ha canals preparats per gravar (REC/PLAY vermell) però no hi ha targeta SD.', 'Posa una targeta SD amb la taula apagada.', ['sd']);
+  if (srcs.length && outs.some(o => o.key === 'xlr') && mics.length) item(gT, 'info', 'Si els altaveus són a la mateixa sala que els micros, silencia’ls mentre parles per evitar el xiulet (acoblament).', '', ['jack-xlrL']);
+
+  // Fonts
+  const usedLayers = new Set(outs.map(o => o.layer));
+  srcs.forEach(s => {
+    const g = add(s.label + (s.ch <= 6 ? ' · entrada ' + s.ch : ''), ['jack-in' + s.ch]);
+    const c = s.ch;
+    const before = g.items.length;
+    if (c <= 6) {
+      const dev = s.dev;
+      if (S.recSt[c] === 2) item(g, 'err', 'REC/PLAY del canal ' + c + ' està en verd: el canal reprodueix una gravació i el micro queda desactivat.', 'Prem REC/PLAY del canal ' + c + ' fins que no tingui llum.', ['rec-' + c]);
+      if (dev === 'mic-cond' && !S.p48) item(g, 'err', 'Micro de condensador sense alimentació fantasma.', 'Activa el botó 48V.', ['p48']);
+      if (c <= 2 && S.hiz[c] && isMic(dev)) item(g, 'warn', 'Hi-Z activat amb un micro: pot sonar apagat o amb poca qualitat.', 'Apaga Hi-Z. Només és per a guitarres i baixos.', ['hiz-' + c]);
+      if (c >= 3 && S.pad26[c] && isMic(dev)) item(g, 'warn', '−26dB activat amb un micro: sonarà molt fluix.', 'Apaga −26dB (és per a aparells de línia).', ['pad26-' + c]);
+      const pre = preLevel(S, c, null);
+      if (on && S.recSt[c] !== 2 && !(dev === 'mic-cond' && !S.p48)) {
+        if (pre < -48) item(g, 'err', 'El senyal és massa fluix (LED SIG apagat): no arriba res a la mescla.', 'Puja el GAIN del canal ' + c + ' fins que SIG es posi verd quan parles.', ['gain-' + c, 'sig-' + c]);
+        else if (pre >= -3) item(g, 'err', 'El senyal satura (LED SIG vermell): el so distorsiona.', 'Baixa el GAIN del canal ' + c + ' fins que SIG sigui verd.', ['gain-' + c, 'sig-' + c]);
+        else if (pre < -30) item(g, 'warn', 'El senyal és baix, encara que correcte.', 'Puja una mica el GAIN perquè SIG sigui clarament verd.', ['gain-' + c]);
+      }
+    } else {
+      const m = S.insel[c];
+      if (m === 'line' && c === 8 && S.insel[7] === 'phone') { /* no pot passar */ }
+    }
+    if (S.mute[c]) item(g, 'err', 'El canal ' + c + ' està en MUTE.', 'Prem MUTE del canal ' + c + ' per treure’l.', ['mute-' + c]);
+    LAYERS.forEach(l => {
+      if (!usedLayers.has(l)) return;
+      if (isOff(S.fader[l][c])) {
+        const who = l === 'M' ? 'MASTER' : 'MIX ' + l;
+        item(g, 'err', 'El fader del canal ' + c + ' és al mínim' + (l === 'M' ? '.' : ' a la mescla ' + who + '.'),
+          l === 'M' ? 'Puja el fader del canal ' + c + '.' : 'Prem MIXER i el botó ' + who + ' i puja el fader del canal ' + c + '.', ['fader-' + c, l === 'M' ? 'fader-' + c : 'fn-' + ({ A: 2, B: 3, C: 4 }[l])]);
+      }
+    });
+    if (g.items.length === before) item(g, 'ok', c <= 6 ? 'Entrada correcta: el senyal arriba bé (SIG verd).' : 'La font arriba a la mescla.');
+  });
+
+  // Sortides
+  const needsMaster = outs.some(o => o.master);
+  if (needsMaster && on) {
+    const gM = add('Mescla MASTER', ['fader-M']);
+    if (S.mute.M) item(gM, 'err', 'MASTER està en MUTE: no surt res pels altaveus ni per l’auricular MASTER.', 'Prem MUTE de MASTER per treure’l.', ['mute-M']);
+    if (isOff(S.masterFader)) item(gM, 'err', 'El fader MASTER és al mínim.', 'Puja el fader MASTER fins a 0 dB.', ['fader-M']);
+    if (S.recSt.M === 2) item(gM, 'warn', 'La pista MASTER està en mode reproducció (verd): s’escolta la gravació, no els micros.', 'Prem REC/PLAY de MASTER fins que no tingui llum.', ['rec-M']);
+    if (!gM.items.length) item(gM, 'ok', 'La mescla MASTER és oberta.');
+  }
+  if (S.efx && CH.some(c => S.efx[c] > -90)) {
+    const gE = add('Efecte', ['fader-E']);
+    if (S.mute.E) item(gE, 'warn', 'Hi ha enviaments a l’efecte, però EFX RTN està en MUTE.', 'Prem MUTE d’EFX RTN per treure’l.', ['mute-E']);
+    else if (isOff(S.fader.M.E)) item(gE, 'warn', 'Hi ha enviaments a l’efecte, però el fader EFX RTN és al mínim.', 'Puja el fader EFX RTN.', ['fader-E']);
+    else item(gE, 'ok', 'L’efecte està actiu: l’enviament i el retorn estan oberts.');
+  }
+  outs.forEach(o => {
+    const g = add(o.label, [o.key === 'xlr' ? 'jack-xlrL' : 'jack-' + o.key]);
+    if (o.knob) {
+      if (S.knob[o.knob] < 0.03) item(g, 'err', 'El volum d’aquesta sortida és a zero.', 'Gira el botó de volum a poc a poc.', ['knob-' + o.knob]);
+      else if (S.knob[o.knob] > 0.9) item(g, 'warn', 'El volum de l’auricular és molt alt.', 'Baixa’l: pots fer mal a les orelles.', ['knob-' + o.knob]);
+      if (o.key !== 'phM') {
+        item(g, 'info', S.sw[o.key] === 'M' ? 'Selector a MASTER: escolta la mateixa mescla que els altaveus.' : 'Selector a ' + 'MIX ' + o.layer + ': escolta una mescla pròpia amb els seus faders.', '', ['sw-' + o.key]);
+      }
+    }
+    const res = srcs.map(s => ({ s, r: trace(S, s, o) }));
+    const heard = res.filter(x => x.r.st === 'ok' || x.r.st === 'clip' || x.r.st === 'low');
+    const silent = res.filter(x => x.r.st === 'no');
+    if (!srcs.length) item(g, 'warn', 'No hi ha cap font connectada que pugui arribar aquí.', 'Connecta almenys un micro.', ['jack-in1']);
+    else if (!heard.length) item(g, 'err', 'No s’escolta cap font en aquesta sortida.', silent[0] ? silent[0].r.why + '.' : '', []);
+    else {
+      item(g, 'ok', 'S’escolta: ' + heard.map(x => x.s.label).join(', ') + '.');
+      if (silent.length) item(g, 'warn', 'No s’escolta: ' + silent.map(x => x.s.label + ' (' + x.r.why.toLowerCase() + ')').join('; ') + '.', '', []);
+    }
+  });
+
+  // Canals 7/8
+  [7, 8].forEach(c => {
+    const m = S.insel[c];
+    const g = { title: 'Entrada del canal ' + c, items: [], focus: ['insel-' + c] };
+    if (m === 'usb' && S.jacks.usb !== 'computer') item(g, 'err', 'El canal ' + c + ' està en USB, però no hi ha l’ordinador connectat.', 'Endolla l’ordinador al port micro USB o canvia la font amb INPUT SEL.', ['usb', 'insel-' + c]);
+    if (m === 'line' && !S.jacks['line' + c] && !(c === 7 && S.insel[8] === 'phone')) { /* sense avís: és l'estat per defecte */ }
+    if (m === 'line' && c === 7 && S.insel[8] === 'phone' && S.jacks.line7) item(g, 'warn', 'El LINE del canal 7 no es pot fer servir mentre el mòbil és al canal 8 (l’indicador LINE 7 parpelleja).', 'Canvia INPUT SEL del canal 7 o 8.', ['insel-7']);
+    if (m === 'phone' && c === 8 && !S.jacks.sp) item(g, 'err', 'El canal 8 està en mòbil, però no hi ha cap mòbil connectat.', 'Connecta el mòbil al connector TRRS.', ['jack-sp']);
+    if (m === 'phone' && c === 8 && S.jacks.sp && S.mute[8]) { /* ja es veu a la font */ }
+    if (g.items.length) groups.push(g);
+  });
+
+  groups.forEach(g => {
+    g.status = g.items.some(i => i.sev === 'err') ? 'err' : g.items.some(i => i.sev === 'warn') ? 'warn' : 'ok';
+  });
+
+  // Matriu: qui escolta què
+  const matrix = { cols: srcs, rows: outs.map(o => ({ o, cells: srcs.map(s => trace(S, s, o)) })) };
+  const counts = { err: 0, warn: 0 };
+  groups.forEach(g => g.items.forEach(i => { if (i.sev === 'err') counts.err++; else if (i.sev === 'warn') counts.warn++; }));
+  return { groups, matrix, counts };
+}
+
+/* ---------- Preajustos ---------- */
+function setFaderAll(S, c, db) { LAYERS.forEach(l => (S.fader[l][c] = db)); S.phys[c] = db; S.picked[c] = true; }
+
+function presetSafe(S) {
+  CH.forEach(c => { S.gain[c] = 0; setFaderAll(S, c, -100); S.mute[c] = false; S.recSt[c] = 0; S.efx[c] = -100; });
+  LAYERS.forEach(l => (S.fader[l].E = -100)); S.phys.E = -100;
+  S.masterFader = -100; S.mute.M = false; S.mute.E = false; S.recSt.M = 0; S.p48 = false;
+  Object.keys(S.knob).forEach(k => (S.knob[k] = 0));
+  Object.keys(S.sw).forEach(k => (S.sw[k] = 'M'));
+  S.layer = 'M';
+  return 'Tot al mínim, com cal abans d’engegar.';
+}
+
+function presetRadio(S) {
+  presetSafe(S);
+  S.power = true;
+  S.p48 = [1, 2, 3, 4, 5, 6].some(c => S.jacks['in' + c] === 'mic-cond');
+  [1, 2, 3, 4, 5, 6].forEach(c => {
+    const dev = S.jacks['in' + c];
+    if (!dev) return;
+    S.hiz[1] = false; S.hiz[2] = false; if (c >= 3) S.pad26[c] = false;
+    const [a, b] = gainRange(S, c);
+    const target = -14 - SRC[dev];
+    S.gain[c] = clamp((target - a) / (b - a), 0, 1);
+    setFaderAll(S, c, 0);
+    S.talk['in' + c] = true;
+  });
+  [7, 8].forEach(c => { if (preLevel(S, c, null) !== INF || S.insel[c] === 'pad') setFaderAll(S, c, 0); });
+  S.masterFader = 0; S.phys.M = 0;
+  Object.keys(S.knob).forEach(k => (S.knob[k] = 0.6));
+  CH.forEach(c => { LAYERS.forEach(l => (S.fader[l][c] = S.fader.M[c])); });
+  LAYERS.forEach(l => (S.fader[l].E = 0)); S.phys.E = 0;
+  S.efx = Object.fromEntries(CH.map(c => [c, -100]));
+  S.sel = { 1: true }; S.selMain = 1;
+  CH.forEach(c => { S.lowcut[c] = false; S.eq[c] = { hi: 0, mid: 0, low: 0 }; S.pan[c] = 0; });
+  S.layer = 'M'; S.mode = 'MIXER';
+  return 'Posició recomanada per a ràdio aplicada.';
+}
+
+/* Avaria aleatòria sobre la posició recomanada. Retorna la descripció. */
+function injectFault(S) {
+  presetRadio(S);
+  const mics = [1, 2, 3, 4, 5, 6].filter(c => S.jacks['in' + c]);
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const options = [];
+  if (mics.length) {
+    options.push(() => { const c = pick(mics); S.mute[c] = true; return 'El canal ' + c + ' està en MUTE.'; });
+    options.push(() => { const c = pick(mics); S.recSt[c] = 2; return 'El REC/PLAY del canal ' + c + ' està en verd.'; });
+    options.push(() => { const c = pick(mics); S.gain[c] = 0; return 'El GAIN del canal ' + c + ' és al mínim.'; });
+    options.push(() => { const c = pick(mics); setFaderAll(S, c, -100); return 'El fader del canal ' + c + ' és al mínim.'; });
+    options.push(() => { const c = pick(mics); S.gain[c] = 1; return 'El GAIN del canal ' + c + ' és al màxim i satura.'; });
+    const m3 = mics.filter(c => c >= 3);
+    if (m3.length) options.push(() => { const c = pick(m3); S.pad26[c] = true; return 'El botó −26dB del canal ' + c + ' està activat.'; });
+    const cond = mics.filter(c => S.jacks['in' + c] === 'mic-cond');
+    if (cond.length) options.push(() => { S.p48 = false; return 'El 48V està apagat i hi ha micros de condensador.'; });
+    options.push(() => { const c = pick(mics); S.jacks['in' + c] = null; return 'El cable del micro ' + c + ' està desendollat.'; });
+  }
+  options.push(() => { S.mute.M = true; return 'MASTER està en MUTE.'; });
+  options.push(() => { S.masterFader = -100; S.phys.M = -100; return 'El fader MASTER és al mínim.'; });
+  const phs = ['phM', 'phA', 'phB', 'phC'].filter(k => S.jacks[k]);
+  if (phs.length) {
+    options.push(() => { const k = pick(phs); S.knob[k] = 0; return 'El volum de l’auricular ' + OUT_NAMES[k].replace('Auricular ', '') + ' és a zero.'; });
+    const mons = phs.filter(k => k !== 'phM');
+    if (mons.length) options.push(() => { const k = pick(mons); S.sw[k] = 'MIX'; LAYERS.forEach(l => { if (l === k.slice(2)) CH.forEach(c => (S.fader[l][c] = -100)); }); return 'El selector de ' + OUT_NAMES[k].replace('Auricular ', '') + ' està a MIX però aquesta mescla és buida.'; });
+  }
+  return pick(options)();
+}
+
+</script>
+<script>
+/* Dibuix de la taula L-8 (SVG) i sincronització amb l'estat */
+const NS = 'http://www.w3.org/2000/svg';
+const COLX = { 1: 185, 2: 278, 3: 371, 4: 463, 5: 556, 6: 649, 7: 749, 8: 858, E: 975, M: 1100 };
+const JPOS = {
+  in1: [182, 153], in2: [277, 335], in3: [368, 150], in4: [461, 335], in5: [555, 150], in6: [648, 335],
+  line7: [750, 138], line8: [858, 138], sp: [803, 268], xlrL: [987, 160], xlrR: [985, 335],
+  phM: [1103, 140], phA: [1213, 140], phB: [1322, 140], phC: [1430, 140]
+};
+const Y_FD0 = 1160, FD_LEN = 275;
+const METER_TH = [0, -3, -6, -12, -18, -24, -30, -36, -42, -48];
+const FD_SCALE = [[10, '+10'], [0, '0'], [-10, '−10'], [-20, '−20'], [-40, '−40'], [-100, '−∞']];
+
+const UI = { svg: null, el: {}, meters: {}, leds: {}, lcd: [], fnl: [], chips: null };
+
+const G = (id, cls, inner, extra) => `<g class="ctl ${cls}" data-id="${id}" tabindex="0" ${extra || ''}>${inner}</g>`;
+const T = (x, y, s, cls, anchor) => `<text class="${cls || 'lb'}" x="${x}" y="${y}"${anchor ? ' text-anchor="' + anchor + '"' : ''}>${s}</text>`;
+
+function btn(id, cx, cy, led, w, h) {
+  w = w || 46; h = h || 46;
+  return G(id, 'btn', `<rect class="hit" x="${cx - w / 2 - 8}" y="${cy - h / 2 - 8}" width="${w + 16}" height="${h + 16}"/>` +
+    `<rect class="bt-base" x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" rx="8"/>` +
+    `<rect class="bt-led ${led}" x="${cx - w / 2 + 7}" y="${cy - h / 2 + 7}" width="${w - 14}" height="${h - 14}" rx="5"/>`);
+}
+function knob(id, cx, cy, r, hub) {
+  let ticks = '';
+  for (let i = 0; i <= 10; i++) {
+    const a = (-135 + 27 * i) * Math.PI / 180;
+    ticks += `<line class="kn-tick" x1="${(Math.sin(a) * (r + 9)).toFixed(1)}" y1="${(-Math.cos(a) * (r + 9)).toFixed(1)}" x2="${(Math.sin(a) * (r + 17)).toFixed(1)}" y2="${(-Math.cos(a) * (r + 17)).toFixed(1)}"/>`;
+  }
+  return G(id, 'knob', `<g transform="translate(${cx},${cy})"><circle class="hit" r="${r + 22}"/>${ticks}<circle class="kn-body" r="${r}"/>` +
+    `<g class="kn-ptr"><line x1="0" y1="${-r * 0.3}" x2="0" y2="${-r * 0.92}"/></g><circle class="kn-hub ${hub || ''}" r="${r * 0.34}"/></g>`);
+}
+function fader(id, x, color) {
+  let sc = '';
+  FD_SCALE.forEach(([db, lab]) => {
+    const y = Y_FD0 + dbToF(db) * FD_LEN;
+    sc += `<line class="fd-tick" x1="${x - 17}" x2="${x - 8}" y1="${y}" y2="${y}"/>` + T(x - 20, y + 5, lab, 'lb xxs', 'end');
+  });
+  return G(id, 'fader', `<rect class="hit" x="${x - 36}" y="${Y_FD0 - 50}" width="72" height="${FD_LEN + 100}"/>${sc}` +
+    `<rect class="fd-track" x="${x - 4}" y="${Y_FD0}" width="8" height="${FD_LEN}" rx="4"/>` +
+    `<polygon class="fd-mark" points="${x + 32},0 ${x + 46},-9 ${x + 46},9"/>` +
+    `<g class="fd-cap ${color || ''}"><rect x="${x - 27}" y="-38" width="54" height="76" rx="7"/><rect class="fd-line" x="${x - 27}" y="-3" width="54" height="6"/></g>`);
+}
+function meterSvg(id, x, len) {
+  let s = '';
+  const h = len / METER_TH.length;
+  METER_TH.forEach((th, i) => {
+    const cls = i === 0 ? 'red' : i < 3 ? 'amb' : 'grn';
+    s += `<rect class="mt ${cls}" data-th="${th}" x="${x}" y="${Y_FD0 + i * h + 2}" width="12" height="${h - 5}" rx="2"/>`;
+  });
+  return `<g class="meter" data-meter="${id}">${s}</g>`;
+}
+const RR = (id) => (id === 'sp' ? 28 : /^in/.test(id) ? 60 : /^xlr/.test(id) ? 64 : 50);
+function jackSvg(id) {
+  const [x, y] = JPOS[id];
+  let inner = '';
+  if (/^in/.test(id)) {
+    inner = `<circle class="jk-out" r="52"/><circle class="jk-in" r="38"/><circle class="jk-hole" r="12"/><circle class="jk-pin" cx="-20" cy="11" r="5"/><circle class="jk-pin" cx="20" cy="11" r="5"/><circle class="jk-pin" cx="0" cy="-22" r="5"/>`;
+  } else if (/^xlr/.test(id)) {
+    inner = `<circle class="jk-out" r="56"/><circle class="jk-in" r="43"/><circle class="jk-sil" cx="-18" cy="-8" r="8"/><circle class="jk-sil" cx="18" cy="-8" r="8"/><circle class="jk-sil" cx="0" cy="20" r="8"/>`;
+  } else if (id === 'sp') {
+    inner = `<circle class="jk-sil" r="18"/><circle class="jk-in" r="9"/>`;
+  } else {
+    inner = `<circle class="jk-sil" r="42"/><circle class="jk-in" r="28"/><circle class="jk-hole" r="9"/>`;
+  }
+  return G('jack-' + id, 'jack', `<g transform="translate(${x},${y})"><circle class="jk-ring" r="${RR(id)}"/><circle class="hit" r="${RR(id) - 2}"/>${inner}</g>`);
+}
+
+function buildConsole(container) {
+  let s = '';
+  s += `<svg id="l8" viewBox="0 -150 1620 1960" xmlns="${NS}" role="group" aria-label="Taula de so Zoom LiveTrak L-8">`;
+  s += `<g id="hw">`;
+  // cos
+  s += `<rect class="hw-body" x="80" y="45" width="1460" height="1520" rx="26"/>`;
+  s += `<rect class="hw-top" x="92" y="58" width="1436" height="380" rx="14"/>`;
+  s += `<rect class="hw-low" x="95" y="525" width="1430" height="1000" rx="10"/>`;
+  s += `<rect class="hw-bar" x="915" y="70" width="250" height="26"/><rect class="hw-bar" x="1167" y="70" width="323" height="26"/>`;
+  s += T(928, 90, 'MASTER OUT', 'bar', 'start') + T(1178, 90, 'MONITOR OUT', 'bar', 'start');
+  // separadors i etiquetes de dalt
+  [1, 2, 3, 4, 5, 6].forEach(c => {
+    const [x, y] = JPOS['in' + c];
+    s += T(x, y + 92, 'MIC/LINE', 'lb sm', 'middle');
+    s += T(x + 36, y - 66, c, 'lb', 'start');
+  });
+  s += T(764, 219, 'LINE', 'lb xs', 'start') + T(872, 219, 'LINE', 'lb xs', 'start');
+  s += T(750, 354, 'USB 1-2', 'lb xs', 'middle') + T(858, 354, 'USB 3-4', 'lb xs', 'middle') + T(872, 291, 'MÒBIL', 'lb xs', 'start');
+  s += T(803, 428, 'INPUT SEL', 'lb sm', 'middle');
+  s += T(935, 222, 'L', 'lb', 'middle') + T(935, 398, 'R', 'lb', 'middle');
+  s += T(1111, 330, 'MASTER', 'lb xs', 'middle');
+  // franja blava d'EQ i fila SEL
+  s += `<rect class="hw-blue" x="915" y="527" width="250" height="423"/><rect class="hw-blue" x="140" y="850" width="775" height="96"/>`;
+  s += T(1040, 548, 'CHANNEL STRIP', 'lb bright', 'middle');
+  s += T(806, 548, 'SOUND PAD', 'lb sm', 'middle');
+  // 48V
+  s += btn('p48', 418, 557, 'red', 40, 40) + T(418, 600, '48V', 'lb sm', 'middle');
+  // Hi-Z / -26dB, GAIN, SIG, SEL, REC/PLAY, MUTE
+  [1, 2, 3, 4, 5, 6, 7, 8].forEach(c => {
+    const x = COLX[c];
+    if (c <= 2) s += btn('hiz-' + c, x, 617, 'amber', 40, 40) + T(x, 662, 'Hi-Z', 'lb sm', 'middle');
+    else if (c <= 6) s += btn('pad26-' + c, x, 617, 'amber', 40, 40) + T(x, 662, '−26dB', 'lb sm', 'middle');
+    if (c <= 6) {
+      s += knob('gain-' + c, x, 742, 34, '') + T(x, 806, 'GAIN', 'lb sm', 'middle');
+    }
+    s += `<g class="ctl sig" data-id="sig-${c}" tabindex="0"><circle class="sig-led" cx="${x - 30}" cy="826" r="9"/></g>`;
+    s += T(x - 12, 835, 'SIG', 'lb xs', 'start');
+    s += btn('sel-' + c, x, 888, 'amber', 46, 46) + T(x, 933, 'SEL', 'lb sm bright', 'middle');
+    s += btn('rec-' + c, x, 985, 'red', 46, 46) + T(x, 1033, 'REC/PLAY', 'lb xs', 'middle');
+    s += btn('mute-' + c, x, 1078, 'amber', 40, 40) + T(x, 1116, 'MUTE', 'lb xs', 'middle');
+    s += fader('fader-' + c, x - 17, '') + meterSvg(c, x + 20, FD_LEN);
+    s += T(x, 1492, c > 6 ? c + ' (ST)' : c, 'lb ch', 'middle');
+  });
+  // sound pads i INPUT SEL
+  [[1, 750, 583], [2, 750, 680], [3, 750, 775], [4, 858, 583], [5, 858, 680], [6, 858, 775]].forEach(([n, x, y]) => {
+    s += btn('snd-' + n, x, y, 'amber', 46, 46) + T(x, y + 44, n, 'lb sm', 'middle');
+  });
+  s += btn('insel-7', 758, 380, 'blue', 40, 40) + btn('insel-8', 850, 380, 'blue', 40, 40);
+  ['led-7-line:750:213', 'led-7-usb:750:330', 'led-8-line:858:213', 'led-8-phone:858:285', 'led-8-usb:858:330'].forEach(d => {
+    const [id, x, y] = d.split(':');
+    s += `<circle class="led" data-led="${id}" cx="${x}" cy="${y}" r="7"/>`;
+  });
+  // channel strip
+  s += knob('efx', 975, 620, 38, 'hub-blue') + T(960, 695, 'EFX', 'lb sm bright', 'middle');
+  s += knob('eq-high', 1102, 620, 38, 'hub-green') + T(1090, 695, 'HIGH', 'lb sm bright', 'middle');
+  s += knob('pan', 975, 745, 38, 'hub-red') + T(975, 820, 'PAN', 'lb sm bright', 'middle');
+  s += knob('eq-mid', 1102, 745, 38, 'hub-green') + T(1090, 820, 'MID', 'lb sm bright', 'middle');
+  s += btn('lowcut', 975, 875, 'white', 40, 40) + T(975, 925, 'LOW CUT', 'lb sm bright', 'middle');
+  s += knob('eq-low', 1102, 873, 38, 'hub-green') + T(1102, 940, 'LOW', 'lb sm bright', 'middle');
+  // EFX RTN i MASTER
+  s += btn('mute-E', 975, 1078, 'amber', 40, 40) + T(975, 1116, 'MUTE', 'lb xs', 'middle');
+  s += fader('fader-E', 952, 'blue') + meterSvg('E', 988, FD_LEN) + T(975, 1492, 'EFX RTN', 'lb ch', 'middle');
+  s += btn('rec-M', 1100, 985, 'red', 46, 46) + T(1100, 1033, 'REC/PLAY', 'lb xs', 'middle');
+  s += btn('mute-M', 1100, 1078, 'amber', 40, 40) + T(1100, 1116, 'MUTE', 'lb xs', 'middle');
+  s += fader('fader-M', 1078, 'red') + meterSvg('M', 1112, FD_LEN) + meterSvg('M2', 1130, FD_LEN) + T(1100, 1492, 'MASTER', 'lb ch', 'middle');
+  // sortides amunt
+  [['phM', 1111, 252], ['phA', 1220, 252], ['phB', 1327, 252], ['phC', 1435, 252]].forEach(([k, x, y]) => {
+    s += knob('knob-' + k, x, y, 30, '');
+  });
+  ['phA', 'phB', 'phC'].forEach((k, i) => {
+    const x = [1218, 1325, 1433][i];
+    s += G('sw-' + k, 'sw', `<rect class="hit" x="${x - 30}" y="318" width="60" height="90"/><rect class="sw-slot" x="${x - 14}" y="324" width="28" height="58" rx="6"/><rect class="sw-lever" x="${x - 12}" y="326" width="24" height="26" rx="5"/>`) + T(x, 316, 'MASTER', 'lb xs', 'middle') + T(x, 410, 'MIX ' + k.slice(2), 'lb xs', 'middle');
+  });
+  // pantalla i botons de la dreta
+  s += T(1380, 590, 'L-8', 'brand', 'end');
+  s += G('lcd', 'lcd', `<rect class="lcd-bg" x="1228" y="624" width="192" height="138" rx="7"/>` +
+    [0, 1, 2, 3, 4].map(i => `<text class="lcd-t" id="lcd-t${i}" x="1238" y="${650 + i * 26}"></text>`).join(''));
+  s += T(1380, 806, 'LiveTrak L-8', 'lb ch', 'end');
+  s += G('enc', 'enc', `<circle class="hit" cx="1322" cy="858" r="58"/><circle class="enc-body" cx="1322" cy="858" r="34"/><g class="enc-ptr" transform="translate(1322,858)"><line x1="0" y1="-8" x2="0" y2="-28"/></g>`);
+  s += T(1368, 866, 'PUSH ENTER', 'lb xs', 'start');
+  [0, 1, 2, 3].forEach(i => {
+    const x = 1207 + i * 77;
+    s += `<text class="lb xs fnl" id="fnl-${i + 1}" x="${x}" y="1030" text-anchor="middle"></text>`;
+    s += btn('fn-' + (i + 1), x, 1060, 'amber', 52, 28);
+    s += `<text class="lb xs fnl" id="fnl-${i + 5}" x="${x}" y="1228" text-anchor="middle"></text>`;
+    s += btn('fn-' + (i + 5), x, 1258, 'amber', 52, 28);
+  });
+  [['MIXER', 1245, 1357], ['EFFECT', 1398, 1357], ['SCENE', 1245, 1445], ['RECORDER', 1398, 1445]].forEach(([m, x, y]) => {
+    s += T(x, y - 38, m, 'lb sm', 'middle') + btn('mode-' + m, x, y, 'amber', 110, 38);
+  });
+  s += `</g>`;
+  // franja inferior: POWER, USB, SD, piles
+  s += `<g id="under"><rect class="hw-under" x="80" y="1590" width="1460" height="190" rx="18"/>`;
+  s += T(110, 1625, 'PANELL POSTERIOR I INFERIOR', 'lb xs', 'start');
+  s += G('power', 'power', `<rect class="hit" x="130" y="1640" width="200" height="110"/><rect class="pw-slot" x="160" y="1672" width="140" height="48" rx="10"/><rect class="pw-lever" x="164" y="1676" width="62" height="40" rx="8"/>`) + T(160, 1745, 'OFF', 'lb sm', 'start') + T(300, 1745, 'ON', 'lb sm', 'end') + T(230, 1660, 'POWER', 'lb sm', 'middle');
+  s += G('jack-usb', 'jack', `<rect class="hit" x="440" y="1640" width="200" height="110"/><path class="usb-port" d="M480 1685 h120 v34 l-12 12 h-96 l-12 -12 z"/>`) + T(540, 1660, 'MICRO USB', 'lb sm', 'middle');
+  s += G('jack-sd', 'jack', `<rect class="hit" x="760" y="1640" width="200" height="110"/><rect class="sd-slot" x="800" y="1690" width="120" height="26" rx="4"/>`) + T(860, 1660, 'TARGETA SD', 'lb sm', 'middle') + T(860, 1752, 'ranura', 'lb xs', 'middle');
+  s += G('battery', 'btn', `<rect class="hit" x="1090" y="1640" width="220" height="110"/><rect class="bt-base" x="1110" y="1676" width="180" height="50" rx="8"/><rect class="bt-led amber" x="1118" y="1684" width="164" height="34" rx="5"/>`) + T(1200, 1660, 'PILES AA', 'lb sm', 'middle') + T(1200, 1752, '4 piles', 'lb xs', 'middle');
+  s += `</g>`;
+  s += `<g id="devs"></g><g id="halos"></g>`;
+  // jacks al damunt
+  s += `<g id="jacks">` + Object.keys(JPOS).map(jackSvg).join('') + `</g>`;
+  s += `</svg>`;
+  container.innerHTML = s;
+  const svg = container.querySelector('svg');
+  UI.svg = svg;
+  svg.querySelectorAll('.ctl').forEach(el => { UI.el[el.dataset.id] = el; });
+  svg.querySelectorAll('.meter').forEach(g => { UI.meters[g.dataset.meter] = [...g.querySelectorAll('rect')]; });
+  svg.querySelectorAll('[data-led]').forEach(e => { UI.leds[e.dataset.led] = e; });
+  for (let i = 0; i < 5; i++) UI.lcd[i] = svg.querySelector('#lcd-t' + i);
+  for (let i = 1; i <= 8; i++) UI.fnl[i] = svg.querySelector('#fnl-' + i);
+  UI.chips = svg.querySelector('#devs');
+  UI.halos = svg.querySelector('#halos');
+  // etiquetes d'accessibilitat
+  Object.keys(UI.el).forEach(id => {
+    const inf = getInfo(id);
+    const el = UI.el[id];
+    el.setAttribute('role', /^(fader|knob|gain|eq|pan|efx)/.test(id) && !/^jack/.test(id) ? 'slider' : 'button');
+    el.setAttribute('aria-label', inf ? inf.t : id);
+  });
+}
+
+/* Cerca de textos explicatius per id */
+function getInfo(id) {
+  const m = /^([a-z0-9]+)(?:-(.+))?$/i.exec(id);
+  if (!m) return null;
+  let base = m[1], p = m[2];
+  let inf = INFO[base];
+  if (base === 'knob' || base === 'sw' || base === 'jack') inf = INFO[base];
+  if (!inf && base === 'eq') inf = INFO.eq;
+  if (!inf && base === 'talk') return { t: 'Fer sonar l’aparell', what: 'Activa o desactiva el so d’un aparell connectat per veure com es mouen els nivells.', how: '', radio: '' };
+  if (!inf) return null;
+  let o = typeof inf === 'function' ? inf(p) : { ...inf };
+  if (id === 'jack-usb') o = INFO.usb;
+  if (id === 'jack-sd') o = INFO.sd;
+  if (id === 'fader-E') o = INFO.efxfader;
+  if (id === 'fader-M') o = INFO.mfader;
+  if (id === 'mute-E') o = INFO.efxmute;
+  if (id === 'mute-M') o = INFO.mmute;
+  if (id === 'rec-M') o = INFO.mrec;
+  if (id === 'sig-7' || id === 'sig-8') o = { t: 'Canals 7 i 8', what: 'Aquests canals no tenen preamplificador ni GAIN: el volum del senyal es regula a l’aparell connectat.', how: '', radio: '' };
+  if (/^(rec|mute|sel|fader|sig|insel|snd|hiz|pad26|gain)$/.test(base) || base === 'eq') {
+    o = { ...o, t: R(o.t, p) };
+  }
+  if (id.startsWith('mode-') || base === 'mode') o = INFO.mode(p);
+  if (id.startsWith('fn-')) o = INFO.fn(p);
+  return o;
+}
+
+/* Posició d'un element a coordenades del SVG */
+function svgBox(el) {
+  const svg = UI.svg;
+  const bb = el.getBBox();
+  const m = svg.getScreenCTM().inverse().multiply(el.getScreenCTM());
+  const pts = [[bb.x, bb.y], [bb.x + bb.width, bb.y], [bb.x, bb.y + bb.height], [bb.x + bb.width, bb.y + bb.height]].map(([x, y]) => {
+    const p = svg.createSVGPoint(); p.x = x; p.y = y; return p.matrixTransform(m);
+  });
+  const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+  return { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
+}
+function haloFor(id, cls) {
+  const el = UI.el[id];
+  if (!el) return null;
+  const hit = el.querySelector('.hit');
+  const b = svgBox(hit || el);
+  const r = document.createElementNS(NS, 'rect');
+  r.setAttribute('x', b.x - 4); r.setAttribute('y', b.y - 4); r.setAttribute('width', b.w + 8); r.setAttribute('height', b.h + 8);
+  r.setAttribute('rx', 12); r.setAttribute('class', 'halo ' + (cls || ''));
+  UI.halos.appendChild(r);
+  return r;
+}
+let guideHalos = [], focusHalo = null;
+function setGuide(ids) {
+  guideHalos.forEach(h => h.remove());
+  guideHalos = [];
+  (ids || []).forEach(id => { const h = haloFor(id, 'guide'); if (h) guideHalos.push(h); });
+}
+function pulse(ids) {
+  ids = [].concat(ids || []);
+  const made = ids.map(id => haloFor(id, 'pulse')).filter(Boolean);
+  if (made[0]) made[0].scrollIntoView && UI.el[ids[0]] && UI.el[ids[0]].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+  setTimeout(() => made.forEach(h => h.remove()), 2800);
+}
+
+/* Aparells endollats: cables i etiquetes */
+const CHIP_ROW = { in1: 0, in2: 1, in3: 0, in4: 1, in5: 0, in6: 1, line7: 0, sp: 1, line8: 0, xlrL: 0, xlrR: 1, phM: 0, phA: 0, phB: 0, phC: 0 };
+function chipText(S, j, dev) {
+  if (/^in/.test(j)) return S.labels[j] ? S.labels[j].split(' (')[0] : (isMic(dev) ? 'Micro ' : dev === 'guitar' ? 'Guitarra ' : 'Línia ') + j.slice(2);
+  if (j.startsWith('ph')) return 'Auric. ' + ({ M: 1, A: 2, B: 3, C: 4 }[j.slice(2)]);
+  if (j === 'xlrL') return 'Altaveu L';
+  if (j === 'xlrR') return 'Altaveu R';
+  if (j === 'sp') return 'Mòbil';
+  return DEV[dev].short;
+}
+function cableColor(j) {
+  if (/^in\d$/.test(j)) return CABLE[+j.slice(2) - 1].c;
+  if (j === 'sp') return '#18b6a8';
+  if (j.startsWith('xlr')) return '#9aa0aa';
+  return '#2a2d33';
+}
+function renderDevices(S) {
+  let s = '';
+  Object.keys(JPOS).forEach(j => {
+    const dev = S.jacks[j];
+    const el = UI.el['jack-' + j];
+    el.classList.toggle('plugged', !!dev);
+    if (!dev) { el.style.removeProperty('--ring'); return; }
+    const [x, y] = JPOS[j];
+    const col = cableColor(j);
+    el.style.setProperty('--ring', col);
+    const row = CHIP_ROW[j], cy = row ? -105 : -45;
+    let cx = x, path = `M${x} ${y} L${x} 45 L${x} ${cy + 22}`;
+    if (j === 'xlrR') { cx = 1053; path = `M${x} ${y} L1053 ${y} L1053 ${cy + 22}`; }
+    const txt = chipText(S, j, dev), w = Math.max(78, txt.length * 11 + 26);
+    const on = j.startsWith('in') && S.talk[j];
+    s += `<path class="cab-edge" d="${path}"/><path class="cab" d="${path}" style="stroke:${col}"/>` +
+      `<g class="chip" data-chip="${j}"><rect x="${cx - w / 2}" y="${cy - 22}" width="${w}" height="44" rx="22" style="stroke:${col}"/>` +
+      `<text x="${cx}" y="${cy + 7}" text-anchor="middle">${txt}</text></g>`;
+  });
+  UI.chips.innerHTML = s;
+  // port USB i SD
+  const usb = S.jacks.usb, sd = S.jacks.sd;
+  UI.el['jack-usb'].classList.toggle('plugged', !!usb);
+  UI.el['jack-sd'].classList.toggle('plugged', !!sd);
+  let u = '';
+  if (usb) {
+    const col = usb === 'computer' ? '#20b35a' : '#2a2d33';
+    u += `<path class="cab-edge" d="M600 1708 L650 1708"/><path class="cab" d="M600 1708 L650 1708" style="stroke:${col}"/>`;
+    u += `<g class="chip"><rect x="650" y="1688" width="140" height="40" rx="20" style="stroke:${col}"/><text x="720" y="1715" text-anchor="middle">${usb === 'computer' ? 'Ordinador' : 'Adaptador'}</text></g>`;
+  }
+  if (sd) u += `<rect class="sd-card" x="806" y="1693" width="108" height="20" rx="3"/>`;
+  UI.svg.querySelector('#devs').insertAdjacentHTML('beforeend', u);
+}
+
+</script>
+<script>
+/* Planificador: interpreta què vols fer i proposa un esquema de connexió */
+const PLAN = {
+  mics: 4, phones: 4, computer: true, phone: false, pads: false, music: false,
+  speakers: false, record: false, stream: false,
+  micModel: ['EM-89D', 'EM-89D', 'M04 ticDivision', 'M04 ticDivision', 'Altre micro', 'Altre micro'],
+  micType: ['mic-dyn', 'mic-dyn', 'mic-dyn', 'mic-dyn', 'mic-dyn', 'mic-dyn']
+};
+const NUMW = { un: 1, una: 1, dos: 2, dues: 2, tres: 3, quatre: 4, cinc: 5, sis: 6, set: 7, vuit: 8 };
+const toNum = (w) => (/^\d+$/.test(w) ? +w : NUMW[w.toLowerCase()]);
+const NUMRE = '(\\d+|un|una|dos|dues|tres|quatre|cinc|sis|set|vuit)';
+
+function parseText(txt) {
+  const t = ' ' + txt.toLowerCase().replace(/[.,;:!?()]/g, ' ') + ' ';
+  const found = [], ch = {};
+  let m;
+  if ((m = new RegExp(NUMRE + '\\s+(?:micr[oò]fons?|micros?|locutors?|locutores|presentadors?|presentadores|persones|alumnes|veus|narradors|convidats presencials)').exec(t))) {
+    ch.mics = Math.min(8, toNum(m[1])); found.push(ch.mics + ' micros');
+  }
+  if ((m = new RegExp(NUMRE + '\\s+(?:auriculars?|cascos?)').exec(t))) {
+    ch.phones = Math.min(8, toNum(m[1])); found.push(ch.phones + ' auriculars');
+  } else if (/cadasc[uú]|cada (?:un|una|persona|presentador|alumne)|tothom/.test(t) && /auricular/.test(t)) {
+    ch.phonesEqMics = true; found.push('un auricular per persona');
+  }
+  if (/(tel[eè]fon|m[oò]bil|trucad|convidat per|connexi[oó] remota|invitat remot)/.test(t)) { ch.phone = true; found.push('convidat per telèfon'); }
+  if (/(streaming|en directe|emissi[oó]|directe|youtube|twitch)/.test(t)) { ch.stream = true; ch.computer = true; found.push('emissió en directe'); }
+  else if (/(ordinador|port[aà]til|usb|ordinadors)/.test(t)) { ch.computer = true; found.push('ordinador'); }
+  if (/(jingle|sintonia|efectes? de so|cortina|falca|sound pad|\bpads?\b)/.test(t)) { ch.pads = true; found.push('jingles i efectes'); }
+  if (/(m[uú]sica|can[cç]o|can[cç]ons|playlist|fons musical)/.test(t)) { ch.music = true; ch.computer = true; found.push('música de l’ordinador'); }
+  if (/(altaveu|altaveus|p[uú]blic|escenari|megafonia|pati|sala)/.test(t)) { ch.speakers = true; found.push('altaveus'); }
+  if (/(grav|enregistr|podcast)/.test(t)) { ch.record = true; found.push('gravació'); }
+  if (/condensador/.test(t)) { ch.type = 'mic-cond'; found.push('micros de condensador'); }
+  else if (/din[aà]mic/.test(t)) { ch.type = 'mic-dyn'; found.push('micros dinàmics'); }
+  return { ch, found };
+}
+function applyParsed(cfg, parsed) {
+  const c = parsed.ch;
+  ['mics', 'phones', 'phone', 'computer', 'stream', 'pads', 'music', 'speakers', 'record'].forEach(k => { if (c[k] != null) cfg[k] = c[k]; });
+  if (c.phonesEqMics) cfg.phones = cfg.mics;
+  if (c.type) cfg.micType = cfg.micType.map(() => c.type);
+}
+
+function assign78(cfg) {
+  const a = { 7: null, 8: null, conflict: false };
+  if (cfg.phone) {
+    a[8] = 'phone';
+    if (cfg.pads && cfg.music) { a[7] = 'pad'; a.conflict = true; }
+    else if (cfg.pads) a[7] = 'pad';
+    else if (cfg.music) a[7] = 'usb';
+  } else if (cfg.pads && cfg.music) { a[7] = 'pad'; a[8] = 'usb'; }
+  else if (cfg.pads) a[7] = 'pad';
+  else if (cfg.music) a[7] = 'usb';
+  return a;
+}
+const PH_JACKS = [
+  { k: 'phM', n: 'MASTER OUT PHONES', sw: 'Selector: no en té (sempre és la mescla MASTER)' },
+  { k: 'phA', n: 'MONITOR OUT PHONES A', sw: 'selector a MASTER' },
+  { k: 'phB', n: 'MONITOR OUT PHONES B', sw: 'selector a MASTER' },
+  { k: 'phC', n: 'MONITOR OUT PHONES C', sw: 'selector a MASTER' }
+];
+const SRC_LABEL = { pad: 'SOUND PAD', usb: 'USB', phone: 'mòbil' };
+
+function buildPlan(cfg) {
+  const P = { cfg, mics: [], phones: [], warnings: [], steps: [], settings: [], materials: [], a78: assign78(cfg) };
+  const nm = Math.min(6, cfg.mics), np = Math.min(4, cfg.phones);
+  for (let i = 0; i < nm; i++) P.mics.push({ n: i + 1, color: CABLE[i], model: cfg.micModel[i], type: cfg.micType[i] });
+  for (let i = 0; i < np; i++) P.phones.push({ ...PH_JACKS[i], n: i + 1 });
+  if (cfg.mics > 6) P.warnings.push({ sev: 'warn', t: 'La taula només té 6 entrades de micro (MIC/LINE 1–6). He dibuixat només els 6 primers micros. Per a més veus, caldria una altra taula o compartir micros.' });
+  if (cfg.phones > 4) P.warnings.push({ sev: 'warn', t: 'La L-8 només té 4 sortides d’auriculars (1 MASTER OUT PHONES i 3 MONITOR OUT). Per a més auriculars, caldria un repartidor d’auriculars amb amplificador.' });
+  if (cfg.mics === 0) P.warnings.push({ sev: 'warn', t: 'No hi ha cap micro. Afegeix com a mínim un micro per fer un programa.' });
+  if (P.a78.conflict) P.warnings.push({ sev: 'warn', t: 'Amb el convidat per telèfon, jingles i música de l’ordinador alhora et falten canals. El canal 8 és per al mòbil i el canal 7 només pot ser una font: he triat els jingles (SOUND PAD). La música es pot posar pels mateixos jingles o canviant INPUT SEL del canal 7 a USB quan la necessitis.' });
+  if (cfg.speakers && cfg.mics) P.warnings.push({ sev: 'info', t: 'Si els altaveus són a la mateixa sala que els micros, silencia’ls o baixa’ls mentre parles: si no, sentiràs un xiulet (acoblament).' });
+  if (cfg.phones && cfg.mics) P.warnings.push({ sev: 'info', t: 'Les sortides d’auriculars de la taula són de jack gran (6,3 mm). Si els auriculars porten jack petit (3,5 mm), fes servir un adaptador.' });
+  if (cfg.phone) P.warnings.push({ sev: 'info', t: 'El connector del mòbil necessita un cable mini jack de 4 contactes (TRRS). Amb un cable normal el so del convidat entra, però ell no sent la mescla.' });
+  if (cfg.stream || cfg.computer) P.warnings.push({ sev: 'info', t: 'A l’ordinador, tria “ZOOM L-8” com a dispositiu d’àudio. A Windows cal instal·lar abans el controlador de ZOOM; si l’ordinador és un Mac normalment no cal.' });
+  const cond = P.mics.filter(m => m.type === 'mic-cond'), dyn = P.mics.filter(m => m.type === 'mic-dyn');
+  if (cond.length && dyn.length) P.warnings.push({ sev: 'info', t: 'Barreja de micros de condensador i dinàmics: el 48V s’activa per a totes les entrades alhora. Si tens dubtes, comprova que els dinàmics suportin 48V.' });
+
+  // Passos
+  const S1 = { t: 'Prepara la taula', items: [
+    'Comprova que POWER és a OFF, que els altaveus (si n’hi ha) estan apagats i que tots els GAIN i faders estan al mínim.',
+    cfg.computer ? 'Connecta el cable USB entre l’ordinador i el port micro USB (part inferior). També pot alimentar la taula; si no, fes servir l’adaptador AD-17.' : 'Connecta l’adaptador AD-17 al port micro USB (part inferior).'
+  ] };
+  if (cfg.record) S1.items.push('Posa una targeta SD (classe 10 o superior) a la ranura, amb la taula apagada.');
+  P.steps.push(S1);
+  if (P.mics.length) {
+    P.steps.push({ t: 'Connecta els micros', items: P.mics.map(m => `Micro ${m.n} (${m.model}) → cable XLR ${m.color.n} → entrada MIC/LINE ${m.n}.`).concat([
+      'Posa cada micro al seu peu de taula, davant de la boca i a uns 5–10 cm.',
+      cond.length ? 'Hi ha micros de condensador: activa 48V quan hagis engegat la taula (abans, no).' : 'Comprova que el 48V està apagat: a Arts no tenim micros de condensador.'
+    ]) });
+  }
+  if (P.phones.length) {
+    P.steps.push({ t: 'Connecta els auriculars', items: P.phones.map(p => `Auricular ${p.n} → ${p.n === 1 ? 'MASTER OUT PHONES' : 'MONITOR OUT PHONES ' + 'ABC'[p.n - 2]}.`) });
+  }
+  const S4 = { t: 'Altres aparells', items: [] };
+  if (cfg.phone) S4.items.push('Mòbil → cable TRRS de 4 contactes → connector de mòbil (entre els canals 7 i 8).');
+  if (cfg.speakers) S4.items.push('Altaveus → dos cables XLR de MASTER OUT L i MASTER OUT R als altaveus amplificats. No els engeguis encara.');
+  if (cfg.pads || cfg.music) S4.items.push('Els jingles es guarden a la taula (fitxers WAV assignats als SOUND PAD). La música de l’ordinador entra per USB.');
+  if (S4.items.length) P.steps.push(S4);
+  const S5 = { t: 'Engega', items: ['Posa POWER a ON.', cond.length ? 'Activa 48V.' : 'Comprova que 48V està apagat (a Arts no tenim micros de condensador).', cfg.speakers ? 'Ara engega els altaveus i puja’n el volum poc a poc.' : 'Comprova que la pantalla s’encén.'] };
+  P.steps.push(S5);
+  const S6 = { t: 'Ajusta el so', items: [] };
+  P.mics.forEach(m => S6.items.push(`Canal ${m.n}: demana al presentador que parli fort i puja GAIN fins que SIG es posi verd (mai vermell). Fader a 0 dB.`));
+  S6.items.push('Posa el fader MASTER a 0 dB i comprova que MUTE de MASTER està apagat.');
+  if (P.phones.length) S6.items.push('Puja poc a poc el volum de cada auricular. Cada persona regula el seu.');
+  if (cfg.phone) S6.items.push('Prem INPUT SEL del canal 8 fins que s’encengui el LED del mòbil. Regula el volum al mòbil (el canal 8 no té GAIN).');
+  if (P.a78[7] === 'pad') S6.items.push('Prem INPUT SEL del canal 7 fins que s’encenguin els pads (SOUND PAD 1–3). Prova un jingle.');
+  if (P.a78[7] === 'usb') S6.items.push('Prem INPUT SEL del canal 7 fins al LED USB 1-2 i posa música a l’ordinador.');
+  if (P.a78[8] === 'usb') S6.items.push('Prem INPUT SEL del canal 8 fins al LED USB 3-4 per a la música de l’ordinador.');
+  if (cfg.record) S6.items.push('Per gravar: prem RECORDER, REC/PLAY dels canals en vermell, REC (espera) i REC un altre cop per començar. STOP per acabar.');
+  P.steps.push(S6);
+
+  // Ajustos
+  const S = P.settings;
+  S.push(['POWER', 'ON, després d’haver connectat tot']);
+  S.push(['48V', cond.length ? 'ON (hi ha micros de condensador)' : 'OFF (micros dinàmics)']);
+  P.mics.forEach(m => S.push([`Canal ${m.n}`, 'Hi-Z i −26dB apagats, GAIN fins SIG verd, fader 0 dB, MUTE apagat, REC/PLAY apagat']));
+  if (cfg.phone) S.push(['Canal 8', 'INPUT SEL = mòbil, fader 0 dB']);
+  if (P.a78[7]) S.push(['Canal 7', 'INPUT SEL = ' + SRC_LABEL[P.a78[7]] + ', fader 0 dB']);
+  if (P.a78[8] === 'usb') S.push(['Canal 8', 'INPUT SEL = USB 3-4, fader 0 dB']);
+  S.push(['MASTER', 'fader a 0 dB, MUTE apagat']);
+  P.phones.forEach(p => S.push(['Auricular ' + p.n, p.n === 1 ? 'volum al gust, començant baix' : 'volum al gust, selector de MONITOR a MASTER (mescla comuna)']));
+
+  // Material
+  const M = P.materials;
+  M.push('1 taula de so Zoom LiveTrak L-8');
+  const mod = {};
+  P.mics.forEach(m => { mod[m.model] = (mod[m.model] || 0) + 1; });
+  Object.keys(mod).forEach(k => M.push(`${mod[k]} micro${mod[k] > 1 ? 's' : ''} ${k}`));
+  if (P.mics.length) { M.push(`${P.mics.length} peu${P.mics.length > 1 ? 's' : ''} de taula`); M.push(`${P.mics.length} cable${P.mics.length > 1 ? 's' : ''} XLR (${P.mics.map(m => m.color.n).join(', ')})`); }
+  if (P.phones.length) M.push(`${P.phones.length} auricular${P.phones.length > 1 ? 's' : ''}`);
+  M.push('1 adaptador de corrent AD-17' + (cfg.computer ? ' (o alimentar-la per USB)' : ''));
+  if (cfg.computer) M.push('1 ordinador amb cable USB (micro USB)');
+  if (cfg.phone) M.push('1 cable mini jack TRRS de 4 contactes');
+  if (cfg.speakers) M.push('2 cables XLR i altaveus amplificats');
+  if (cfg.record) M.push('1 targeta SD classe 10 o superior');
+  return P;
+}
+
+/* ---------- Dibuix de l'esquema ---------- */
+function mic(x, y, col) {
+  return `<g><rect class="dg-ico" x="${x - 9}" y="${y + 6}" width="18" height="52" rx="9"/><circle class="dg-ico" cx="${x}" cy="${y}" r="15" style="fill:${col}"/><line class="dg-line" x1="${x}" y1="${y + 58}" x2="${x}" y2="${y + 66}"/><path class="dg-line" d="M${x - 22} ${y + 74} h44"/></g>`;
+}
+function headphones(x, y) {
+  return `<g><path class="dg-line big" d="M${x - 26} ${y + 24} v-6 a26 26 0 0 1 52 0 v6"/><rect class="dg-ico" x="${x - 32}" y="${y + 20}" width="14" height="28" rx="6"/><rect class="dg-ico" x="${x + 18}" y="${y + 20}" width="14" height="28" rx="6"/></g>`;
+}
+function speaker(x, y) {
+  return `<g><rect class="dg-ico" x="${x - 26}" y="${y}" width="52" height="70" rx="8"/><circle class="dg-line" cx="${x}" cy="${y + 46}" r="14"/><circle class="dg-line" cx="${x}" cy="${y + 18}" r="6"/></g>`;
+}
+function diagramSvg(P) {
+  const cfg = P.cfg, W = 1120, H = 710;
+  const bx = 40, by = 290, bw = 860, bh = 200, by2 = by + bh;
+  const ix = (i) => 110 + (i - 1) * 92;
+  const X7 = 640, XSP = 695, X8 = 750;
+  const phx = { phM: 110, phA: 230, phB: 350, phC: 470 };
+  let s = `<svg class="diagram" viewBox="0 0 ${W} ${H}" role="img" aria-label="Esquema de connexions de la taula L-8">`;
+  s += `<rect class="dg-box" x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="16"/>`;
+  s += `<text class="dg-title" x="${bx + bw / 2 + 120}" y="${by + 112}" text-anchor="middle">Zoom LiveTrak L-8</text><text class="dg-s" x="${bx + bw / 2 + 120}" y="${by + 138}" text-anchor="middle">Esquema simplificat. A la taula real, tots els connectors són al panell superior.</text>`;
+  const cable = (d, col, edge) => `<path class="dg-edge" d="${d}"/><path class="dg-cab" d="${d}" style="stroke:${col}"/>`;
+  // entrades buides i usades
+  for (let i = 1; i <= 6; i++) {
+    const m = P.mics[i - 1];
+    s += `<circle class="dg-jack ${m ? 'used' : ''}" cx="${ix(i)}" cy="${by}" r="17" ${m ? `style="stroke:${m.color.c}"` : ''}/>`;
+    s += `<text class="dg-j" x="${ix(i)}" y="${by + 40}" text-anchor="middle">Entrada ${i}</text>`;
+  }
+  s += `<circle class="dg-jack ${P.a78[7] === 'usb' ? '' : ''}" cx="${X7}" cy="${by}" r="14"/><text class="dg-j" x="${X7}" y="${by + 40}" text-anchor="middle">7 LINE</text>`;
+  s += `<circle class="dg-jack ${cfg.phone ? 'used' : ''}" cx="${XSP}" cy="${by}" r="10" ${cfg.phone ? 'style="stroke:#18b6a8"' : ''}/><text class="dg-j" x="${XSP}" y="${by + 58}" text-anchor="middle">Mòbil</text>`;
+  s += `<circle class="dg-jack" cx="${X8}" cy="${by}" r="14"/><text class="dg-j" x="${X8}" y="${by + 40}" text-anchor="middle">8 LINE</text>`;
+  // sortides
+  ['phM', 'phA', 'phB', 'phC'].forEach((k, i) => {
+    const used = P.phones[i];
+    s += `<circle class="dg-jack ${used ? 'used' : ''}" cx="${phx[k]}" cy="${by2}" r="15"/>`;
+    s += `<text class="dg-j" x="${phx[k]}" y="${by2 - 22}" text-anchor="middle">${i === 0 ? 'Auric. MASTER' : 'Monitor ' + 'ABC'[i - 1]}</text>`;
+  });
+  s += `<circle class="dg-jack ${cfg.speakers ? 'used' : ''}" cx="640" cy="${by2}" r="17"/><circle class="dg-jack ${cfg.speakers ? 'used' : ''}" cx="760" cy="${by2}" r="17"/>`;
+  s += `<text class="dg-j" x="640" y="${by2 - 22}" text-anchor="middle">Master L</text><text class="dg-j" x="760" y="${by2 - 22}" text-anchor="middle">Master R</text>`;
+  s += `<rect class="dg-jack ${cfg.computer ? 'used' : ''}" x="${bx + bw - 14}" y="${by + 70}" width="28" height="20" rx="4" ${cfg.computer ? 'style="stroke:#20b35a"' : ''}/><text class="dg-j" x="${bx + bw - 22}" y="${by + 60}" text-anchor="end">Micro USB</text>`;
+  // micros
+  P.mics.forEach(m => {
+    const x = ix(m.n);
+    s += cable(`M${x} 214 L${x} ${by}`, m.color.c);
+    s += mic(x, 68, m.color.c);
+    s += `<text class="dg-d" x="${x}" y="176" text-anchor="middle">Micro ${m.n}</text><text class="dg-m" x="${x}" y="196" text-anchor="middle">${m.model}${m.type === 'mic-cond' ? ' · cond.' : ''}</text>`;
+  });
+  // mòbil
+  if (cfg.phone) {
+    s += cable(`M${XSP} 214 L${XSP} ${by}`, '#18b6a8');
+    s += `<g><rect class="dg-ico" x="${XSP - 24}" y="62" width="48" height="88" rx="9"/><line class="dg-line" x1="${XSP - 8}" y1="138" x2="${XSP + 8}" y2="138"/></g>`;
+    s += `<text class="dg-d" x="${XSP}" y="176" text-anchor="middle">Mòbil</text><text class="dg-s" x="${XSP}" y="196" text-anchor="middle">cable TRRS</text>`;
+  }
+  // ordinador
+  if (cfg.computer) {
+    const cx = 1000, cy = by + 36;
+    s += cable(`M${bx + bw} ${by + 80} L${cx - 70} ${by + 80}`, '#20b35a');
+    s += `<g><rect class="dg-ico" x="${cx - 70}" y="${cy - 60}" width="140" height="92" rx="8"/><path class="dg-line" d="M${cx - 90} ${cy + 44} h180"/><path class="dg-line" d="M${cx - 70} ${cy + 32} v12 M${cx + 70} ${cy + 32} v12"/></g>`;
+    s += `<text class="dg-d" x="${cx}" y="${by + 104}" text-anchor="middle">Ordinador</text><text class="dg-s" x="${cx}" y="${by + 124}" text-anchor="middle">${cfg.stream ? 'streaming' : cfg.record ? 'gravació' : 'USB'}</text>`;
+  }
+  // auriculars
+  P.phones.forEach((p, i) => {
+    const x = phx[PH_JACKS[i].k];
+    s += cable(`M${x} ${by2} L${x} 540`, '#2a2d33');
+    s += headphones(x, 580);
+    s += `<text class="dg-d" x="${x}" y="665" text-anchor="middle">Auricular ${p.n}</text>`;
+  });
+  // altaveus
+  if (cfg.speakers) {
+    [640, 760].forEach((x, i) => {
+      s += cable(`M${x} ${by2} L${x} 540`, '#9aa0aa');
+      s += speaker(x, 580);
+      s += `<text class="dg-d" x="${x}" y="675" text-anchor="middle">Altaveu ${i ? 'R' : 'L'}</text>`;
+    });
+  }
+  s += `</svg>`;
+  return s;
+}
+
+function planToText(P) {
+  let t = 'ESQUEMA DE CONNEXIÓ · Taula L-8\n\n';
+  P.steps.forEach((st, i) => { t += (i + 1) + '. ' + st.t + '\n'; st.items.forEach(x => (t += '   - ' + x + '\n')); });
+  t += '\nAjustos:\n'; P.settings.forEach(([a, b]) => (t += '   - ' + a + ': ' + b + '\n'));
+  t += '\nMaterial:\n'; P.materials.forEach(x => (t += '   - ' + x + '\n'));
+  return t;
+}
+
+/* ---------- Interfície del planificador ---------- */
+let CURRENT_PLAN = null;
+function renderPlan() {
+  const P = buildPlan(PLAN);
+  CURRENT_PLAN = P;
+  const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const out = document.getElementById('plan-result');
+  let h = `<div class="res-head"><h2>El teu esquema</h2><div class="res-actions"><button class="btn-primary" id="to-sim">Obre’l al manual interactiu</button><button class="btn-ghost" id="copy-plan">Copia el pla</button></div></div>`;
+  h += `<div class="card diagram-card">${diagramSvg(P)}<ul class="legend">`;
+  P.mics.forEach(m => { h += `<li><span class="sw" style="background:${m.color.c}"></span>Micro ${m.n} → Entrada ${m.n} <small>(cable ${m.color.n})</small></li>`; });
+  if (P.phones.length) h += `<li><span class="sw dark"></span>Auriculars → sortides d’auriculars</li>`;
+  if (PLAN.phone) h += `<li><span class="sw" style="background:#18b6a8"></span>Mòbil → connector TRRS</li>`;
+  if (PLAN.computer) h += `<li><span class="sw" style="background:#20b35a"></span>Ordinador → USB</li>`;
+  h += `</ul></div>`;
+  if (P.warnings.length) {
+    h += `<div class="card"><h3>Avisos</h3><ul class="notes">` + P.warnings.map(w => `<li class="${w.sev}"><span class="mk">${w.sev === 'warn' ? '▲' : 'i'}</span><span>${esc(w.t)}</span></li>`).join('') + `</ul></div>`;
+  }
+  h += `<div class="card"><h3>Pas a pas</h3><ol class="steps">` + P.steps.map(st => `<li><strong>${esc(st.t)}</strong><ul>${st.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></li>`).join('') + `</ol></div>`;
+  h += `<div class="two"><div class="card"><h3>Ajustos recomanats</h3><dl class="kv">` + P.settings.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('') + `</dl></div>`;
+  h += `<div class="card"><h3>Material</h3><ul class="mat">` + P.materials.map(m => `<li>${esc(m)}</li>`).join('') + `</ul></div></div>`;
+  out.innerHTML = h;
+  document.getElementById('to-sim').onclick = () => { loadPlanToSim(P); location.hash = '#manual'; };
+  document.getElementById('copy-plan').onclick = async (e) => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText(planToText(P)); b.textContent = 'Copiat'; } catch (err) { b.textContent = 'No s’ha pogut copiar'; }
+    setTimeout(() => (b.textContent = 'Copia el pla'), 1800);
+  };
+}
+
+function renderPlanForm() {
+  const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+  set('v-mics', PLAN.mics); set('v-phones', PLAN.phones);
+  document.querySelectorAll('[data-tog]').forEach(b => b.setAttribute('aria-pressed', PLAN[b.dataset.tog] ? 'true' : 'false'));
+  const n = Math.min(6, PLAN.mics);
+  document.getElementById('mic-list').innerHTML = n ? Array.from({ length: n }, (_, i) =>
+    `<div class="mic-row"><span class="sw" style="background:${CABLE[i].c}"></span><span class="mr-n">Micro ${i + 1} <small>entrada ${i + 1} · cable ${CABLE[i].n}</small></span>` +
+    `<label class="sr" for="mm-${i}">Model del micro ${i + 1}</label><select id="mm-${i}" data-mm="${i}">${MIC_MODELS.map(m => `<option${PLAN.micModel[i] === m ? ' selected' : ''}>${m}</option>`).join('')}</select>` +
+    `<label class="sr" for="mt-${i}">Tipus del micro ${i + 1}</label><select id="mt-${i}" data-mt="${i}"><option value="mic-dyn"${PLAN.micType[i] === 'mic-dyn' ? ' selected' : ''}>Dinàmic</option><option value="mic-cond"${PLAN.micType[i] === 'mic-cond' ? ' selected' : ''}>Condensador</option></select></div>`).join('') : '<p class="muted">Sense micros.</p>';
+}
+function planChanged() { renderPlanForm(); renderPlan(); }
+
+function initPlanner() {
+  document.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => {
+    const [k, d] = b.dataset.step.split(':');
+    PLAN[k] = clamp(PLAN[k] + +d, 0, k === 'mics' ? 6 : 4);
+    if (k === 'mics' && PLAN.phones > PLAN.mics && false) PLAN.phones = PLAN.mics;
+    planChanged();
+  }));
+  document.querySelectorAll('[data-tog]').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.tog;
+    PLAN[k] = !PLAN[k];
+    if (k === 'stream' && PLAN.stream) PLAN.computer = true;
+    if (k === 'music' && PLAN.music) PLAN.computer = true;
+    if (k === 'computer' && !PLAN.computer) { PLAN.stream = false; PLAN.music = false; }
+    planChanged();
+  }));
+  document.getElementById('mic-list').addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.dataset.mm != null) PLAN.micModel[+t.dataset.mm] = t.value;
+    if (t.dataset.mt != null) PLAN.micType[+t.dataset.mt] = t.value;
+    renderPlan();
+  });
+  const SCN = {
+    tertulia: { label: 'Tertúlia', cfg: { mics: 4, phones: 4, phone: false, computer: true, stream: false, pads: false, music: false, speakers: false, record: true } },
+    entrevista: { label: 'Entrevista', cfg: { mics: 2, phones: 2, phone: false, computer: true, stream: false, pads: false, music: false, speakers: false, record: true } },
+    musical: { label: 'Directe musical', cfg: { mics: 3, phones: 3, phone: false, computer: true, stream: true, pads: true, music: true, speakers: false, record: false } },
+    presentacio: { label: 'Presentació amb altaveus', cfg: { mics: 2, phones: 1, phone: false, computer: false, stream: false, pads: false, music: false, speakers: true, record: false } }
+  };
+  document.querySelectorAll('[data-scn]').forEach(b => b.addEventListener('click', () => {
+    const s = SCN[b.dataset.scn];
+    Object.assign(PLAN, s.cfg);
+    document.querySelectorAll('[data-scn]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    const f = [s.cfg.mics + ' micros', s.cfg.phones + ' auriculars'];
+    if (s.cfg.computer) f.push('ordinador'); if (s.cfg.stream) f.push('emissió en directe');
+    if (s.cfg.pads) f.push('jingles'); if (s.cfg.music) f.push('música'); if (s.cfg.speakers) f.push('altaveus'); if (s.cfg.record) f.push('gravació');
+    document.getElementById('understood').innerHTML = '<span class="muted">Proposta per a «' + s.label + '»:</span> ' + f.map(x => `<span class="chip-u">${x}</span>`).join('') + ' <span class="muted">Pots ajustar-ho a sota.</span>';
+    planChanged();
+    document.getElementById('plan-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+  planChanged();
+}
+
+</script>
+<script>
+/* Manual interactiu: esdeveniments, panells i bucle d'animació */
+let S = newState();
+const UIS = { opt: {}, infoId: null, pinned: null, tab: 'info', lesson: -1, manual: {}, fault: null, reveal: false, dirty: true, diag: null, why: '', msgUntil: 0 };
+const ENV = {}, PADT = {};
+const $ = (id) => document.getElementById(id);
+const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const splitId = (id) => { const i = id.indexOf('-'); return i < 0 ? [id, ''] : [id.slice(0, i), id.slice(i + 1)]; };
+const chKey = (p) => (/^\d+$/.test(p) ? +p : p);
+const changed = () => { UIS.dirty = true; };
+function say(msg, ms) { $('status-line').textContent = msg; UIS.msgUntil = performance.now() + (ms || 4200); }
+const selectedList = () => CH.filter(c => S.sel[c]);
+
+/* ---------- Connexions des del planificador ---------- */
+function plugPlan(cfg) {
+  Object.keys(JACKS).forEach(j => { if (j !== 'usb' && j !== 'sd') S.jacks[j] = null; });
+  S.labels = {}; S.talk = {};
+  const P = buildPlan(cfg);
+  P.mics.forEach(m => { S.jacks['in' + m.n] = m.type; S.labels['in' + m.n] = `Micro ${m.n} (${m.model})`; S.talk['in' + m.n] = true; });
+  P.phones.forEach((p, i) => (S.jacks[PH_JACKS[i].k] = 'phones'));
+  S.jacks.sp = cfg.phone ? 'phone' : null;
+  S.jacks.xlrL = S.jacks.xlrR = cfg.speakers ? 'speakers' : null;
+  S.jacks.usb = cfg.computer ? 'computer' : 'adapter';
+  S.jacks.sd = cfg.record ? 'sdcard' : null;
+  S.insel = { 7: P.a78[7] || 'line', 8: P.a78[8] || 'line' };
+  S.talk.ch7 = true; S.talk.ch8 = true;
+  S.hiz = { 1: false, 2: false };
+  Object.keys(S.pad26).forEach(k => (S.pad26[k] = false));
+  return P;
+}
+function loadPlanToSim(P) {
+  plugPlan(P.cfg);
+  presetSafe(S);
+  S.power = true; UIS.fault = null; UIS.tab = 'diag';
+  changed();
+  say('Esquema carregat. Tot és al mínim: la Revisió t’indica què cal ajustar.', 7000);
+}
+
+/* ---------- Fader i botons ---------- */
+const layerVal = (ch) => (ch === 'M' ? S.masterFader : S.fader[S.layer][ch]);
+const setLayerVal = (ch, v) => { if (ch === 'M') S.masterFader = v; else S.fader[S.layer][ch] = v; };
+function moveFader(ch, db) {
+  const lv = layerVal(ch), prevSide = Math.sign(S.phys[ch] - lv);
+  S.phys[ch] = db;
+  if (!S.picked[ch]) {
+    const side = Math.sign(db - lv);
+    if (Math.abs(db - lv) <= 1.5 || (prevSide !== 0 && side !== prevSide)) S.picked[ch] = true;
+  }
+  if (S.picked[ch]) setLayerVal(ch, db);
+  changed();
+}
+function recalcPickup() {
+  CH.concat(['E', 'M']).forEach(c => { S.picked[c] = Math.abs(S.phys[c] - layerVal(c)) <= 1.5; });
+}
+function setLayer(l) { S.layer = l; recalcPickup(); changed(); }
+
+const EQK = { high: 'hi', mid: 'mid', low: 'low' };
+function knobGet(id) {
+  const [b, p] = splitId(id), m = S.selMain;
+  if (b === 'gain') return S.gain[p];
+  if (b === 'eq') return (S.eq[m][EQK[p]] + 15) / 30;
+  if (b === 'pan') return (S.pan[m] + 1) / 2;
+  if (b === 'efx') return S.efx[m] <= -90 ? 0 : clamp((S.efx[m] + 60) / 70, 0, 1);
+  if (b === 'knob') return S.knob[p];
+  return 0;
+}
+function knobSet(id, v) {
+  const [b, p] = splitId(id);
+  v = clamp(v, 0, 1);
+  if (b === 'gain') S.gain[p] = v;
+  else if (b === 'knob') S.knob[p] = v;
+  else {
+    const t = selectedList();
+    if (!t.length) { say('Primer selecciona un canal amb el botó SEL.'); return; }
+    if (b === 'eq') { if (Math.abs(v - 0.5) < 0.02) v = 0.5; t.forEach(c => (S.eq[c][EQK[p]] = Math.round((v * 30 - 15) * 2) / 2)); }
+    if (b === 'pan') { if (Math.abs(v - 0.5) < 0.03) v = 0.5; t.forEach(c => (S.pan[c] = Math.round((v * 2 - 1) * 20) / 20)); }
+    if (b === 'efx') t.forEach(c => (S.efx[c] = v < 0.02 ? -100 : -60 + 70 * v));
+  }
+  changed();
+}
+
+function press(id) {
+  const [b, p] = splitId(id);
+  if (b === 'power') { S.power = !S.power; if (!S.power && S.rec.state !== 'stop') recStop(); say(S.power ? 'Taula encesa.' : 'Taula apagada.'); changed(); return; }
+  if (b === 'battery') { S.battery = !S.battery; say(S.battery ? 'Piles AA posades.' : 'Piles AA tretes.'); changed(); return; }
+  if (!isOn(S)) { say('La taula no té llum: engega-la amb POWER i comprova que té corrent.'); return; }
+  const c = chKey(p);
+  switch (b) {
+    case 'p48': S.p48 = !S.p48; break;
+    case 'hiz': S.hiz[c] = !S.hiz[c]; break;
+    case 'pad26': S.pad26[c] = !S.pad26[c]; break;
+    case 'sel': S.sel[c] = !S.sel[c]; if (S.sel[c]) S.selMain = c; else if (S.selMain === c) S.selMain = selectedList()[0] || c; break;
+    case 'rec': {
+      if (c === 'M') { S.recSt.M = (S.recSt.M + 1) % 3; if (S.recSt.M === 2) CH.forEach(k => (S.recSt[k] = 0)); }
+      else S.recSt[c] = S.recSt.M === 2 ? 0 : (S.recSt[c] + 1) % 3;
+      break;
+    }
+    case 'mute': S.mute[c] = !S.mute[c]; break;
+    case 'lowcut': { const t = selectedList(); if (!t.length) { say('Primer selecciona un canal amb el botó SEL.'); return; } const nv = !S.lowcut[S.selMain]; t.forEach(k => (S.lowcut[k] = nv)); break; }
+    case 'insel': {
+      const order = c === 7 ? ['line', 'usb', 'pad'] : ['line', 'phone', 'usb', 'pad'];
+      S.insel[c] = order[(order.indexOf(S.insel[c]) + 1) % order.length];
+      say('Canal ' + c + ': ' + ({ line: 'entrada LINE', usb: 'retorn USB ' + (c === 7 ? '1-2' : '3-4'), pad: 'SOUND PAD ' + (c === 7 ? '1-3' : '4-6'), phone: 'mòbil' }[S.insel[c]]) + '.');
+      break;
+    }
+    case 'snd': {
+      const ch = c <= 3 ? 7 : 8;
+      if (S.insel[ch] !== 'pad') say('Perquè soni el pad, prem INPUT SEL del canal ' + ch + ' fins que s’il·lumini SOUND PAD.', 6000);
+      else PADT[ch] = performance.now();
+      break;
+    }
+    case 'mode': S.mode = p; S.scr = null; break;
+    case 'fn': fnPress(+p); break;
+    case 'sw': { const k = 'ph' + p.slice(2); S.sw[k] = S.sw[k] === 'M' ? 'MIX' : 'M'; break; }
+  }
+  changed();
+}
+function swToggle(id) { const k = id.slice(3); S.sw[k] = S.sw[k] === 'M' ? 'MIX' : 'M'; changed(); }
+
+/* ---------- Botons de funció ---------- */
+function lcdMsg(lines, ms) { S.rec.msg = lines; S.rec.msgUntil = performance.now() + (ms || 2200); }
+function fnPress(i) {
+  const m = S.mode;
+  if (m === 'MIXER') {
+    if (i <= 4) setLayer(['M', 'A', 'B', 'C'][i - 1]);
+    else if (i === 5) { S.copyBuf = JSON.parse(JSON.stringify(S.fader[S.layer])); lcdMsg(['MIX COPY', 'Copiat: ' + (S.layer === 'M' ? 'MASTER' : 'MIX ' + S.layer)]); }
+    else if (i === 6) { if (S.copyBuf) { S.fader[S.layer] = JSON.parse(JSON.stringify(S.copyBuf)); recalcPickup(); lcdMsg(['MIX PASTE', 'Enganxat a', S.layer === 'M' ? 'MASTER' : 'MIX ' + S.layer]); } else lcdMsg(['MIX PASTE', 'Primer copia', 'una mescla']); }
+    else if (i === 7) lcdMsg(['AUDIO I/F', 'Tria PC/Mac', 'o iOS.', 'Opcions USB']);
+    else lcdMsg(['SOUND PAD', 'Assigna WAV,', 'nivell i mode', 'de cada pad']);
+  } else if (m === 'EFFECT') { S.fxType = i - 1; S.fxSel = 0; }
+  else if (m === 'SCENE') {
+    if (i <= 7) S.scr = { type: 'scene', n: i, choice: 0 };
+    else S.scr = { type: 'reset', choice: 0 };
+  } else recFn(i);
+}
+function snapshot() {
+  return JSON.parse(JSON.stringify({ fader: S.fader, mute: S.mute, lowcut: S.lowcut, eq: S.eq, pan: S.pan, efx: S.efx, insel: S.insel, fxType: S.fxType, fxp: S.fxp, masterFader: S.masterFader }));
+}
+function sceneConfirm() {
+  const sc = S.scr; if (!sc) return;
+  const cancel = sc.type === 'scene' ? sc.choice === 2 : sc.choice === 1;
+  if (!cancel) {
+    if (sc.type === 'scene' && sc.choice === 0) { S.scenes[sc.n - 1] = snapshot(); S.sceneCur = sc.n; lcdMsg(['SCENE ' + sc.n, 'Desada'], 1400); }
+    else if (sc.type === 'scene') {
+      const d = S.scenes[sc.n - 1];
+      if (!d) lcdMsg(['SCENE ' + sc.n, 'Empty (buida)'], 1400);
+      else { Object.assign(S, JSON.parse(JSON.stringify(d))); S.sceneCur = sc.n; recalcPickup(); lcdMsg(['SCENE ' + sc.n, 'Recuperada'], 1400); }
+    } else {
+      CH.forEach(c => { LAYERS.forEach(l => (S.fader[l][c] = 0)); S.mute[c] = false; S.lowcut[c] = false; S.eq[c] = { hi: 0, mid: 0, low: 0 }; S.pan[c] = 0; S.efx[c] = -100; });
+      LAYERS.forEach(l => (S.fader[l].E = 0)); S.mute.E = false; S.mute.M = false; S.masterFader = 0; S.sceneCur = null; recalcPickup();
+      lcdMsg(['RESET', 'Valors de fàbrica'], 1400);
+    }
+  }
+  S.scr = null; changed();
+}
+
+/* ---------- Gravadora ---------- */
+const armed = () => CH.some(c => S.recSt[c] === 1) || S.recSt.M === 1;
+function recStop() {
+  const R = S.rec;
+  if (R.state === 'rec') { R.len = R.t; R.has = true; lcdMsg(['Please wait...'], 1200); }
+  R.state = 'stop'; if (R.state === 'stop') R.t = 0;
+}
+function recFn(i) {
+  const R = S.rec;
+  if (i === 5) { recStop(); return; }
+  if (i === 8) { R.overdub = !R.overdub; return; }
+  if (i === 3) { S.tempo = S.tempo >= 250 ? 60 : S.tempo + 20; lcdMsg(['TEMPO', S.tempo.toFixed(1) + ' bpm']); return; }
+  if (i === 4) { lcdMsg(['SETTING', '> PROJECT', ' SYSTEM', ' SD CARD', ' METRONOME'], 3000); return; }
+  if (i === 1 || i === 2) { if (R.state === 'stop') R.t = 0; return; }
+  if (!S.jacks.sd) { lcdMsg(['NO CARD', 'Posa una targeta', 'SD amb la taula', 'apagada.'], 2800); return; }
+  if (i === 7) {
+    if (R.state === 'stop') {
+      if (!armed()) { lcdMsg(['NO TRACK', 'Prem REC/PLAY dels', 'canals fins que', 'siguin vermells.'], 3000); return; }
+      if (R.has && !R.overdub) { R.proj = projName(); R.has = false; R.t = 0; R.len = 0; }
+      R.state = 'standby';
+    } else if (R.state === 'standby') R.state = 'rec';
+  } else if (i === 6) {
+    if (R.state === 'play') R.state = 'pause';
+    else if (R.state === 'pause') R.state = 'play';
+    else if (R.state === 'stop') { if (!R.has) { lcdMsg(['NO DATA', 'Primer grava', 'alguna cosa.'], 2400); return; } R.t = 0; R.state = 'play'; }
+  }
+}
+
+/* ---------- Pantalla ---------- */
+const hms = (t) => { t = Math.floor(t); const p = (n, l) => String(n).padStart(l, '0'); return p(Math.floor(t / 3600), 3) + ':' + p(Math.floor(t / 60) % 60, 2) + ':' + p(t % 60, 2); };
+const bar = (v, n) => '#'.repeat(Math.round(v * n)).padEnd(n, '-');
+function lcdLines() {
+  const now = performance.now();
+  if (!isOn(S)) return ['', '', '', '', ''];
+  if (S.rec.msg && now < S.rec.msgUntil) return S.rec.msg.concat(['', '', '', '', '']).slice(0, 5);
+  if (S.scr && S.scr.type === 'scene') {
+    const ch = ['SAVE', 'RECALL', 'CANCEL'].map((x, i) => (S.scr.choice === i ? '[' + x + ']' : ' ' + x + ' ')).join('');
+    return ['SCENE ' + S.scr.n, S.scenes[S.scr.n - 1] ? 'Hi ha dades' : 'Empty', '', ch.slice(0, 20), 'gira i prem'];
+  }
+  if (S.scr && S.scr.type === 'reset') {
+    return ['RESET', 'Valors fàbrica?', '', (S.scr.choice === 0 ? '[RECALL]' : ' RECALL ') + (S.scr.choice === 1 ? '[CANCEL]' : ' CANCEL '), 'gira i prem'];
+  }
+  switch (S.mode) {
+    case 'MIXER': return ['MIXER', ...['M', 'A', 'B', 'C'].map(l => (S.layer === l ? '> ' : '  ') + (l === 'M' ? 'MASTER' : 'MIX ' + l))];
+    case 'EFFECT': {
+      const f = FX_TYPES[S.fxType], v = S.fxp[S.fxType];
+      return ['EFFECT', f.n, (S.fxSel === 0 ? '>' : ' ') + f.p[0].padEnd(6) + bar(v[0], 8), (S.fxSel === 1 ? '>' : ' ') + f.p[1].padEnd(6) + bar(v[1], 8), 'EFX RTN apareix'];
+    }
+    case 'SCENE': return ['SCENE', S.sceneCur ? 'No: ' + S.sceneCur : 'NOT SELECTED', S.scenes.slice(0, 4).map((x, i) => (i + 1) + (x ? '*' : '-')).join(' '), S.scenes.slice(4).map((x, i) => (i + 5) + (x ? '*' : '-')).join(' '), ''];
+    default: {
+      const R = S.rec;
+      const st = { stop: 'STOP', standby: 'STANDBY', rec: 'REC', play: 'PLAY', pause: 'PAUSE' }[R.state];
+      const n = CH.filter(c => S.recSt[c] === 1).length + (S.recSt.M === 1 ? 1 : 0);
+      return [R.proj, st.padEnd(8) + hms(R.t), S.jacks.sd ? n + ' pistes armades' : 'NO CARD', R.len ? bar(clamp(R.t / R.len, 0, 1), 16) : bar(0, 16), 'SD 03h41m' + (R.overdub ? ' OVR' : '')];
+    }
+  }
+}
+function fnLedState(i) {
+  const m = S.mode, R = S.rec;
+  if (m === 'MIXER' && i <= 4) return S.layer === ['M', 'A', 'B', 'C'][i - 1] ? 'on' : '';
+  if (m === 'EFFECT') return S.fxType === i - 1 ? 'on' : '';
+  if (m === 'SCENE') return S.sceneCur === i ? 'on' : '';
+  if (m === 'RECORDER') {
+    if (i === 6) return R.state === 'play' ? 'green' : R.state === 'pause' ? 'blinkg' : '';
+    if (i === 7) return R.state === 'rec' ? 'red' : R.state === 'standby' ? 'blinkr' : '';
+    if (i === 8) return R.overdub ? 'on' : '';
+  }
+  return '';
+}
+
+/* ---------- Entorn de mesura (animació de veu) ---------- */
+function updateEnv(t, now) {
+  const sp = (ph) => { const e = Math.abs(Math.sin(t * 5.1 + ph) * Math.sin(t * 1.7 + ph * 2)); return e < 0.1 ? -30 : -(1 - e) * 12; };
+  [1, 2, 3, 4, 5, 6].forEach(c => (ENV['in' + c] = sp(c * 1.7)));
+  ENV.ch7 = sp(11); ENV.ch8 = sp(13);
+  [7, 8].forEach(ch => { const t0 = PADT[ch]; if (t0 != null) { const el = (now - t0) / 1000; ENV['pad' + ch] = el < 1.6 ? -el * 8 : null; if (el >= 1.6) delete PADT[ch]; } else ENV['pad' + ch] = null; });
+}
+
+/* ---------- Sincronització amb el DOM ---------- */
+function setData(el, v) { if (el && el._s !== v) { el._s = v; if (v === '') el.removeAttribute('data-s'); else el.setAttribute('data-s', v); } }
+function setAttrC(el, k, v) { if (el && el['_' + k] !== v) { el['_' + k] = v; el.setAttribute(k, v); } }
+function syncControls() {
+  const on = isOn(S), E = UI.el;
+  const b = (id, v) => setData(E[id], on ? v : '');
+  setData(E.power, S.power ? 'on' : ''); setData(E.battery, S.battery ? 'on' : '');
+  b('p48', S.p48 ? 'on' : '');
+  [1, 2].forEach(c => b('hiz-' + c, S.hiz[c] ? 'on' : ''));
+  [3, 4, 5, 6].forEach(c => b('pad26-' + c, S.pad26[c] ? 'on' : ''));
+  CH.forEach(c => {
+    b('sel-' + c, S.sel[c] ? 'on' : '');
+    b('rec-' + c, ['', 'red', 'green'][S.recSt[c]]);
+    b('mute-' + c, S.mute[c] ? 'on' : '');
+  });
+  b('mute-E', S.mute.E ? 'on' : ''); b('mute-M', S.mute.M ? 'on' : ''); b('rec-M', ['', 'red', 'green'][S.recSt.M]);
+  [1, 2, 3].forEach(n => b('snd-' + n, S.insel[7] === 'pad' ? 'on' : ''));
+  [4, 5, 6].forEach(n => b('snd-' + n, S.insel[8] === 'pad' ? 'on' : ''));
+  b('lowcut', S.lowcut[S.selMain] ? 'on' : '');
+  ['MIXER', 'EFFECT', 'SCENE', 'RECORDER'].forEach(m => b('mode-' + m, S.mode === m ? 'on' : ''));
+  const L = UI.leds;
+  const led = (k, v) => setData(L[k], on ? v : '');
+  led('led-7-line', S.insel[7] === 'line' ? (S.insel[8] === 'phone' ? 'blink' : 'on') : '');
+  led('led-7-usb', S.insel[7] === 'usb' ? 'on' : '');
+  led('led-8-line', S.insel[8] === 'line' ? 'on' : '');
+  led('led-8-phone', S.insel[8] === 'phone' ? 'on' : '');
+  led('led-8-usb', S.insel[8] === 'usb' ? 'on' : '');
+  UI.el.power.querySelector('.pw-lever').setAttribute('x', S.power ? 242 : 164);
+  ['phA', 'phB', 'phC'].forEach(k => UI.el['sw-' + k].querySelector('.sw-lever').setAttribute('y', S.sw[k] === 'M' ? 326 : 354));
+  ['gain-1', 'gain-2', 'gain-3', 'gain-4', 'gain-5', 'gain-6', 'eq-high', 'eq-mid', 'eq-low', 'pan', 'efx', 'knob-phM', 'knob-phA', 'knob-phB', 'knob-phC'].forEach(id => {
+    UI.el[id].querySelector('.kn-ptr').setAttribute('transform', 'rotate(' + (-135 + 270 * knobGet(id)).toFixed(1) + ')');
+  });
+  CH.concat(['E', 'M']).forEach(c => {
+    const el = UI.el['fader-' + c];
+    const y = Y_FD0 + dbToF(S.phys[c]) * FD_LEN;
+    el.querySelector('.fd-cap').setAttribute('transform', 'translate(0,' + y.toFixed(1) + ')');
+    const mk = el.querySelector('.fd-mark');
+    if (!S.picked[c]) { mk.setAttribute('transform', 'translate(0,' + (Y_FD0 + dbToF(layerVal(c)) * FD_LEN).toFixed(1) + ')'); mk.style.display = 'block'; } else mk.style.display = 'none';
+  });
+  UI.fnl.forEach((t, i) => {
+    if (!t) return;
+    const l = FN_LABELS[S.mode][i - 1];
+    if (t._l === l) return; t._l = l;
+    const x = t.getAttribute('x'), parts = l.length > 6 && l.includes(' ') ? [l.slice(0, l.indexOf(' ')), l.slice(l.indexOf(' ') + 1)] : [l];
+    t.innerHTML = parts.map((w, k) => `<tspan x="${x}" dy="${k ? 17 : (parts.length > 1 ? -17 : 0)}">${w}</tspan>`).join('');
+  });
+  for (let i = 1; i <= 8; i++) setData(UI.el['fn-' + i], on ? fnLedState(i) : '');
+}
+function syncMeters(X) {
+  const on = isOn(S);
+  const lit = (id, lvl) => { const arr = UI.meters[id]; arr.forEach(r => { const v = on && lvl >= +r.dataset.th; if (r._l !== v) { r._l = v; r.classList.toggle('on', v); } }); };
+  CH.forEach(c => lit(c, X.post[S.layer][c]));
+  lit('E', X.efxRet[S.layer]); lit('M', X.master); lit('M2', X.master);
+  [1, 2, 3, 4, 5, 6].forEach(c => { const e = UI.el['sig-' + c]; setData(e, on ? X.sig[c] : ''); });
+  [7, 8].forEach(c => setData(UI.el['sig-' + c], ''));
+}
+function syncLCD() {
+  const lines = lcdLines();
+  lines.forEach((t, i) => { const e = UI.lcd[i]; if (e && e._t !== t) { e._t = t; e.textContent = t; } });
+}
+
+/* ---------- Pestanyes del panell ---------- */
+function setTab(t) {
+  UIS.tab = t;
+  document.querySelectorAll('.ptab').forEach(b => { const on = b.dataset.tab === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+  document.querySelectorAll('.pp').forEach(p => (p.hidden = p.dataset.p !== t));
+  renderPanels();
+}
+function renderPanels() {
+  renderFault();
+  if (UIS.tab === 'info') renderInfo();
+  else if (UIS.tab === 'diag') renderDiag();
+  else renderLessons();
+}
+
+function readout(id) {
+  const [b, p] = splitId(id), c = chKey(p);
+  switch (b) {
+    case 'gain': { const [a, z] = gainRange(S, c); return fmtDb(gainDb(S, c)) + ' · rang de ' + a + ' a ' + z + ' dB'; }
+    case 'fader': {
+      const lv = layerVal(c);
+      let t = fmtDb(lv);
+      if (!S.picked[c]) t += ' · el fader físic està a ' + fmtDb(S.phys[c]) + ': mou-lo fins al triangle';
+      return t + (c === 'M' ? '' : ' · mescla ' + (S.layer === 'M' ? 'MASTER' : 'MIX ' + S.layer));
+    }
+    case 'knob': return Math.round(S.knob[p] * 100) + ' %';
+    case 'eq': return (S.eq[S.selMain][EQK[p]] > 0 ? '+' : '') + S.eq[S.selMain][EQK[p]] + ' dB al canal ' + S.selMain;
+    case 'pan': { const v = S.pan[S.selMain]; return (v === 0 ? 'Centre' : v < 0 ? 'Esquerra ' + Math.round(-v * 100) + ' %' : 'Dreta ' + Math.round(v * 100) + ' %') + ' al canal ' + S.selMain; }
+    case 'efx': return fmtDb(S.efx[S.selMain]) + ' al canal ' + S.selMain;
+    case 'sig': { const x = UIS.X; const v = x && x.sig[c]; return v === 'g' ? 'Verd: el senyal és bo' : v === 'r' ? 'Vermell: satura' : 'Apagat: no arriba senyal'; }
+    case 'p48': return S.p48 ? 'Encès' : 'Apagat';
+    case 'hiz': return S.hiz[c] ? 'Encès' : 'Apagat';
+    case 'pad26': return S.pad26[c] ? 'Encès' : 'Apagat';
+    case 'sel': return S.sel[c] ? 'Seleccionat' : 'No seleccionat';
+    case 'rec': { const v = c === 'M' ? S.recSt.M : S.recSt[c]; return ['Apagat: entra el so del connector', 'Vermell: es gravarà', 'Verd: reprodueix una gravació'][v]; }
+    case 'mute': return (c === 'E' ? S.mute.E : c === 'M' ? S.mute.M : S.mute[c]) ? 'Silenciat (llum encesa)' : 'Actiu (llum apagada)';
+    case 'lowcut': return S.lowcut[S.selMain] ? 'Encès al canal ' + S.selMain : 'Apagat al canal ' + S.selMain;
+    case 'insel': return 'Font actual: ' + ({ line: 'LINE', usb: 'USB', pad: 'SOUND PAD', phone: 'mòbil' }[S.insel[c]]);
+    case 'sw': { const k = 'ph' + p.slice(2); return S.sw[k] === 'M' ? 'MASTER' : 'MIX ' + p.slice(2); }
+    case 'power': return S.power ? 'ON' : 'OFF';
+    case 'jack': { const d = S.jacks[p]; return d ? 'Endollat: ' + DEV[d].name : 'Buit. Clica per endollar-hi alguna cosa.'; }
+    case 'mode': return S.mode === p ? 'Mode actiu' : '';
+    case 'battery': return S.battery ? 'Posades' : 'No posades';
+  }
+  return '';
+}
+
+/* ---------- Guia: sobre què actua el control seleccionat ---------- */
+const PH_NAMES = { phM: 'auricular MASTER', phA: 'auricular MONITOR A', phB: 'auricular MONITOR B', phC: 'auricular MONITOR C' };
+function selText() {
+  const s = selectedList();
+  return s.length ? (s.length === 1 ? 'el canal ' + s[0] : 'els canals ' + s.join(', ')) : null;
+}
+function fnGuide(i) {
+  const m = S.mode, lab = FN_LABELS[m][i - 1];
+  const REC = ['Rebobina la gravació.', 'Avança la gravació.', 'Canvia la velocitat de reproducció.', 'Obre els ajustos del gravador.', 'Atura la gravació o la reproducció.', 'Reprodueix la gravació (REC/PLAY del canal en verd).', 'Prepara la gravació (en espera) i, prement-lo de nou, comença a gravar.', 'Grava a sobre d’una gravació existent.'];
+  const MIX = ['Mostra els faders de la mescla MASTER (la que surt als altaveus).', 'Mostra els faders de la mescla MIX A (auricular MONITOR A).', 'Mostra els faders de la mescla MIX B (auricular MONITOR B).', 'Mostra els faders de la mescla MIX C (auricular MONITOR C).', 'Copia els valors de la mescla que veus ara.', 'Enganxa els valors copiats a la mescla que veus ara.', 'Tria la manera de connectar-se a l’ordinador o al mòbil per USB.', 'Configura els sons dels SOUND PAD.'];
+  let what;
+  if (m === 'MIXER') what = MIX[i - 1];
+  else if (m === 'EFFECT') what = 'Tria l’efecte «' + lab + '» per a tota la taula (només n’hi ha un de actiu alhora).';
+  else if (m === 'SCENE') what = i <= 7 ? 'Desa o carrega l’escena ' + i + ': una foto de tots els ajustos de la mescla.' : 'Torna tots els ajustos de la taula al valor inicial.';
+  else what = REC[i - 1];
+  return { t: 'Botó de funció ' + i + ': ' + lab, what, how: 'Aquest botó canvia de funció segons el mode (MIXER, EFFECT, SCENE o RECORDER). Ara estàs al mode ' + m + '.', radio: '' };
+}
+function scopeOf(id) {
+  const [b, p] = splitId(id), c = chKey(p), sel = selText();
+  const layer = S.layer === 'M' ? 'MASTER' : 'MIX ' + S.layer;
+  const R_ = (label, ids) => ({ label, ids });
+  const out = { acts: '', rel: [] };
+  switch (b) {
+    case 'gain':
+      out.acts = 'Només el canal ' + c + ' (entrada MIC/LINE ' + c + '). Actua abans del fader i abans de totes les mescles; no canvia cap altre canal.';
+      out.rel = [R_('LED SIG ' + c, ['sig-' + c]), R_('Fader ' + c, ['fader-' + c])];
+      if (c <= 2) out.rel.push(R_('Hi-Z ' + c, ['hiz-' + c])); else out.rel.push(R_('−26dB ' + c, ['pad26-' + c]));
+      break;
+    case 'hiz': case 'pad26':
+      out.acts = 'Només el canal ' + c + ', a l’entrada. Canvia el marge del GAIN d’aquest canal.';
+      out.rel = [R_('GAIN ' + c, ['gain-' + c])]; break;
+    case 'sig':
+      out.acts = c <= 6 ? 'Indicador del canal ' + c + ', mesurat just després del GAIN. Verd = bon nivell, vermell = massa fort.' : 'Indicador del canal ' + c + '. Aquest canal no té GAIN: el nivell es regula a l’aparell connectat.';
+      out.rel = c <= 6 ? [R_('GAIN ' + c, ['gain-' + c])] : [R_('Fader ' + c, ['fader-' + c])]; break;
+    case 'mute':
+      if (c === 'M') out.acts = 'La mescla MASTER sencera: talla tot el que surt pels altaveus (MASTER OUT) i per l’auricular MASTER.';
+      else if (c === 'E') out.acts = 'Només el retorn de l’efecte (EFX RTN), a totes les mescles.';
+      else out.acts = 'Només el canal ' + c + ', a totes les mescles (MASTER, MIX A, B i C) i també a l’enviament d’efecte. No afecta la gravació a la SD.';
+      out.rel = c === 'M' ? [R_('Fader MASTER', ['fader-M'])] : c === 'E' ? [R_('Fader EFX RTN', ['fader-E'])] : [R_('Fader ' + c, ['fader-' + c])]; break;
+    case 'rec':
+      out.acts = c === 'M' ? 'La mescla MASTER: grava o reprodueix el so final de la taula.' : 'Només el canal ' + c + ': grava el que entra per aquest canal a la SD (vermell) o reprodueix un fitxer gravat (verd).'; break;
+    case 'sel':
+      out.acts = 'Tria quin canal retoquen la zona blava (EFX, PAN, LOW CUT i equalitzador). Ara hi ha seleccionats: ' + (sel ? sel : 'cap canal') + '.';
+      out.rel = [R_('Zona blava: EQ', ['eq-high', 'eq-mid', 'eq-low', 'pan', 'lowcut', 'efx'])]; break;
+    case 'fader': {
+      if (c === 'M') { out.acts = 'El volum general de la mescla MASTER: puja o baixa tots els canals alhora cap als altaveus i els auriculars amb selector a MASTER.'; break; }
+      if (c === 'E') { out.acts = 'El retorn de l’efecte (EFX RTN) a la mescla que veus ara (' + layer + ').'; break; }
+      const dest = S.layer === 'M' ? 'MASTER OUT (altaveus), auricular MASTER i els MONITOR amb selector a MASTER' : 'l’auricular MONITOR ' + S.layer + ' (només si el seu selector és a MIX ' + S.layer + ')';
+      out.acts = 'Només el canal ' + c + ', a la mescla que veus ara: ' + layer + '. Aquesta mescla s’escolta a ' + dest + '. Cada mescla té els seus propis faders.';
+      out.rel = [R_('Botons de mescla (mode MIXER)', ['fn-1', 'fn-2', 'fn-3', 'fn-4']), R_('MUTE ' + c, ['mute-' + c])]; break;
+    }
+    case 'eq': case 'pan': case 'lowcut': case 'efx': {
+      const what = b === 'pan' ? 'la posició esquerra/dreta' : b === 'lowcut' ? 'el filtre de greus' : b === 'efx' ? 'l’enviament a l’efecte' : 'l’equalitzador';
+      out.acts = sel ? 'Actua sobre ' + sel + ' (els que tenen el botó SEL encès): ' + what + '. No canvia els altres canals.' : 'Cap canal seleccionat: no farà res fins que premis SEL en algun canal.';
+      out.rel = [R_('Botons SEL', ['sel-1', 'sel-2', 'sel-3', 'sel-4', 'sel-5', 'sel-6', 'sel-7', 'sel-8'])];
+      if (b === 'efx') out.rel.push(R_('Fader EFX RTN', ['fader-E']));
+      break;
+    }
+    case 'insel':
+      out.acts = 'Només el canal ' + c + ': tria quina font hi entra (' + (c === 7 ? 'LINE, USB 1-2 o SOUND PAD 1-3' : 'LINE, mòbil, USB 3-4 o SOUND PAD 4-6') + ').';
+      out.rel = [R_('Fader ' + c, ['fader-' + c])]; break;
+    case 'snd':
+      out.acts = 'El SOUND PAD ' + p + ' sona pel canal ' + (+p <= 3 ? 7 : 8) + ' si el seu INPUT SEL està a SOUND PAD.';
+      out.rel = [R_('INPUT SEL ' + (+p <= 3 ? 7 : 8), ['insel-' + (+p <= 3 ? 7 : 8)]), R_('Fader ' + (+p <= 3 ? 7 : 8), ['fader-' + (+p <= 3 ? 7 : 8)])]; break;
+    case 'knob': case 'sw':
+      if (PH_NAMES[p]) { out.acts = b === 'knob' ? 'Només el volum de l’' + PH_NAMES[p] + '. No canvia la mescla ni els altres auriculars.' : 'Només la sortida de l’' + PH_NAMES[p] + ': tria MASTER (mescla general) o la seva mescla pròpia.'; out.rel = b === 'sw' ? [R_('Volum de l’' + PH_NAMES[p], ['knob-' + p])] : [R_('Selector de l’' + PH_NAMES[p], ['sw-' + p])]; }
+      break;
+    case 'power':
+      out.acts = 'Tota la taula a la vegada. Cal tenir connectat el cable USB (o l’adaptador) perquè s’engegui.'; break;
+    case 'p48':
+      out.acts = 'Totes les entrades MIC/LINE 1–6 alhora. A Arts no tenim micros de condensador: ha de quedar sempre apagat.'; break;
+    case 'mode':
+      out.acts = 'Canvia què fan els 8 botons de funció (sota la pantalla). Ara: ' + S.mode + '.'; out.rel = [R_('Botons de funció', ['fn-1', 'fn-2', 'fn-3', 'fn-4', 'fn-5', 'fn-6', 'fn-7', 'fn-8'])]; break;
+    case 'fn':
+      out.acts = 'Ara mateix fa això perquè estàs al mode ' + S.mode + '.'; out.rel = [R_('Botons de mode', ['mode-MIXER', 'mode-EFFECT', 'mode-SCENE', 'mode-RECORDER'])]; break;
+    case 'jack': {
+      const m = /^in(\d)$/.exec(p);
+      if (m) { out.acts = 'Entrada MIC/LINE ' + m[1] + ': el que hi connectis arriba només al canal ' + m[1] + '.'; out.rel = [R_('GAIN ' + m[1], ['gain-' + m[1]]), R_('Fader ' + m[1], ['fader-' + m[1]])]; }
+      else if (p === 'line7' || p === 'line8') out.acts = 'Entrada LINE del canal ' + p.slice(4) + '. Arriba només a aquest canal si INPUT SEL és a LINE.';
+      else if (p === 'sp') out.acts = 'Connector de mòbil (TRRS): arriba només al canal 8 si INPUT SEL és a mòbil.';
+      else if (PH_NAMES[p]) out.acts = 'Sortida de l’' + PH_NAMES[p] + (p === 'phM' ? ': sempre és la mescla MASTER.' : ': depèn del selector MASTER / MIX de la seva sortida.');
+      else if (p === 'xlrL' || p === 'xlrR') out.acts = 'Sortida MASTER ' + p.slice(3) + ': la mescla general cap als altaveus.';
+      else if (p === 'usb') out.acts = 'Alimenta la taula i comunica amb l’ordinador: envia i rep so pels canals USB.';
+      else if (p === 'sd') out.acts = 'Targeta SD: guarda les gravacions i el projecte.';
+      break;
+    }
+  }
+  return out;
+}
+let selHalo = null;
+function syncSelHalo() {
+  if (selHalo) { selHalo.remove(); selHalo = null; }
+  if (UIS.pinned) selHalo = haloFor(UIS.pinned, 'sel');
+}
+function renderInfo() {
+  const box = $('panel-info');
+  const id = UIS.pinned || UIS.infoId;
+  if (!id) {
+    syncSelHalo();
+    box.innerHTML = `<div class="info-empty"><h3>Explora la taula</h3><p>Passa el ratolí o toca qualsevol botó, potenciòmetre, fader o connector i aquí t’explicaré què fa en català.</p><p>Prova-ho: arrossega un fader, gira un GAIN, o clica un connector per endollar-hi un micro.</p></div>`;
+    return;
+  }
+  let inf = getInfo(id);
+  if (id.startsWith('fn-')) inf = fnGuide(+id.slice(3));
+  if (!inf) { box.innerHTML = ''; return; }
+  const ro = readout(id), sc = scopeOf(id);
+  box.innerHTML = `<h3>${esc(inf.t)}</h3>${ro ? `<p class="readout" id="readout">${esc(ro)}</p>` : '<p class="readout" id="readout" hidden></p>'}` +
+    `<div class="blk"><h4>Què fa</h4><p>${esc(inf.what)}</p></div>` +
+    (sc.acts ? `<div class="blk scope"><h4>Sobre què actua</h4><p>${esc(sc.acts)}</p>${sc.rel.length ? `<div class="qa">${sc.rel.map(r => `<button class="where" data-f="${r.ids.join(' ')}">${esc(r.label)}</button>`).join('')}</div>` : ''}</div>` : '') +
+    (inf.how ? `<div class="blk"><h4>Com s’usa</h4><p>${esc(inf.how)}</p></div>` : '') +
+    (inf.radio ? `<div class="blk radio"><h4>A la ràdio</h4><p>${esc(inf.radio)}</p></div>` : '') +
+    (UIS.pinned ? `<button class="btn-ghost sm" id="unpin">Deixa de fixar</button>` : '');
+  const u = $('unpin'); if (u) u.onclick = () => { UIS.pinned = null; renderInfo(); };
+  syncSelHalo();
+}
+function showInfo(id, pin) {
+  if (pin) UIS.pinned = id;
+  UIS.infoId = id;
+  if (UIS.tab === 'info') renderInfo();
+}
+function liveReadout() {
+  if (UIS.tab !== 'info') return;
+  const id = UIS.pinned || UIS.infoId, r = $('readout');
+  if (!id || !r) return;
+  const t = readout(id);
+  if (r.textContent !== t) { r.textContent = t; r.hidden = !t; }
+}
+
+/* ---------- Connexions ---------- */
+const JGROUPS = [
+  ['Entrades', ['in1', 'in2', 'in3', 'in4', 'in5', 'in6', 'line7', 'line8', 'sp']],
+  ['Sortides', ['phM', 'phA', 'phB', 'phC', 'xlrL', 'xlrR']],
+  ['Part inferior', ['usb', 'sd']]
+];
+const talkKeys = (j) => (/^in\d$/.test(j) ? [j] : j === 'line7' ? ['ch7'] : j === 'line8' || j === 'sp' ? ['ch8'] : j === 'usb' ? ['ch7', 'ch8'] : []);
+function renderFault() {
+  const box = $('fault-box'); if (!box) return;
+  box.innerHTML = UIS.fault
+    ? `<div class="fault"><strong>Hi ha una avaria amagada.</strong> Escolta i mira els LED per trobar-la. ${UIS.reveal ? `<p class="solution">Solució: ${esc(UIS.fault)}</p>` : '<button class="btn-ghost sm" data-act="reveal">Mostra la solució</button>'}</div>`
+    : '';
+}
+const isSourceJack = (j, dev) => dev && (/^in\d$/.test(j) || j === 'line7' || j === 'line8' || j === 'sp' || dev === 'computer');
+function setJack(j, dev) {
+  S.jacks[j] = dev || null;
+  if (dev) talkKeys(j).forEach(k => { if (S.talk[k] == null) S.talk[k] = true; });
+  if (dev === 'mic-cond' || dev === 'mic-dyn') S.talk[j] = true;
+  changed();
+}
+
+/* ---------- Diagnòstic ---------- */
+const SEV = { err: ['✕', 'Error'], warn: ['▲', 'Avís'], info: ['i', 'Informació'], ok: ['✓', 'Correcte'] };
+function updateDiag() {
+  UIS.diag = diagnose(S);
+  UIS.X = calc(S, null);
+  const d = UIS.diag, pill = $('status-pill');
+  const hasConn = sourcesOrOutputs();
+  let cls = 'ok', txt = '✓ Tot correcte';
+  if (d.counts.err) { cls = 'err'; txt = '✕ ' + d.counts.err + (d.counts.err > 1 ? ' errors' : ' error') + (d.counts.warn ? ' · ' + d.counts.warn + (d.counts.warn > 1 ? ' avisos' : ' avís') : ''); }
+  else if (d.counts.warn) { cls = 'warn'; txt = '▲ ' + d.counts.warn + (d.counts.warn > 1 ? ' avisos' : ' avís'); }
+  else if (!hasConn) { cls = 'info'; txt = 'i Sense connexions'; }
+  pill.className = 'pill ' + cls; pill.textContent = txt;
+  $('tab-diag-badge').textContent = d.counts.err ? d.counts.err : '';
+}
+const sourcesOrOutputs = () => sources(S).length || outputs(S).length;
+function renderDiag() {
+  const box = $('panel-diag'), d = UIS.diag;
+  if (!d) return;
+  if (UIS.fault && !UIS.reveal && !UIS.showDiag) {
+    box.innerHTML = `<div class="fault"><strong>Mode repte.</strong> Hi ha una avaria amagada. Intenta trobar-la sense mirar la Revisió. Quan vulguis ajuda, mostra-la.</div><button class="btn-primary sm" id="show-diag">Mostra la Revisió</button>`;
+    $('show-diag').onclick = () => { UIS.showDiag = true; renderDiag(); };
+    return;
+  }
+  const esc2 = esc;
+  let h = '';
+  h += `<h4 class="gh">Avisos de la taula</h4>`;
+  d.groups.forEach(g => {
+    h += `<section class="dg ${g.status}"><header><span class="ic ${g.status}" aria-hidden="true">${SEV[g.status][0]}</span><h5>${esc2(g.title)}</h5><span class="sr">${SEV[g.status][1]}</span></header><ul>`;
+    g.items.forEach(it => {
+      h += `<li class="${it.sev}"><span class="ic ${it.sev}" aria-hidden="true">${SEV[it.sev][0]}</span><div><span class="sr">${SEV[it.sev][1]}: </span>${esc2(it.text)}${it.fix ? `<div class="fix">Què fer: ${esc2(it.fix)}</div>` : ''}${it.focus.length ? `<button class="where" data-f="${it.focus.join(' ')}">On és?</button>` : ''}</div></li>`;
+    });
+    h += `</ul></section>`;
+  });
+  box.innerHTML = h;
+}
+
+/* ---------- Lliçons ---------- */
+const LESSON_SETUP = {
+  preparar: () => { Object.keys(JACKS).forEach(j => { S.jacks[j] = null; }); presetRadio(S); S.power = true; },
+  engegar: () => { Object.keys(JACKS).forEach(j => { if (j !== 'usb') S.jacks[j] = null; }); presetSafe(S); S.power = true; },
+  gain: () => { plugPlan(PLAN); presetSafe(S); S.power = true; },
+  auriculars: () => { plugPlan(PLAN); presetRadio(S); S.masterFader = -100; S.phys.M = -100; Object.keys(S.knob).forEach(k => (S.knob[k] = 0)); CH.forEach(c => setFaderAll(S, c, -100)); },
+  mobil: () => { plugPlan({ ...PLAN, phone: true }); presetRadio(S); S.insel = { 7: 'line', 8: 'line' }; },
+  to: () => { plugPlan(PLAN); presetRadio(S); },
+  gravar: () => { plugPlan({ ...PLAN, record: false }); presetRadio(S); S.jacks.sd = null; }
+};
+const stepsOf = (L) => (typeof L.steps === 'function' ? L.steps(UIS.opt[L.id] || L.opts.def) : L.steps);
+function lessonState() {
+  const L = LESSONS[UIS.lesson], X0 = calc(S, null), steps = stepsOf(L);
+  const done = steps.map((st, i) => (st.done ? !!st.done(S, X0) : !!(UIS.manual[L.id] && UIS.manual[L.id][i])));
+  let cur = done.findIndex(d => !d);
+  return { L, done, cur, steps };
+}
+function renderLessons() {
+  const box = $('panel-lessons');
+  if (UIS.lesson < 0) {
+    setGuide([]);
+    box.innerHTML = `<p class="muted">Tria una lliçó. Cada pas il·lumina els controls que has de tocar a la taula.</p>` + LESSONS.map((l, i) => `<button class="lesson" data-l="${i}"><strong>${i + 1}. ${esc(l.t)}</strong><span>${esc(l.intro)}</span></button>`).join('');
+    return;
+  }
+  const { L, done, cur, steps } = lessonState();
+  let h = `<button class="btn-ghost sm" data-act="lback">← Lliçons</button><h3>${esc(L.t)}</h3><p class="muted">${esc(L.intro)}</p>`;
+  if (L.opts) {
+    const sel = UIS.opt[L.id] || L.opts.def;
+    h += `<fieldset class="lopts"><legend>${esc(L.opts.label)}</legend>` + L.opts.choices.map(o => `<button type="button" class="lopt" data-act="lopt" data-v="${o.v}" aria-pressed="${o.v === sel}"><b>${esc(o.t)}</b><span>${esc(o.d)}</span></button>`).join('') + `</fieldset>`;
+  }
+  h += `<ol class="lsteps">`;
+  steps.forEach((st, i) => {
+    const state = done[i] ? 'done' : i === cur ? 'cur' : 'todo';
+    h += `<li class="${state}"><span class="ic ${done[i] ? 'ok' : ''}" aria-hidden="true">${done[i] ? '✓' : i + 1}</span><div>${esc(st.txt)}` +
+      (state === 'cur' && !st.done ? `<p class="manual-note">${esc(st.note || 'Aquest pas el fas tu a l’estudi, la taula no ho pot comprovar. Confirma’l quan estigui fet.')}</p>` : '') +
+      (state === 'cur' ? `<div class="lact"><button class="where" data-f="${st.ids.join(' ')}">On és?</button>${st.done ? '' : `<button class="btn-primary sm" data-act="lmanual" data-i="${i}">Confirmo que ho he fet</button>`}</div>` : '') + `</div></li>`;
+  });
+  h += `</ol>`;
+  if (cur === -1) h += `<div class="fault good"><strong>Lliçó acabada.</strong> Prova la següent o torna a començar.</div>`;
+  h += `<button class="btn-ghost sm" data-act="lreset">Torna a començar aquesta lliçó</button>`;
+  box.innerHTML = h;
+  setGuide(cur >= 0 ? steps[cur].ids : []);
+}
+function lessonTick() {
+  if (UIS.lesson < 0 || UIS.tab !== 'lessons') return;
+  const { done, cur } = lessonState(), sig = done.join() + cur;
+  if (sig !== UIS.lsig) { UIS.lsig = sig; renderLessons(); }
+}
+
+/* ---------- Menú de connectors ---------- */
+let menuJack = null;
+function openJackMenu(j, x, y) {
+  menuJack = j;
+  const m = $('jmenu'), cur = S.jacks[j];
+  let h = `<div class="jm-t">${esc(JACKS[j].name)}</div>`;
+  JACKS[j].accept.forEach(d => { h += `<button data-dev="${d}"${cur === d ? ' class="cur"' : ''}>${esc(DEV[d].name)}</button>`; });
+  const tk = talkKeys(j);
+  if (isSourceJack(j, cur) && tk.length) {
+    const talking = tk.every(k => S.talk[k]), mic = /^in\d$/.test(j) || j === 'line7' && false;
+    h += `<button data-talk="${tk.join(',')}">${talking ? (/^in\d$/.test(j) ? 'Que no parli ningú' : 'Silencia’l') : (/^in\d$/.test(j) ? 'Que algú parli' : 'Que soni')}</button>`;
+  }
+  if (cur) h += `<button data-dev="" class="rm">Desendolla</button>`;
+  m.innerHTML = h; m.hidden = false;
+  const r = m.getBoundingClientRect();
+  m.style.left = Math.min(x, window.innerWidth - r.width - 8) + 'px';
+  m.style.top = Math.min(y, window.innerHeight - r.height - 8) + 'px';
+  const f = m.querySelector('button'); if (f) f.focus();
+}
+function closeMenu() { $('jmenu').hidden = true; menuJack = null; }
+
+/* ---------- Esdeveniments ---------- */
+let drag = null, encAcc = 0;
+function svgPt(e) { const p = UI.svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(UI.svg.getScreenCTM().inverse()); }
+function tip(e, text) { const t = $('tip'); if (!text) { t.hidden = true; return; } t.hidden = false; t.textContent = text; t.style.left = e.clientX + 16 + 'px'; t.style.top = e.clientY - 34 + 'px'; }
+function encTurn(n) {
+  S.encAngle = (S.encAngle || 0) + n * 18;
+  UI.svg.querySelector('.enc-ptr').setAttribute('transform', 'translate(1322,858) rotate(' + S.encAngle + ')');
+  if (!isOn(S)) return;
+  if (S.scr) { const max = S.scr.type === 'scene' ? 2 : 1; S.scr.choice = clamp(S.scr.choice + n, 0, max); }
+  else if (S.mode === 'EFFECT') { const v = S.fxp[S.fxType]; v[S.fxSel] = clamp(Math.round((v[S.fxSel] + n * 0.05) * 100) / 100, 0, 1); }
+  changed();
+}
+function encPress() {
+  if (!isOn(S)) return;
+  if (S.scr) sceneConfirm();
+  else if (S.mode === 'EFFECT') S.fxSel = 1 - S.fxSel;
+  changed();
+}
+function onDown(e) {
+  const el = e.target.closest('.ctl');
+  if (!el) { UIS.pinned = null; if (UIS.tab === 'info') renderInfo(); return; }
+  const id = el.dataset.id, [b] = splitId(id);
+  e.preventDefault();
+  el.focus({ preventScroll: true });
+  if (UIS.tab !== 'info' && !(UIS.tab === 'lessons' && UIS.lesson >= 0)) setTab('info');
+  showInfo(id, true);
+  if (b === 'jack') { openJackMenu(id.slice(5), e.clientX, e.clientY); return; }
+  if (b === 'knob' || b === 'gain' || b === 'eq' || b === 'pan' || b === 'efx') { drag = { t: 'knob', id, y0: e.clientY, v0: knobGet(id) }; tip(e, readout(id)); return; }
+  if (b === 'fader') {
+    const c = chKey(splitId(id)[1]);
+    const cap = Y_FD0 + dbToF(S.phys[c]) * FD_LEN;
+    drag = { t: 'fader', c, off: svgPt(e).y - cap }; tip(e, readout(id)); return;
+  }
+  if (b === 'enc') { drag = { t: 'enc', y0: e.clientY, moved: false, acc: 0 }; return; }
+  if (b === 'sw') { swToggle(id); return; }
+  if (b === 'lcd') return;
+  press(id);
+}
+function onMove(e) {
+  if (!drag) return;
+  if (drag.t === 'knob') { knobSet(drag.id, drag.v0 + (drag.y0 - e.clientY) / (e.shiftKey ? 700 : 190)); tip(e, readout(drag.id)); }
+  else if (drag.t === 'fader') {
+    let f = (svgPt(e).y - drag.off - Y_FD0) / FD_LEN; f = clamp(f, 0, 1);
+    let db = fToDb(f); if (f >= 0.985) db = -100; if (Math.abs(db) < 0.6) db = 0;
+    moveFader(drag.c, db); tip(e, readout('fader-' + drag.c));
+  } else if (drag.t === 'enc') {
+    const dy = drag.y0 - e.clientY;
+    if (Math.abs(dy) > 4) drag.moved = true;
+    const steps = Math.trunc(dy / 12) - drag.acc;
+    if (steps) { drag.acc += steps; encTurn(steps); }
+  }
+}
+function onUp() { if (drag && drag.t === 'enc' && !drag.moved) encPress(); drag = null; tip(null, ''); }
+
+function onKey(e) {
+  const el = e.target.closest && e.target.closest('.ctl');
+  if (!el) return;
+  const id = el.dataset.id, [b, p] = splitId(id);
+  const k = e.key;
+  const up = k === 'ArrowUp' || k === 'ArrowRight', down = k === 'ArrowDown' || k === 'ArrowLeft';
+  if (b === 'fader' && (up || down || k === 'PageUp' || k === 'PageDown')) {
+    e.preventDefault();
+    const c = chKey(p), f = dbToF(S.phys[c]) + ((up || k === 'PageUp') ? -1 : 1) * (k.startsWith('Page') ? 0.1 : 0.02);
+    let db = fToDb(clamp(f, 0, 1)); if (f >= 0.985) db = -100; if (Math.abs(db) < 0.6) db = 0;
+    moveFader(c, db); showInfo(id, true); return;
+  }
+  if (/^(knob|gain|eq|pan|efx)$/.test(b) && (up || down || k === 'PageUp' || k === 'PageDown')) {
+    e.preventDefault();
+    knobSet(id, knobGet(id) + ((up || k === 'PageUp') ? 1 : -1) * (k.startsWith('Page') ? 0.1 : 0.03)); showInfo(id, true); return;
+  }
+  if (b === 'enc') { if (up || down) { e.preventDefault(); encTurn(up ? 1 : -1); } else if (k === 'Enter' || k === ' ') { e.preventDefault(); encPress(); } return; }
+  if (k === 'Enter' || k === ' ') {
+    e.preventDefault(); showInfo(id, true);
+    if (b === 'jack') { const r = el.getBoundingClientRect(); openJackMenu(id.slice(5), r.left + r.width / 2, r.top + r.height / 2); }
+    else if (b === 'sw') swToggle(id);
+    else if (b !== 'lcd' && b !== 'sig') press(id);
+  }
+}
+
+function initManual() {
+  buildConsole($('console'));
+  plugPlan(PLAN); presetRadio(S);
+  renderDevices(S);
+  const svg = UI.svg;
+  svg.addEventListener('pointerdown', onDown);
+  window.addEventListener('pointermove', onMove);
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onUp);
+  svg.addEventListener('keydown', onKey);
+  svg.addEventListener('wheel', (e) => { const el = e.target.closest('.ctl'); if (el && el.dataset.id === 'enc') { e.preventDefault(); encTurn(e.deltaY < 0 ? 1 : -1); } }, { passive: false });
+  svg.addEventListener('pointerover', (e) => { const el = e.target.closest('.ctl'); if (el && !drag && !UIS.pinned) showInfo(el.dataset.id, false); });
+  svg.addEventListener('focusin', (e) => {
+    const el = e.target.closest && e.target.closest('.ctl');
+    if (!el) return;
+    if (el.matches(':focus-visible')) { if (focusHalo) focusHalo.remove(); focusHalo = haloFor(el.dataset.id, 'focus'); }
+    if (!drag && !UIS.pinned) showInfo(el.dataset.id, false);
+  });
+  svg.addEventListener('focusout', () => { if (focusHalo) { focusHalo.remove(); focusHalo = null; } });
+  $('jmenu').addEventListener('click', (e) => {
+    const t = e.target.closest('button[data-talk]');
+    if (t && menuJack) { const on = !t.dataset.talk.split(',').every(k => S.talk[k]); t.dataset.talk.split(',').forEach(k => (S.talk[k] = on)); closeMenu(); changed(); return; }
+    const b = e.target.closest('button[data-dev]'); if (!b || !menuJack) return; setJack(menuJack, b.dataset.dev); closeMenu();
+  });
+  document.addEventListener('pointerdown', (e) => { if (!$('jmenu').hidden && !e.target.closest('#jmenu') && !e.target.closest('.jack')) closeMenu(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMenu(); UIS.pinned = null; if (UIS.tab === 'info') renderInfo(); } });
+  document.querySelectorAll('.ptab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+  $('status-pill').addEventListener('click', () => setTab('diag'));
+  const side = $('side');
+  function doAct(a) {
+    const act = a.dataset.act;
+    if (act === 'safe') { say(presetSafe(S)); UIS.fault = null; }
+    else if (act === 'radio') { say(presetRadio(S)); UIS.fault = null; }
+    else if (act === 'fault') { UIS.fault = injectFault(S); UIS.reveal = false; UIS.showDiag = false; say('Hi ha una avaria! Troba què falla.', 6000); }
+    else if (act === 'reveal') { UIS.reveal = true; }
+    else if (act === 'plan') { if (!CURRENT_PLAN) { say('Primer tria un tipus de programa a Planifica.', 5000); return 'stop'; } loadPlanToSim(CURRENT_PLAN); return 'stop'; }
+    else if (act === 'lback') { UIS.lesson = -1; setGuide([]); renderLessons(); return 'stop'; }
+    else if (act === 'lreset') { LESSON_SETUP[LESSONS[UIS.lesson].id](); UIS.manual[LESSONS[UIS.lesson].id] = {}; }
+    else if (act === 'lopt') { UIS.opt[LESSONS[UIS.lesson].id] = a.dataset.v; UIS.manual[LESSONS[UIS.lesson].id] = {}; UIS.lsig = null; }
+    else if (act === 'lmanual') { const id = LESSONS[UIS.lesson].id; (UIS.manual[id] = UIS.manual[id] || {})[+a.dataset.i] = true; UIS.lsig = null; }
+  }
+  $('actbar').addEventListener('click', (e) => {
+    const a = e.target.closest('[data-act]'); if (!a) return;
+    if (doAct(a) === 'stop') return;
+    changed(); renderPanels();
+  });
+  side.addEventListener('click', (e) => {
+    const w = e.target.closest('.where');
+    if (w) { pulse(w.dataset.f.split(' ')); return; }
+    const ls = e.target.closest('.lesson');
+    if (ls) { UIS.lesson = +ls.dataset.l; UIS.manual = {}; UIS.opt = {}; UIS.lsig = null; LESSON_SETUP[LESSONS[UIS.lesson].id](); changed(); renderLessons(); return; }
+    const a = e.target.closest('[data-act]');
+    if (!a) return;
+    if (doAct(a) === 'stop') return;
+    changed(); renderPanels();
+  });
+  changed();
+}
+
+/* ---------- Bucle ---------- */
+let last = 0;
+function frame(ts) {
+  requestAnimationFrame(frame);
+  if (ts - last < 40) return;
+  const dt = Math.min(0.2, (ts - last) / 1000); last = ts;
+  if (!UI.svg || $('view-manual').hidden) return;
+  const R = S.rec;
+  if (R.state === 'rec') { R.t += dt; R.len = R.t; }
+  else if (R.state === 'play') { R.t += dt; if (R.t >= R.len) { R.state = 'stop'; R.t = 0; } }
+  updateEnv(ts / 1000, ts);
+  const X = calc(S, ENV);
+  if (UIS.dirty) { UIS.dirty = false; syncControls(); renderDevices(S); updateDiag(); renderPanels(); }
+  syncControls_blink(ts);
+  syncMeters(X); syncLCD(); liveReadout(); lessonTick();
+  if (UIS.msgUntil && ts > UIS.msgUntil) { UIS.msgUntil = 0; $('status-line').textContent = 'Clica o arrossega qualsevol control. Clica un connector per endollar-hi aparells.'; }
+  if (R.state !== 'stop' || R.msg) syncControls();
+}
+function syncControls_blink() { }
+
+/* ---------- Ruta ---------- */
+function route() {
+  const manual = location.hash === '#manual';
+  $('view-plan').hidden = manual; $('view-manual').hidden = !manual;
+  document.querySelectorAll('.nav a').forEach(a => a.setAttribute('aria-current', (a.getAttribute('href') === '#manual') === manual ? 'page' : 'false'));
+  if (manual) { UIS.dirty = true; setTimeout(() => { if (UIS.lesson >= 0) renderLessons(); }, 50); }
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+document.addEventListener('DOMContentLoaded', () => {
+  initPlanner();
+  initManual();
+  setTab('info');
+  route();
+  requestAnimationFrame(frame);
+});
+
+</script>
+<dialog id="info-dialog" class="dlg" aria-labelledby="info-title">
+  <h2 id="info-title">Sobre aquest projecte</h2>
+  <p>Aquest web ha estat creat i mantingut per <strong>Francesc Bordonau</strong> (<a href="mailto:info@einesobertes.cat">info@einesobertes.cat</a>) per acompanyar la implementació de les eines de ràdio a les aules de l’Institut Escola Arts de Barcelona.</p>
+  <p>Si vols més informació de com ho hem implementat, no dubtis a contactar amb mi.</p>
+  <div class="dlg-act"><button class="btn-primary" type="button" id="info-close">Tanca</button></div>
+</dialog>
+<script>
+(function () {
+  var d = document.getElementById('info-dialog'), o = document.getElementById('info-open');
+  o.addEventListener('click', function () { d.showModal(); });
+  document.getElementById('info-close').addEventListener('click', function () { d.close(); });
+  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+})();
+</script>
+</body>
+</html>
