@@ -407,6 +407,34 @@ textarea { width: 100%; border: 1px solid var(--line); border-radius: var(--radi
 #tp-taula .muted { margin-top: var(--space-3); } .tpanel .steps { margin-bottom: var(--space-3); }
 .sec-a[hidden], .prog[hidden] { display: none; }
 
+/* Programes i controls de cada botó */
+.prog-pick { display: grid; gap: var(--space-2); margin: var(--space-4) 0 var(--space-5); }
+.pp-t { font-weight: 600; font-size: var(--font-size-2); color: var(--gray-11); }
+.prog-pick p { margin: 0; }
+.seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: var(--radius-4); background: var(--gray-4); justify-self: start; }
+.seg button { height: 34px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-3); background: transparent; color: var(--gray-11); font: inherit; font-weight: 500; }
+.seg button:hover { color: var(--gray-12); }
+.seg button[aria-pressed="true"] { background: var(--color-panel-solid); color: var(--gray-12); box-shadow: var(--shadow-2); font-weight: 600; }
+.s-fade { display: flex; align-items: center; gap: var(--space-2); font-weight: 500; }
+.s-fade select { height: 36px; padding: 0 var(--space-2); border: 1px solid var(--gray-7); border-radius: var(--radius-3); background: var(--color-panel-solid); color: var(--ink); font: inherit; }
+.pad-w { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-1); border: 1px solid var(--gray-6); border-radius: var(--radius-5); background: var(--color-panel-solid); }
+.pad-w .pad { min-height: 84px; }
+.pad-c { display: flex; align-items: center; gap: 4px; padding: var(--space-1); flex-wrap: wrap; }
+.pc { width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: var(--radius-3); background: var(--gray-3); color: var(--gray-12); }
+.pc:hover:not(:disabled) { background: var(--gray-5); }
+.pc:disabled { opacity: .4; }
+.pc-play { color: var(--accent-11); background: var(--accent-3); } .pc-play:hover:not(:disabled) { background: var(--accent-4); }
+.pc-out { color: var(--red-11); background: var(--red-3); } .pc-out:hover:not(:disabled) { background: #fdd8d9; }
+.pc-in { color: var(--green-11); background: var(--green-3); } .pc-in:hover:not(:disabled) { background: #d6f0de; }
+.pad-f { flex: 1 1 100%; width: 100%; margin: 4px 2px 2px; accent-color: var(--accent-9); height: 24px; }
+.pad.pz { border-color: var(--accent-8); background: var(--accent-3); }
+.pad.pz::after { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: var(--p, 0%); background: var(--accent-9); }
+.pad.on::after { background: rgba(255, 255, 255, .85); }
+.pad-w .pad { border: 0; }
+.pad-w:has(.pad.on) { border-color: var(--accent-9); }
+.pad-w:has(.pad.pz) { border-color: var(--accent-8); }
+.pad-w .pad { padding-top: 34px; min-height: 96px; }
+
 </style>
 </head>
 <body>
@@ -537,9 +565,19 @@ textarea { width: 100%; border: 1px solid var(--line); border-radius: var(--radi
       <h2>Samplejador</h2>
       <p class="lead">Fes clic a un botó (o prem la seva tecla) per reproduir-lo. Amb la roda <b>⚙</b> de cada botó tries el so, el nom i com sona. També pots arrossegar un fitxer d’àudio de l’ordinador a un botó.</p>
     </section>
+    <div class="prog-pick" role="group" aria-labelledby="pp-t">
+      <span id="pp-t" class="pp-t">Programa</span>
+      <div class="seg">
+        <button type="button" data-prog="lliure" aria-pressed="true">Lliure</button>
+        <button type="button" data-prog="informatiu" aria-pressed="false">Informatiu</button>
+        <button type="button" data-prog="tertulia" aria-pressed="false">Tertúlia</button>
+      </div>
+      <p class="muted sm" id="pp-d">Cada programa carrega els sons que necessites (informatiu: separadors, pips horaris, fons i caretes; tertúlia: aplaudiments, rimshot i efectes). Els canvis que hi facis es guarden per separat.</p>
+    </div>
     <div class="s-bar">
+      <label class="s-fade">Durada de la fosa <select id="s-fade"><option value="1">1 s</option><option value="2">2 s</option><option value="3">3 s</option><option value="5">5 s</option><option value="8">8 s</option></select></label>
       <label class="s-vol">Volum general <input type="range" id="s-master" min="0" max="100" value="90" aria-label="Volum general"></label>
-      <div class="sec-a"><button class="btn-primary" type="button" id="s-stop">Atura-ho tot <span class="kbd">Esc</span></button> <button class="btn-ghost" type="button" id="s-reset">Restableix els botons</button></div>
+      <div class="sec-a"><button class="btn-primary" type="button" id="s-stop">Atura-ho tot <span class="kbd">Esc</span></button> <button class="btn-ghost" type="button" id="s-reset">Restableix el programa</button></div>
     </div>
     <div class="pads" id="pads" role="group" aria-label="Botons del samplejador"></div>
     <p class="muted sm" id="s-note">Vols més sons? Descarrega’ls de <a href="https://pixabay.com/sound-effects/" target="_blank" rel="noopener">Pixabay</a> i carrega’ls a un botó amb la roda ⚙. Els canvis es guarden en aquest navegador. Els fitxers que hi carregues de l’ordinador també es queden guardats aquí, i no es pugen enlloc.</p>
@@ -774,11 +812,34 @@ function defaults() {
   ];
 }
 
+var INF = 'informatiu/', TER = 'tertulia/careta/', TIP = 'tipics/';
+function informatiu() {
+  return [
+    lib(INF + 'careta/Careta-Informatiu-1', 'Careta'), lib(INF + 'fons/Fons-Informatiu', 'Fons', 'loop', 45), lib(TIP + 'senyals/pips-hora', 'Pips horaris'), lib(TIP + 'senyals/alerta-noticies', 'Alerta notícies'),
+    lib(INF + 'separador/Separador-Informatiu-1', 'Separador 1'), lib(INF + 'separador/Separador-Informatiu-2', 'Separador 2'), lib(INF + 'separador/Separador-Informatiu-3', 'Separador 3'), lib(TIP + 'efectes/whoosh', 'Whoosh'),
+    lib(INF + 'careta/Careta-Informatiu-2', 'Careta 2'), lib(INF + 'careta/Careta-Informatiu-3', 'Careta 3'), lib(TIP + 'senyals/campana', 'Campana'), lib(TIP + 'reaccions/aplaudiments', 'Aplaudiments'),
+    lib(TIP + 'efectes/impacte', 'Impacte'), lib(TIP + 'efectes/redoblament-tambor', 'Redoblament'), lib(TIP + 'senyals/bip-censura', 'Bip de censura'), lib(TIP + 'senyals/telefon', 'Telèfon')
+  ];
+}
+function tertulia() {
+  return [
+    lib(TER + 'Fons-Podcast2', 'Careta'), lib(TER + 'Fons-Podcast', 'Fons', 'loop', 45), lib(TIP + 'reaccions/aplaudiments', 'Aplaudiments'), lib(TIP + 'reaccions/rimshot', 'Rimshot'),
+    lib(TIP + 'efectes/redoblament-tambor', 'Redoblament'), lib(TIP + 'reaccions/correcte', 'Correcte'), lib(TIP + 'reaccions/error-zumbador', 'Error'), lib(TIP + 'senyals/campana', 'Campana'),
+    lib(TIP + 'senyals/timbre-porta', 'Timbre'), lib(TIP + 'senyals/telefon', 'Telèfon'), lib(TIP + 'senyals/bip-censura', 'Bip de censura'), lib(TIP + 'efectes/sirena', 'Sirena'),
+    lib(TIP + 'efectes/whoosh', 'Whoosh'), lib(TIP + 'efectes/impacte', 'Impacte'), lib(TIP + 'senyals/alerta-noticies', 'Alerta notícies'), lib(TIP + 'senyals/pips-hora', 'Pips horaris')
+  ];
+}
+var PRESETS = { lliure: defaults, informatiu: informatiu, tertulia: tertulia };
+
 /* ---------- Estat i persistència ---------- */
-var LS = 'radio-sampler-v1', pads, master = 0.9;
-try { var sv = JSON.parse(localStorage.getItem(LS)); if (sv && sv.pads && sv.pads.length === 16) { pads = sv.pads; master = sv.master == null ? 0.9 : sv.master; } } catch (e) {}
-if (!pads) pads = defaults();
-function save() { try { localStorage.setItem(LS, JSON.stringify({ pads: pads, master: master })); } catch (e) {} }
+var LS = 'radio-sampler-v2', pads, master = 0.9, prog = 'lliure', progs = {}, fadeS = 3;
+try {
+  var sv = JSON.parse(localStorage.getItem(LS));
+  if (!sv) { var old = JSON.parse(localStorage.getItem('radio-sampler-v1')); if (old && old.pads && old.pads.length === 16) sv = { prog: 'lliure', progs: { lliure: old.pads }, master: old.master }; }
+  if (sv) { progs = sv.progs || {}; prog = PRESETS[sv.prog] ? sv.prog : 'lliure'; master = sv.master == null ? 0.9 : sv.master; fadeS = sv.fade || 3; }
+} catch (e) {}
+pads = progs[prog] && progs[prog].length === 16 ? progs[prog] : (progs[prog] = PRESETS[prog]());
+function save() { progs[prog] = pads; try { localStorage.setItem(LS, JSON.stringify({ prog: prog, progs: progs, master: master, fade: fadeS })); } catch (e) {} }
 
 var dbp;
 function db() {
@@ -818,29 +879,39 @@ function getBuf(p) {
   return cache[k];
 }
 
-var els = [];
-function setState(i, st) { var e = els[i]; if (!e) return; e.classList.toggle('on', st === 'on'); e.classList.toggle('load', st === 'load'); e.classList.toggle('err', st === 'err'); e.setAttribute('aria-pressed', st === 'on' ? 'true' : 'false'); }
-function stopPad(i, fade) {
-  var pl = play[i]; if (!pl) return; delete play[i];
+var els = [], fds = [], paused = {}, tokens = {};
+function setState(i, st) { var e = els[i]; if (!e) return; e.classList.toggle('on', st === 'on'); e.classList.toggle('pz', st === 'pz'); e.classList.toggle('load', st === 'load'); e.classList.toggle('err', st === 'err'); e.setAttribute('aria-pressed', st === 'on' ? 'true' : 'false'); }
+function clearP(i) { if (els[i]) els[i].style.removeProperty('--p'); }
+function elapsed(pl) { var el = ctx.currentTime - pl.t0; return pl.loop ? el % pl.dur : Math.min(pl.dur, el); }
+function killSrc(pl, fade) {
   pl.src.onended = null;
-  try { var t = ctx.currentTime; pl.gain.gain.cancelScheduledValues(t); pl.gain.gain.setValueAtTime(pl.gain.gain.value, t); pl.gain.gain.linearRampToValueAtTime(0, t + (fade || 0.04)); pl.src.stop(t + (fade || 0.04) + 0.01); } catch (e) {}
-  setState(i, '');
-  if (els[i]) els[i].style.removeProperty('--p');
+  try { var t = ctx.currentTime, g = pl.gain.gain; g.cancelScheduledValues(t); g.setValueAtTime(curGain(pl), t); g.linearRampToValueAtTime(0, t + fade); pl.src.stop(t + fade + 0.01); } catch (e) {}
 }
-function stopAll() { Object.keys(play).forEach(function (i) { stopPad(+i, 0.08); }); }
-var tokens = {};
-function start(i) {
-  var p = pads[i]; if (!p.src) { openEdit(i); return; }
+function curGain(pl) {
+  if (pl.f) { var n = ctx.currentTime, k = Math.max(0, Math.min(1, (n - pl.f.t0) / (pl.f.t1 - pl.f.t0))); return pl.f.v0 + (pl.f.v1 - pl.f.v0) * k; }
+  return pl.gain.gain.value;
+}
+function stopPad(i, fade) {
+  var pl = play[i]; delete paused[i]; if (!pl) { setState(i, ''); clearP(i); return; } delete play[i];
+  killSrc(pl, fade || 0.04); setState(i, ''); clearP(i); syncFader(i);
+}
+function stopAll() { Object.keys(play).forEach(function (i) { stopPad(+i, 0.08); }); Object.keys(paused).forEach(function (i) { delete paused[i]; setState(+i, ''); clearP(+i); }); }
+function syncFader(i) { if (fds[i]) fds[i].value = pads[i].vol; }
+function start(i, o) {
+  o = o || {}; var p = pads[i]; if (!p.src) { openEdit(i); return; }
   ac(); var tk = tokens[i] = (tokens[i] || 0) + 1;
   if (!cache[srcKey(p)]) setState(i, 'load');
   getBuf(p).then(function (buf) {
-    if (tokens[i] !== tk) return; // cancel·lat abans de carregar
-    stopPad(i, 0.02);
-    var s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf; s.loop = p.mode === 'loop';
-    g.gain.value = p.vol / 100; s.connect(g); g.connect(mg); s.start();
-    var t0 = ctx.currentTime; play[i] = { src: s, gain: g, t0: t0, dur: buf.duration, loop: s.loop };
-    setState(i, 'on');
-    s.onended = function () { if (play[i] && play[i].src === s) { delete play[i]; setState(i, ''); els[i].style.removeProperty('--p'); } };
+    if (tokens[i] !== tk) return;
+    var old = play[i]; if (old) { delete play[i]; killSrc(old, 0.02); }
+    var off = o.offset || 0; if (off >= buf.duration) off = 0;
+    if (!o.offset) delete paused[i];
+    var s = ctx.createBufferSource(), g = ctx.createGain(), now = ctx.currentTime, v = p.vol / 100; s.buffer = buf; s.loop = p.mode === 'loop';
+    g.gain.value = o.fadeIn ? 0 : v; s.connect(g); g.connect(mg); s.start(0, off);
+    var pl = { src: s, gain: g, t0: now - off, dur: buf.duration, loop: s.loop };
+    if (o.fadeIn) { pl.f = { t0: now, t1: now + fadeS, v0: 0, v1: v, kind: 'in' }; g.gain.setValueAtTime(0, now); g.gain.linearRampToValueAtTime(v, now + fadeS); }
+    play[i] = pl; delete paused[i]; setState(i, 'on');
+    s.onended = function () { if (play[i] === pl) { delete play[i]; setState(i, ''); clearP(i); syncFader(i); } };
     raf();
   }).catch(function (e) { setState(i, 'err'); els[i].title = e.message || 'Error'; setTimeout(function () { setState(i, ''); }, 2500); });
 }
@@ -851,32 +922,72 @@ function down(i) {
 }
 function up(i) { if (pads[i].mode === 'hold') { tokens[i] = (tokens[i] || 0) + 1; stopPad(i, 0.06); } }
 
+/* Controls de cada botó: play, pausa, fade out, fade in, fader */
+function doPlay(i) { if (play[i]) return; if (paused[i] != null) start(i, { offset: paused[i] || 0.0001 }); else start(i); }
+function doPause(i) {
+  var pl = play[i]; if (!pl) return; tokens[i] = (tokens[i] || 0) + 1;
+  paused[i] = elapsed(pl) || 0.0001; delete play[i]; killSrc(pl, 0.03); setState(i, 'pz'); syncFader(i);
+}
+function doFadeOut(i) {
+  var pl = play[i]; if (!pl) return; var now = ctx.currentTime, v0 = curGain(pl), g = pl.gain.gain;
+  g.cancelScheduledValues(now); g.setValueAtTime(v0, now); g.linearRampToValueAtTime(0, now + fadeS);
+  pl.f = { t0: now, t1: now + fadeS, v0: v0, v1: 0, kind: 'out' }; raf();
+}
+function doFadeIn(i) {
+  var p = pads[i], v = p.vol / 100, pl = play[i];
+  if (!pl) { if (paused[i] != null) start(i, { offset: paused[i], fadeIn: true }); else start(i, { fadeIn: true }); return; }
+  var now = ctx.currentTime, v0 = curGain(pl), g = pl.gain.gain;
+  g.cancelScheduledValues(now); g.setValueAtTime(v0, now); g.linearRampToValueAtTime(v, now + fadeS);
+  pl.f = { t0: now, t1: now + fadeS, v0: v0, v1: v, kind: 'in' }; raf();
+}
+function setVol(i, v) {
+  pads[i].vol = v; var pl = play[i];
+  if (pl) { var now = ctx.currentTime, g = pl.gain.gain; pl.f = null; g.cancelScheduledValues(now); g.setValueAtTime(v / 100, now); }
+}
+
 var rafId;
 function raf() {
   if (rafId) return;
   (function tick() {
-    var any = false;
+    var any = false, now = ctx ? ctx.currentTime : 0;
     Object.keys(play).forEach(function (k) {
       var pl = play[k]; any = true;
-      var el = ctx.currentTime - pl.t0, pr = pl.loop ? (el % pl.dur) / pl.dur : Math.min(1, el / pl.dur);
+      var el = now - pl.t0, pr = pl.loop ? (el % pl.dur) / pl.dur : Math.min(1, el / pl.dur);
       if (els[k]) els[k].style.setProperty('--p', (pr * 100).toFixed(1) + '%');
+      if (pl.f) {
+        if (fds[k]) fds[k].value = Math.round(curGain(pl) * 100);
+        if (now >= pl.f.t1) { var kind = pl.f.kind; pl.f = null; if (kind === 'out') { stopPad(+k, 0.02); } else syncFader(+k); }
+      }
     });
     if (any) rafId = requestAnimationFrame(tick); else rafId = 0;
   })();
 }
 
 /* ---------- Pintat ---------- */
+var IC = {
+  play: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+  pause: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
+  out: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>',
+  inn: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg>'
+};
 function render() {
   var h = '';
   pads.forEach(function (p, i) {
-    var meta = p.src ? (p.src.t === 'file' ? 'Fitxer teu' : esc(FLAT[p.src.id] ? FLAT[p.src.id].group.split(' › ')[1] : '')) : 'Buit';
-    h += '<div class="pad-w"><button type="button" class="pad' + (p.src ? '' : ' empty') + '" data-i="' + i + '" aria-pressed="false" aria-keyshortcuts="' + KEYS[i] + '">' +
-      '<span class="pad-k">' + KEYS[i] + '</span><span class="pad-n">' + (p.src ? esc(p.name || 'Sense nom') : 'Buit') + '</span>' +
+    var meta = p.src ? (p.src.t === 'file' ? 'Fitxer teu' : esc(FLAT[p.src.id] ? FLAT[p.src.id].group.split(' › ')[1] : '')) : 'Buit', d = p.src ? '' : ' disabled', k = KEYS[i];
+    h += '<div class="pad-w"><button type="button" class="pad' + (p.src ? '' : ' empty') + '" data-i="' + i + '" aria-pressed="false" aria-keyshortcuts="' + k + '">' +
+      '<span class="pad-k">' + k + '</span><span class="pad-n">' + (p.src ? esc(p.name || 'Sense nom') : 'Buit') + '</span>' +
       '<span class="pad-m">' + (p.src ? MODES[p.mode] + ' · ' : '') + meta + '</span></button>' +
-      '<button type="button" class="pad-e" data-e="' + i + '" aria-label="Configura el botó ' + KEYS[i] + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>';
+      '<button type="button" class="pad-e" data-e="' + i + '" aria-label="Configura el botó ' + k + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>' +
+      '<div class="pad-c" role="group" aria-label="Controls del botó ' + k + '">' +
+      '<button type="button" class="pc pc-play" data-c="play" data-i="' + i + '" title="Play" aria-label="Play"' + d + '>' + IC.play + '</button>' +
+      '<button type="button" class="pc pc-pause" data-c="pause" data-i="' + i + '" title="Pausa" aria-label="Pausa"' + d + '>' + IC.pause + '</button>' +
+      '<button type="button" class="pc pc-out" data-c="out" data-i="' + i + '" title="Fosa de sortida (fade out)" aria-label="Fade out"' + d + '>' + IC.out + '</button>' +
+      '<button type="button" class="pc pc-in" data-c="in" data-i="' + i + '" title="Fosa d’entrada (fade in)" aria-label="Fade in"' + d + '>' + IC.inn + '</button>' +
+      '<input type="range" class="pad-f" data-f="' + i + '" min="0" max="100" value="' + p.vol + '" aria-label="Fader del botó ' + k + '"' + d + '></div></div>';
   });
-  $('#pads').innerHTML = h; els = [].slice.call(document.querySelectorAll('#pads .pad'));
+  $('#pads').innerHTML = h; els = [].slice.call(document.querySelectorAll('#pads .pad')); fds = [].slice.call(document.querySelectorAll('#pads .pad-f'));
   Object.keys(play).forEach(function (i) { setState(+i, 'on'); });
+  Object.keys(paused).forEach(function (i) { setState(+i, 'pz'); });
 }
 
 /* ---------- Edició ---------- */
@@ -937,7 +1048,13 @@ padsEl.addEventListener('pointerdown', function (e) {
 });
 function rel(e) { var i = held[e.pointerId]; if (i == null) return; delete held[e.pointerId]; up(i); }
 padsEl.addEventListener('pointerup', rel); padsEl.addEventListener('pointercancel', rel);
-padsEl.addEventListener('click', function (e) { var b = e.target.closest('.pad-e'); if (b) openEdit(+b.dataset.e); });
+padsEl.addEventListener('click', function (e) {
+  var b = e.target.closest('.pad-e'); if (b) { openEdit(+b.dataset.e); return; }
+  var c = e.target.closest('.pc'); if (!c) return; var i = +c.dataset.i; ac();
+  ({ play: doPlay, pause: doPause, out: doFadeOut, 'in': doFadeIn })[c.dataset.c](i);
+});
+padsEl.addEventListener('input', function (e) { var f = e.target.closest('.pad-f'); if (f) setVol(+f.dataset.f, +f.value); });
+padsEl.addEventListener('change', function (e) { if (e.target.closest('.pad-f')) save(); });
 padsEl.addEventListener('contextmenu', function (e) { var b = e.target.closest('.pad'); if (b) { e.preventDefault(); openEdit(+b.dataset.i); } });
 padsEl.addEventListener('dragover', function (e) { var w = e.target.closest('.pad-w'); if (w) { e.preventDefault(); w.classList.add('drop'); } });
 padsEl.addEventListener('dragleave', function (e) { var w = e.target.closest('.pad-w'); if (w) w.classList.remove('drop'); });
@@ -959,22 +1076,28 @@ document.addEventListener('keydown', function (e) {
 });
 document.addEventListener('keyup', function (e) { var i = CODES.indexOf(e.code); if (i < 0 || !kd[i]) return; delete kd[i]; els[i].classList.remove('press'); up(i); });
 $('#s-stop').addEventListener('click', stopAll);
+function segSync() { [].forEach.call(document.querySelectorAll('.seg button'), function (b) { b.setAttribute('aria-pressed', b.dataset.prog === prog ? 'true' : 'false'); }); }
+document.querySelector('.seg').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b || b.dataset.prog === prog) return;
+  stopAll(); save(); prog = b.dataset.prog; pads = progs[prog] && progs[prog].length === 16 ? progs[prog] : (progs[prog] = PRESETS[prog]()); save(); segSync(); render(); preloadPads();
+});
+segSync();
+$('#s-fade').value = String(fadeS); $('#s-fade').addEventListener('change', function () { fadeS = +this.value; save(); });
 $('#s-master').value = Math.round(master * 100);
 $('#s-master').addEventListener('input', function () { master = this.value / 100; if (mg) mg.gain.value = master; save(); });
 $('#s-reset').addEventListener('click', function () {
-  if (!confirm('Vols restablir els 16 botons als sons per defecte? Es perdran els canvis i els fitxers que hagis carregat.')) return;
-  stopAll(); pads.forEach(function (p) { if (p.src && p.src.t === 'file') dbDel(p.src.id); }); cache = {}; pads = defaults(); save(); render();
+  if (!confirm('Vols restablir els 16 botons d’aquest programa als sons per defecte? Es perdran els canvis i els fitxers que hagis carregat en ell.')) return;
+  stopAll(); pads.forEach(function (p) { if (p.src && p.src.t === 'file') dbDel(p.src.id); }); pads = PRESETS[prog](); save(); render(); preloadPads();
 });
 document.addEventListener('sonsview', function (e) { if (e.detail !== 'sampler') { stopAll(); } else preload(); });
 window.addEventListener('pagehide', stopAll);
 
-/* Precàrrega dels sons curts (< 60 s) en entrar */
+/* Precàrrega dels sons curts (< 60 s) */
+function preloadPads() { if (!ctx) return; pads.forEach(function (p) { if (p.src && p.src.t === 'lib' && FLAT[p.src.id] && FLAT[p.src.id].dur < 60) getBuf(p).catch(function () {}); }); }
 var pre = false;
 function preload() {
   if (pre) return; pre = true;
-  // només es decodifiquen quan hi ha un context actiu; es fa a la primera interacció
-  var go = function () { document.removeEventListener('pointerdown', go, true); document.removeEventListener('keydown', go, true);
-    pads.forEach(function (p) { if (p.src && p.src.t === 'lib' && FLAT[p.src.id] && FLAT[p.src.id].dur < 60) getBuf(p).catch(function () {}); }); };
+  var go = function () { document.removeEventListener('pointerdown', go, true); document.removeEventListener('keydown', go, true); ac(); preloadPads(); };
   document.addEventListener('pointerdown', go, true); document.addEventListener('keydown', go, true);
 }
 
