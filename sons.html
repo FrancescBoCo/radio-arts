@@ -437,21 +437,7 @@ textarea { width: 100%; border: 1px solid var(--line); border-radius: var(--radi
     <p class="back-l"><a href="#inici" class="btn-ghost sm">← Canvia d’opció</a></p>
 <section class="sons-intro">
     <h2>Escull els teus sons</h2>
-    <p class="lead">Les caretes, separadors i fons de la ràdio, que pots descarregar en WAV (48 kHz, 16 bits, estèreo) i posar a la taula de so. A més, un conversor per passar qualsevol àudio a WAV i, al final, com assignar-los als pads.</p>
-    <div class="callout-s">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg>
-      <div><b>La taula Zoom L-8 només llegeix WAV.</b> Els pads (SOUND PAD) no admeten MP3. El fitxer ha de ser a <b>44,1 o 48 kHz</b>, de <b>16 o 24 bits</b>, mono o estèreo, i la freqüència ha de ser la mateixa que té configurada la taula (SAMPLE RATE).</div>
-    </div>
-  </section>
-
-  <section class="card sons-opts" aria-labelledby="opt-t">
-    <h3 id="opt-t">Format de sortida</h3>
-    <p class="muted">Els sons es converteixen a WAV al navegador en descarregar-los. Per defecte surten en 48 kHz, 16 bits i estèreo; canvieu-ho només si la vostra taula treballa a 44,1 kHz o voleu 24 bits o mono. També s’aplica al conversor.</p>
-    <div class="opt-row">
-      <label>Freqüència <select id="o-rate"><option value="48000" selected>48 kHz (recomanat)</option><option value="44100">44,1 kHz</option></select></label>
-      <label>Bits <select id="o-bits"><option value="16" selected>16 bits</option><option value="24">24 bits</option></select></label>
-      <label>Canals <select id="o-ch"><option value="2" selected>Estèreo</option><option value="1">Mono</option></select></label>
-    </div>
+    <p class="lead">Les caretes, separadors i fons de la ràdio, que pots descarregar en WAV (48 kHz, 16 bits, estèreo) i posar a la taula de so. Primer la biblioteca, després el conversor, i al final com assignar-los als pads, el format de sortida i els requisits de la taula.</p>
   </section>
 
   <section aria-labelledby="lib-t">
@@ -495,6 +481,24 @@ textarea { width: 100%; border: 1px solid var(--line); border-radius: var(--radi
     </ul>
     <p class="muted">Basat en el manual d’usuari de la Zoom LiveTrak L-8. Pots fer servir un màxim de 6 sons alhora (un per pad).</p>
   </section>
+
+  <section class="card sons-opts" aria-labelledby="opt-t">
+    <h3 id="opt-t">Format de sortida</h3>
+    <p class="muted">Els sons es converteixen a WAV al navegador en descarregar-los. Per defecte surten en 48 kHz, 16 bits i estèreo; canvieu-ho només si la vostra taula treballa a 44,1 kHz o voleu 24 bits o mono. També s’aplica al conversor.</p>
+    <div class="opt-row">
+      <label>Freqüència <select id="o-rate"><option value="48000" selected>48 kHz (recomanat)</option><option value="44100">44,1 kHz</option></select></label>
+      <label>Bits <select id="o-bits"><option value="16" selected>16 bits</option><option value="24">24 bits</option></select></label>
+      <label>Canals <select id="o-ch"><option value="2" selected>Estèreo</option><option value="1">Mono</option></select></label>
+    </div>
+  </section>
+
+  <section class="rules" aria-labelledby="opt-t">
+    <div class="callout-s">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg>
+      <div><b>La taula Zoom L-8 només llegeix WAV.</b> Els pads (SOUND PAD) no admeten MP3. El fitxer ha de ser a <b>44,1 o 48 kHz</b>, de <b>16 o 24 bits</b>, mono o estèreo, i la freqüència ha de ser la mateixa que té configurada la taula (SAMPLE RATE).</div>
+    </div>
+  </section>
+
 
   </div>
 
@@ -610,7 +614,7 @@ function blobU8(b) { return b.arrayBuffer().then(function (ab) { return new Uint
 function renderLib() {
   var o = opts(), h = '';
   LIB.forEach(function (f, fi) {
-    h += '<details open><summary>' + esc(f.name) + '</summary><div class="sub">';
+    h += '<details><summary>' + esc(f.name) + '</summary><div class="sub">';
     f.subs.forEach(function (s, si) {
       h += '<h5>' + esc(s.name) + '</h5>';
       s.files.forEach(function (x, xi) {
