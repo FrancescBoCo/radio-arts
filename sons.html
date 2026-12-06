@@ -328,7 +328,7 @@ textarea { width: 100%; border: 1px solid var(--line); border-radius: var(--radi
 .lib summary::-webkit-details-marker { display: none; }
 .lib summary::before { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--gray-11); border-bottom: 2px solid var(--gray-11); transform: rotate(-45deg); transition: transform .15s; }
 .lib details[open] > summary::before { transform: rotate(45deg); }
-.lib .sub { padding: 0 var(--space-4) var(--space-3); display: grid; gap: var(--space-2); }
+.lib .sub { margin-top: 0; padding: 0 var(--space-4) var(--space-3); display: grid; gap: var(--space-2); }
 .lib .sub h5 { margin: var(--space-2) 0 0; font-size: var(--font-size-2); color: var(--gray-11); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
 .snd { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(200px, 2fr) auto; gap: var(--space-3); align-items: center; padding: var(--space-2) var(--space-3); background: var(--gray-2); border-radius: var(--radius-3); }
 .snd b { font-weight: 500; }
@@ -391,6 +391,22 @@ textarea { width: 100%; border: 1px solid var(--line); border-radius: var(--radi
 @media (hover: none) { .kbd { display: none; } }
 .ref-s { display: block; margin: 0 0 var(--space-4); } .ref-s a { color: var(--accent-11); }
 
+/* Pestanyes (Radix Tabs) i separació de seccions */
+.tabs { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: var(--space-6) 0 var(--space-5); border-bottom: 1px solid var(--gray-6); }
+.tab { height: 44px; padding: 0 var(--space-4); border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; color: var(--gray-11); font: inherit; font-size: var(--font-size-3); font-weight: 500; border-radius: var(--radius-3) var(--radius-3) 0 0; }
+.tab:hover { background: var(--gray-3); color: var(--gray-12); }
+.tab[aria-selected="true"] { color: var(--gray-12); border-bottom-color: var(--accent-9); font-weight: 600; }
+.tpanel { display: grid; gap: var(--space-6); align-content: start; }
+.tpanel[hidden] { display: none; }
+#tp-opts { margin-bottom: var(--space-6); }
+.tpanel > section { margin: 0; }
+.tpanel .sec-h { margin-bottom: var(--space-3); }
+.tpanel h3 { margin-top: 0; }
+.tpanel .callout-s { margin-top: 0; }
+@media (max-width: 560px) { .tab { padding: 0 var(--space-3); font-size: var(--font-size-2); } }
+#tp-taula .muted { margin-top: var(--space-3); } .tpanel .steps { margin-bottom: var(--space-3); }
+.sec-a[hidden], .prog[hidden] { display: none; }
+
 </style>
 </head>
 <body>
@@ -437,18 +453,39 @@ textarea { width: 100%; border: 1px solid var(--line); border-radius: var(--radi
     <p class="back-l"><a href="#inici" class="btn-ghost sm">← Canvia d’opció</a></p>
 <section class="sons-intro">
     <h2>Escull els teus sons</h2>
-    <p class="lead">Les caretes, separadors i fons de la ràdio, que pots descarregar en WAV (48 kHz, 16 bits, estèreo) i posar a la taula de so. Primer la biblioteca, després el conversor, i al final com assignar-los als pads, el format de sortida i els requisits de la taula.</p>
+    <p class="lead">Les caretes, separadors i fons de la ràdio, que pots descarregar en WAV (48 kHz, 16 bits, estèreo) i posar a la taula de so. Tria què necessites: escoltar i descarregar els sons, convertir els teus àudios o veure com posar-los a la taula.</p>
   </section>
 
+  <div class="tabs" role="tablist" aria-label="Seccions">
+    <button class="tab" role="tab" id="tb-bib" aria-controls="tp-bib" aria-selected="true" data-t="bib">Biblioteca</button>
+    <button class="tab" role="tab" id="tb-cv" aria-controls="tp-cv" aria-selected="false" tabindex="-1" data-t="cv">Conversor d’àudio</button>
+    <button class="tab" role="tab" id="tb-taula" aria-controls="tp-taula" aria-selected="false" tabindex="-1" data-t="taula">Importar àudio a la taula</button>
+  </div>
+
+  <div class="tpanel" id="tp-opts">
+  <section class="card sons-opts" aria-labelledby="opt-t">
+    <h3 id="opt-t">Format de sortida</h3>
+    <p class="muted">Els sons es converteixen a WAV al navegador en descarregar-los. Per defecte surten en 48 kHz, 16 bits i estèreo; canvieu-ho només si la vostra taula treballa a 44,1 kHz o voleu 24 bits o mono. També s’aplica al conversor.</p>
+    <div class="opt-row">
+      <label>Freqüència <select id="o-rate"><option value="48000" selected>48 kHz (recomanat)</option><option value="44100">44,1 kHz</option></select></label>
+      <label>Bits <select id="o-bits"><option value="16" selected>16 bits</option><option value="24">24 bits</option></select></label>
+      <label>Canals <select id="o-ch"><option value="2" selected>Estèreo</option><option value="1">Mono</option></select></label>
+    </div>
+  </section>
+
+  </div>
+
+  <div class="tpanel" id="tp-bib" role="tabpanel" aria-labelledby="tb-bib">
   <section aria-labelledby="lib-t">
     <div class="sec-h">
       <h3 id="lib-t">Biblioteca</h3>
-      <div class="sec-a"><button class="btn-primary" type="button" id="lib-zip">Descarrega-ho tot en WAV (ZIP)</button></div>
     </div>
-    <div class="prog" id="lib-prog" hidden><div class="pbar"><i id="lib-bar"></i></div><span id="lib-st" class="muted"></span></div>
     <div id="lib" class="lib"></div>
   </section>
 
+  </div>
+
+  <div class="tpanel" id="tp-cv" role="tabpanel" aria-labelledby="tb-cv" hidden>
   <section aria-labelledby="cv-t">
     <p class="callout-s ref-s"><b>Vols més sons?</b> A <a href="https://pixabay.com/sound-effects/" target="_blank" rel="noopener">Pixabay (efectes de so)</a> hi trobaràs efectes i músiques gratuïts. Descarrega’ls en MP3 i passa’ls pel conversor d’aquí sota per tenir-los en WAV. Mira la llicència de cada so abans d’emetre’l.</p>
     <h3 id="cv-t">Conversor d’àudio a WAV</h3>
@@ -462,7 +499,15 @@ textarea { width: 100%; border: 1px solid var(--line); border-radius: var(--radi
     <div class="sec-a" id="cv-act" hidden><button class="btn-primary" type="button" id="cv-zip">Descarrega-ho tot (ZIP)</button> <button class="btn-ghost" type="button" id="cv-clear">Buida la llista</button></div>
   </section>
 
-  <section class="card" aria-labelledby="pad-t">
+  </div>
+
+  <div class="tpanel" id="tp-taula" role="tabpanel" aria-labelledby="tb-taula" hidden>
+    <div class="callout-s">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg>
+      <div><b>La taula Zoom L-8 només llegeix WAV.</b> Els pads (SOUND PAD) no admeten MP3. El fitxer ha de ser a <b>44,1 o 48 kHz</b>, de <b>16 o 24 bits</b>, mono o estèreo, i la freqüència ha de ser la mateixa que té configurada la taula (SAMPLE RATE).</div>
+    </div>
+  
+  <section aria-labelledby="pad-t">
     <h3 id="pad-t">Com posar-los als SOUND PAD de la taula</h3>
     <ol class="steps">
       <li>Copia els WAV a la targeta SD, en una carpeta que <b>no sigui la carpeta PROJECT</b>.</li>
@@ -482,23 +527,7 @@ textarea { width: 100%; border: 1px solid var(--line); border-radius: var(--radi
     <p class="muted">Basat en el manual d’usuari de la Zoom LiveTrak L-8. Pots fer servir un màxim de 6 sons alhora (un per pad).</p>
   </section>
 
-  <section class="card sons-opts" aria-labelledby="opt-t">
-    <h3 id="opt-t">Format de sortida</h3>
-    <p class="muted">Els sons es converteixen a WAV al navegador en descarregar-los. Per defecte surten en 48 kHz, 16 bits i estèreo; canvieu-ho només si la vostra taula treballa a 44,1 kHz o voleu 24 bits o mono. També s’aplica al conversor.</p>
-    <div class="opt-row">
-      <label>Freqüència <select id="o-rate"><option value="48000" selected>48 kHz (recomanat)</option><option value="44100">44,1 kHz</option></select></label>
-      <label>Bits <select id="o-bits"><option value="16" selected>16 bits</option><option value="24">24 bits</option></select></label>
-      <label>Canals <select id="o-ch"><option value="2" selected>Estèreo</option><option value="1">Mono</option></select></label>
-    </div>
-  </section>
-
-  <section class="rules" aria-labelledby="opt-t">
-    <div class="callout-s">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg>
-      <div><b>La taula Zoom L-8 només llegeix WAV.</b> Els pads (SOUND PAD) no admeten MP3. El fitxer ha de ser a <b>44,1 o 48 kHz</b>, de <b>16 o 24 bits</b>, mono o estèreo, i la freqüència ha de ser la mateixa que té configurada la taula (SAMPLE RATE).</div>
-    </div>
-  </section>
-
+  </div>
 
   </div>
 
@@ -637,20 +666,6 @@ $('#lib').addEventListener('click', function (e) {
   fetchWav(f, s, x).then(function (r) { download(r.blob, x[0] + '.wav'); b.textContent = t; b.disabled = false; })
     .catch(function (err) { b.textContent = 'Error'; setTimeout(function () { b.textContent = t; b.disabled = false; }, 2500); });
 });
-$('#lib-zip').addEventListener('click', function () {
-  var btn = this, all = [], total = 0, done = 0, items = [];
-  LIB.forEach(function (f) { f.subs.forEach(function (s) { s.files.forEach(function (x) { all.push([f, s, x]); }); }); });
-  total = all.length; btn.disabled = true; $('#lib-prog').hidden = false; $('#lib-bar').style.width = '0';
-  var chain = Promise.resolve();
-  all.forEach(function (a) {
-    chain = chain.then(function () { $('#lib-st').textContent = 'Convertint ' + a[2][1] + '… (' + (done + 1) + ' de ' + total + ')'; return fetchWav(a[0], a[1], a[2]); })
-      .then(function (r) { return blobU8(r.blob); })
-      .then(function (u8) { items.push({ name: 'Sons Radio/' + a[0].name + '/' + a[1].name + '/' + a[2][0] + '.wav', u8: u8 }); done++; $('#lib-bar').style.width = (done / total * 100) + '%'; });
-  });
-  chain.then(function () { download(makeZip(items), 'Sons-Radio-WAV.zip'); $('#lib-st').textContent = 'Fet: ' + total + ' sons descarregats.'; })
-    .catch(function () { $('#lib-st').textContent = 'No s’ha pogut acabar la conversió.'; })
-    .then(function () { btn.disabled = false; });
-});
 ['o-rate', 'o-bits', 'o-ch'].forEach(function (id) { $('#' + id).addEventListener('change', function () { renderLib(); convertAll(); }); });
 
 /* ---------- Conversor lliure ---------- */
@@ -695,6 +710,24 @@ $('#cv-zip').addEventListener('click', function () {
   });
 });
 renderLib(); renderCv();
+
+/* ---------- Pestanyes ---------- */
+var TABS = ['bib', 'cv', 'taula'];
+function showTab(t, focus) {
+  TABS.forEach(function (x) {
+    var on = x === t, b = $('#tb-' + x);
+    b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; $('#tp-' + x).hidden = !on;
+    if (on && focus) b.focus();
+  });
+  $('#tp-opts').hidden = t === 'taula';
+}
+document.querySelector('.tabs').addEventListener('click', function (e) { var b = e.target.closest('.tab'); if (b) showTab(b.dataset.t); });
+document.querySelector('.tabs').addEventListener('keydown', function (e) {
+  var i = TABS.indexOf(document.activeElement && document.activeElement.dataset.t); if (i < 0) return;
+  var n = e.key === 'ArrowRight' ? (i + 1) % 3 : e.key === 'ArrowLeft' ? (i + 2) % 3 : e.key === 'Home' ? 0 : e.key === 'End' ? 2 : -1;
+  if (n >= 0) { e.preventDefault(); showTab(TABS[n], true); }
+});
+showTab('bib');
 
 /* ---------- Vistes ---------- */
 function route() {

@@ -328,7 +328,7 @@ textarea { width: 100%; border: 1px solid var(--line); border-radius: var(--radi
 .lib summary::-webkit-details-marker { display: none; }
 .lib summary::before { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--gray-11); border-bottom: 2px solid var(--gray-11); transform: rotate(-45deg); transition: transform .15s; }
 .lib details[open] > summary::before { transform: rotate(45deg); }
-.lib .sub { padding: 0 var(--space-4) var(--space-3); display: grid; gap: var(--space-2); }
+.lib .sub { margin-top: 0; padding: 0 var(--space-4) var(--space-3); display: grid; gap: var(--space-2); }
 .lib .sub h5 { margin: var(--space-2) 0 0; font-size: var(--font-size-2); color: var(--gray-11); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
 .snd { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(200px, 2fr) auto; gap: var(--space-3); align-items: center; padding: var(--space-2) var(--space-3); background: var(--gray-2); border-radius: var(--radius-3); }
 .snd b { font-weight: 500; }
@@ -390,6 +390,22 @@ textarea { width: 100%; border: 1px solid var(--line); border-radius: var(--radi
 @media (max-width: 720px) { .choices { grid-template-columns: 1fr; } .pads { grid-template-columns: repeat(2, minmax(0, 1fr)); } .s-vol input { width: 120px; } }
 @media (hover: none) { .kbd { display: none; } }
 .ref-s { display: block; margin: 0 0 var(--space-4); } .ref-s a { color: var(--accent-11); }
+
+/* Pestanyes (Radix Tabs) i separació de seccions */
+.tabs { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: var(--space-6) 0 var(--space-5); border-bottom: 1px solid var(--gray-6); }
+.tab { height: 44px; padding: 0 var(--space-4); border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; color: var(--gray-11); font: inherit; font-size: var(--font-size-3); font-weight: 500; border-radius: var(--radius-3) var(--radius-3) 0 0; }
+.tab:hover { background: var(--gray-3); color: var(--gray-12); }
+.tab[aria-selected="true"] { color: var(--gray-12); border-bottom-color: var(--accent-9); font-weight: 600; }
+.tpanel { display: grid; gap: var(--space-6); align-content: start; }
+.tpanel[hidden] { display: none; }
+#tp-opts { margin-bottom: var(--space-6); }
+.tpanel > section { margin: 0; }
+.tpanel .sec-h { margin-bottom: var(--space-3); }
+.tpanel h3 { margin-top: 0; }
+.tpanel .callout-s { margin-top: 0; }
+@media (max-width: 560px) { .tab { padding: 0 var(--space-3); font-size: var(--font-size-2); } }
+#tp-taula .muted { margin-top: var(--space-3); } .tpanel .steps { margin-bottom: var(--space-3); }
+.sec-a[hidden], .prog[hidden] { display: none; }
 
 </style>
 </head>
