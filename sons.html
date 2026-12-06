@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca de sons · Radio Arts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* Disseny: Radix Themes (accent indigo, grisos slate, radi medium, escala 100%).
+   Els valors de color són els oficials de Radix Colors; la taula de so (SVG) conserva el seu estil de maquinari. */
+:root {
+  --font: system-ui, -apple-system, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+  --font-hw: 'Lexend', system-ui, sans-serif;
+  --lcd: 'VT323', ui-monospace, monospace;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 40px; --space-8: 48px; --space-9: 64px;
+  --radius-1: 3px; --radius-2: 4px; --radius-3: 6px; --radius-4: 8px; --radius-5: 12px; --radius-6: 16px;
+  --font-size-1: 12px; --font-size-2: 14px; --font-size-3: 16px; --font-size-4: 18px; --font-size-5: 20px; --font-size-6: 24px; --font-size-7: 28px; --font-size-8: 35px;
+  --line-height-1: 16px; --line-height-2: 20px; --line-height-3: 24px; --line-height-4: 26px; --line-height-5: 28px; --line-height-6: 30px; --line-height-7: 36px; --line-height-8: 40px;
+  --gray-1:#fcfcfd; --gray-2:#f9f9fb; --gray-3:#f0f0f3; --gray-4:#e8e8ec; --gray-5:#e0e1e6; --gray-6:#d9d9e0; --gray-7:#cdced6; --gray-8:#b9bbc6; --gray-9:#8b8d98; --gray-10:#80838d; --gray-11:#60646c; --gray-12:#1c2024;
+  --accent-1:#fdfdfe; --accent-2:#f7f9ff; --accent-3:#edf2fe; --accent-4:#e1e9ff; --accent-5:#d2deff; --accent-6:#c1d0ff; --accent-7:#abbdf9; --accent-8:#8da4ef; --accent-9:#3e63dd; --accent-10:#3358d4; --accent-11:#3a5bc7; --accent-12:#1f2d5c;
+  --green-3:#e6f6eb; --green-11:#218358; --amber-3:#fff7c2; --amber-11:#ab6400; --red-3:#feebec; --red-9:#e5484d; --red-11:#ce2c31;
+  --accent-contrast:#fff; --color-background:var(--gray-1); --color-panel-solid:#fff;
+  --shadow-5: 0 0 0 1px rgba(0,0,0,.06), 0 12px 32px -16px rgba(0,0,0,.28), 0 12px 60px rgba(0,0,0,.12);
+  /* noms de l'app, assignats als tokens Radix */
+  --bg: var(--gray-2); --surface: var(--color-panel-solid); --ink: var(--gray-12); --muted: var(--gray-11); --line: var(--gray-6);
+  --accent: var(--accent-9); --stage: var(--gray-3);
+  --ok: var(--green-11); --okbg: var(--green-3); --warn: var(--amber-11); --warnbg: var(--amber-3); --err: var(--red-11); --errbg: var(--red-3); --info: var(--accent-11); --infobg: var(--accent-3);
+  color-scheme: only light;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--font-size-3)/var(--line-height-3) var(--font); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, h5 { text-wrap: balance; margin: 0; font-weight: 700; letter-spacing: -.005em; }
+p { margin: 0; }
+button, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent-9); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.muted { color: var(--muted); } .sm { font-size: .875rem; }
+
+/* Capçalera */
+.top { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); align-items: center; justify-content: space-between; padding: var(--space-3) var(--space-5); background: var(--color-panel-solid); border-bottom: 1px solid var(--gray-6); }
+.brand { display: flex; align-items: center; gap: var(--space-3); }
+.brand h1 { font-size: var(--font-size-5); line-height: var(--line-height-5); }
+.brand .logo-h1 { display: flex; align-items: flex-start; gap: var(--space-2); font-size: 42px; line-height: 1; }
+.logo-h1 span { margin-top: 2px; }
+.logo-h1 img { height: 62px; width: auto; display: block; }
+.brand p { font-size: var(--font-size-2); line-height: var(--line-height-2); color: var(--gray-11); }
+.nav { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.nav a { display: inline-flex; align-items: center; gap: var(--space-2); height: 40px; padding: 0 var(--space-4); border-radius: var(--radius-4); color: var(--gray-12); text-decoration: none; font-weight: 500; font-size: var(--font-size-3); }
+.nav a:hover { background: var(--gray-3); }
+.nav a b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: var(--radius-2); background: var(--gray-4); color: var(--gray-12); font-size: var(--font-size-1); }
+.nav a[aria-current="page"] { background: var(--accent-3); color: var(--accent-11); }
+.nav a[aria-current="page"] b { background: var(--accent-9); color: var(--accent-contrast); }
+
+main { max-width: 1320px; margin: 0 auto; padding: var(--space-5) var(--space-5) var(--space-9); }
+.card { background: var(--surface); border: 1px solid var(--gray-6); border-radius: var(--radius-4); padding: var(--space-5); }
+/* Botons Radix: sòlid (principal), soft (secundari), mida 3 (40 px) i mida 2 (.sm, 32 px) */
+.btn-primary, .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: 40px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-4); font-weight: 500; font-size: var(--font-size-3); line-height: 1; }
+.btn-primary { background: var(--accent-9); color: var(--accent-contrast); }
+.btn-primary:hover { background: var(--accent-10); }
+.btn-ghost { background: var(--accent-3); color: var(--accent-11); }
+.btn-ghost:hover { background: var(--accent-4); }
+.btn-primary.sm, .btn-ghost.sm { height: 32px; padding: 0 var(--space-3); border-radius: var(--radius-3); font-size: var(--font-size-2); }
+
+/* Planificador */
+.ask-wrap { max-width: 1100px; display: grid; gap: 16px; }
+.ask-wrap h2 { font-size: 2rem; line-height: 1.15; }
+.lead { color: var(--muted); font-size: 1.05rem; max-width: 62ch; }
+.ask { display: grid; gap: 10px; }
+.ask label { font-weight: 600; font-size: .9rem; }
+textarea { width: 100%; border: 1px solid var(--line); border-radius: var(--radius-3); padding: 12px 14px; background: var(--bg); resize: vertical; line-height: 1.5; }
+.ask-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ex-l { color: var(--muted); font-size: .875rem; margin-left: 6px; }
+.chip-b { border: 0; background: var(--gray-3); height: 32px; border-radius: var(--radius-2); padding: 6px 12px; font-size: .84rem; }
+.chip-b:hover { border-color: var(--accent-11); color: var(--accent-11); }
+.understood { font-size: .9rem; min-height: 1.5em; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chip-u { background: var(--infobg); color: var(--info); border-radius: var(--radius-2); padding: 2px 10px; font-weight: 500; font-size: .84rem; }
+.tune summary { cursor: pointer; font-weight: 600; }
+.tune-grid { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: flex-start; margin-top: 14px; }
+.stp { display: grid; gap: 6px; }
+.stp-l { font-size: .84rem; color: var(--muted); font-weight: 500; }
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: var(--radius-3); overflow: hidden; }
+.stepper button { width: 40px; height: 40px; border: 0; background: var(--bg); font-size: 1.2rem; }
+.stepper button:hover { background: var(--line); }
+.stepper output { min-width: 44px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.togs { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; min-width: 280px; }
+.tog { min-height: 40px; border: 1px solid var(--gray-7); background: var(--color-panel-solid); border-radius: var(--radius-2); padding: 8px 14px; font-size: .9rem; }
+.tog[aria-pressed="true"] { background: var(--accent-9); border-color: var(--accent-9); color: var(--accent-contrast); }
+.sub { font-size: 1rem; margin-top: 20px; }
+.mic-list { display: grid; gap: 8px; margin-top: 10px; }
+.mic-row { display: grid; grid-template-columns: 22px minmax(150px, 1fr) minmax(150px, 220px) 150px; gap: 10px; align-items: center; }
+.mic-row select { border: 1px solid var(--line); border-radius: var(--radius-2); padding: 8px 10px; background: var(--bg); }
+.mr-n small { display: block; color: var(--muted); font-size: .78rem; }
+.sw { display: inline-block; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--ink); vertical-align: -3px; margin-right: 8px; }
+.mic-row .sw { margin: 0; }
+.sw.dark { background: #2a2d33; }
+@media (max-width: 700px) { .mic-row { grid-template-columns: 22px 1fr; } .mic-row select { grid-column: 2; } }
+
+.plan-result { display: grid; gap: 16px; margin-top: 28px; max-width: 1100px; }
+.res-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.res-head h2 { font-size: 1.5rem; }
+.res-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.card h3 { font-size: 1.05rem; margin-bottom: 10px; }
+.diagram-card { padding: 14px; }
+.diagram { width: 100%; height: auto; display: block; }
+.dg-box { fill: var(--stage); stroke: var(--ink); stroke-width: 3; }
+.dg-title { font: 600 30px var(--font); fill: var(--ink); }
+.dg-d { font: 600 19px var(--font); fill: var(--ink); }
+.dg-s { font: 400 15px var(--font); fill: var(--muted); }
+.dg-m { font: 400 12.5px var(--font); fill: var(--muted); }
+.dg-j { font: 500 14px var(--font); fill: var(--muted); }
+.dg-jack { fill: var(--surface); stroke: var(--muted); stroke-width: 3; }
+.dg-jack.used { stroke-width: 6; }
+.dg-ico { fill: var(--surface); stroke: var(--ink); stroke-width: 3; }
+.dg-line { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.dg-line.big { stroke-width: 5; }
+.dg-edge { fill: none; stroke: var(--ink); opacity: .22; stroke-width: 14; stroke-linecap: round; }
+.dg-cab { fill: none; stroke-width: 8; stroke-linecap: round; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 22px; list-style: none; margin: 10px 4px 2px; padding: 0; font-size: .9rem; }
+.legend small { color: var(--muted); }
+.notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.notes li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: start; padding: 10px 12px; border-radius: var(--radius-3); background: var(--infobg); }
+.notes li.warn { background: var(--warnbg); }
+.notes .mk { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-weight: 700; font-size: .78rem; background: var(--info); color: var(--surface); }
+.notes li.warn .mk { background: var(--warn); }
+.steps { margin: 0; padding-left: 1.3rem; display: grid; gap: 14px; }
+.steps > li::marker { font-weight: 700; color: var(--accent-11); }
+.steps ul { margin: 6px 0 0; padding-left: 1.1rem; display: grid; gap: 4px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; font-size: .92rem; }
+.kv dt { font-weight: 600; } .kv dd { margin: 0; color: var(--muted); }
+.mat { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px; }
+
+.scenarios { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--space-4); }
+.scn { display: grid; grid-template-rows: auto 1fr; padding: 0; overflow: hidden; text-align: left; background: var(--surface); border: 1px solid var(--gray-6); border-radius: var(--radius-4); }
+.scn:hover { border-color: var(--accent-8); }
+.scn-img svg { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--gray-6); }
+.scn-txt { display: grid; gap: var(--space-1); padding: var(--space-3) var(--space-4) var(--space-4); }
+.scn-txt b { font-size: var(--font-size-4); line-height: var(--line-height-4); font-weight: 700; }
+.scn-txt span { color: var(--gray-11); font-size: var(--font-size-2); line-height: var(--line-height-2); }
+.scn[aria-pressed="true"] { border-color: var(--accent-9); box-shadow: inset 0 0 0 1px var(--accent-9); background: var(--accent-2); }
+.scn[aria-pressed="true"] .scn-txt b { color: var(--accent-11); }
+
+/* Manual */
+.mbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+.pill { border: 1px solid currentColor; border-radius: var(--radius-2); padding: 6px 14px; font-weight: 600; font-size: .9rem; background: var(--surface); }
+.pill.ok { color: var(--ok); background: var(--okbg); } .pill.warn { color: var(--warn); background: var(--warnbg); }
+.pill.err { color: var(--err); background: var(--errbg); } .pill.info { color: var(--info); background: var(--infobg); }
+.status-line { color: var(--muted); font-size: .92rem; }
+.actbar { display: grid; gap: var(--space-3); margin-bottom: var(--space-4); }
+.actbar .qa { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.actbar .fault { max-width: 760px; }
+.manual-note { margin-top: var(--space-1); color: var(--gray-11); font-size: var(--font-size-2); line-height: var(--line-height-2); }
+.mgrid { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 20px; align-items: start; }
+.console-wrap { overflow-x: auto; border-radius: var(--radius-4); background: var(--stage); border: 1px solid var(--line); padding: 6px; }
+.console { min-width: 680px; }
+.side { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-4); }
+.ptabs { display: flex; position: sticky; top: 0; background: var(--surface); border-bottom: 1px solid var(--line); z-index: 2; }
+.ptab { flex: 1; border: 0; background: none; padding: 12px 6px; font-size: .84rem; font-weight: 500; color: var(--muted); border-bottom: 2px solid transparent; }
+.ptab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent-9); font-weight: 600; }
+.badge:not(:empty) { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: var(--radius-2); background: var(--red-9); color: #fff; font-size: .72rem; line-height: 18px; text-align: center; }
+.pp { padding: 16px; display: grid; gap: 12px; align-content: start; }
+.pp[hidden] { display: none; }
+.pp h3 { font-size: 1.15rem; }
+.readout { background: var(--infobg); color: var(--info); border-radius: var(--radius-2); padding: 6px 10px; font-weight: 600; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.blk h4 { font-size: .74rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 3px; }
+.blk.scope { background: var(--accent-2); border: 1px solid var(--accent-6); border-radius: var(--radius-3); padding: var(--space-3); display: grid; gap: var(--space-2); }
+.blk.scope h4 { color: var(--accent-11); margin: 0; }
+.blk.radio { border-left: 4px solid var(--accent); padding-left: 12px; }
+.info-empty { display: grid; gap: 10px; color: var(--muted); }
+.info-empty h3 { color: var(--ink); }
+.qa { display: flex; flex-wrap: wrap; gap: 6px; }
+.gh { font-size: .74rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-top: 6px; }
+.jr { display: grid; grid-template-columns: 1fr minmax(120px, 1.1fr) auto; gap: 8px; align-items: center; font-size: .85rem; }
+.jr select { border: 1px solid var(--line); border-radius: var(--radius-2); padding: 5px 6px; background: var(--bg); font-size: .82rem; min-width: 0; }
+.talk { display: inline-flex; gap: 5px; align-items: center; font-size: .8rem; }
+.fault { background: var(--warnbg); color: var(--warn); border-radius: var(--radius-3); padding: 10px 12px; font-size: .9rem; display: grid; gap: 6px; }
+.fault.good { background: var(--okbg); color: var(--ok); }
+.solution { font-weight: 600; }
+
+.dg { border: 1px solid var(--line); border-radius: var(--radius-4); overflow: hidden; }
+.dg header { display: flex; gap: 8px; align-items: center; padding: 8px 12px; background: var(--bg); }
+.dg.err header { background: var(--errbg); } .dg.warn header { background: var(--warnbg); } .dg.ok header { background: var(--okbg); }
+.dg h5 { font-size: .9rem; }
+.dg ul { list-style: none; margin: 0; padding: 4px 12px 10px; display: grid; gap: 8px; }
+.dg li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; font-size: .88rem; padding-top: 6px; }
+.ic { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: .72rem; font-weight: 700; background: var(--line); color: var(--ink); }
+.ic.err { background: var(--err); color: var(--surface); } .ic.warn { background: var(--warn); color: var(--surface); }
+.ic.ok { background: var(--ok); color: var(--surface); } .ic.info { background: var(--info); color: var(--surface); }
+.fix { color: var(--muted); margin-top: 2px; }
+.where { margin-top: 4px; border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius-2); padding: 2px 10px; font-size: .78rem; font-weight: 500; }
+.where:hover { border-color: var(--accent-11); color: var(--accent-11); }
+.lesson { text-align: left; display: grid; gap: 2px; border: 1px solid var(--line); background: var(--bg); border-radius: var(--radius-4); padding: 12px 14px; }
+.lesson:hover { border-color: var(--accent); }
+.lesson span { color: var(--muted); font-size: .84rem; }
+.lsteps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.lsteps li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; padding: 8px 10px; border-radius: var(--radius-3); font-size: .9rem; }
+.lsteps li.cur { background: var(--infobg); outline: 2px solid var(--info); }
+.lsteps li.done { color: var(--muted); }
+.lsteps li.done > div:first-of-type { text-decoration: line-through; text-decoration-color: var(--line); }
+.lact { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+
+.jmenu { position: fixed; z-index: 20; background: var(--surface); border: 0; border-radius: var(--radius-4); padding: 6px; box-shadow: var(--shadow-5); display: grid; gap: 2px; min-width: 220px; }
+.jmenu[hidden], .tip[hidden] { display: none; }
+.jm-t { padding: 6px 10px; font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.jmenu button { border: 0; background: none; text-align: left; padding: 8px 10px; border-radius: var(--radius-2); }
+.jmenu button:hover, .jmenu button:focus-visible { background: var(--infobg); }
+.jmenu button.cur { font-weight: 700; }
+.jmenu .rm { color: var(--err); }
+.tip { position: fixed; z-index: 30; background: var(--gray-12); color: var(--gray-1); padding: 4px 9px; border-radius: var(--radius-2); font-size: .8rem; pointer-events: none; font-variant-numeric: tabular-nums; max-width: 340px; }
+
+/* Taula (SVG) */
+#l8 { --font: var(--font-hw); width: 100%; height: auto; display: block; user-select: none; -webkit-user-select: none; touch-action: none; }
+#l8 .ctl { cursor: pointer; outline: none; }
+#l8 .knob, #l8 .fader, #l8 .enc { cursor: grab; }
+#l8 .hit { fill: rgba(0, 0, 0, .001); }
+.hw-body { fill: #1a1b1e; } .hw-top { fill: #46474b; } .hw-low { fill: #37383c; } .hw-bar { fill: #cfd2d8; } .hw-blue { fill: #2d40c4; } .hw-under { fill: #232428; stroke: #3a3c41; stroke-width: 2; }
+.lb { fill: #d6d9df; font: 500 21px var(--font); }
+.lb.sm { font-size: 19px; } .lb.xxs { font-size: 13px; }
+.lb.xs { font-size: 16px; } .lb.bright { fill: #fff; } .lb.ch { font-size: 27px; font-weight: 600; }
+.bar { fill: #1a1c20; font: 600 20px var(--font); letter-spacing: .08em; }
+.brand-t, text.brand { fill: #9aa0ab; font: 600 30px var(--font); letter-spacing: .1em; }
+.bt-base { fill: #2a2b2e; stroke: #62646a; stroke-width: 2; }
+.ctl:hover .bt-base { stroke: #fff; }
+.bt-led { opacity: .2; }
+.bt-led.amber { fill: #ffa51f; } .bt-led.red { fill: #ff3a2e; } .bt-led.blue { fill: #6e9cff; } .bt-led.white { fill: #ffffff; }
+.btn[data-s] .bt-led { opacity: 1; filter: drop-shadow(0 0 7px currentColor); }
+.btn[data-s="green"] .bt-led { fill: #35e06a; }
+.btn[data-s="blinkr"] .bt-led { animation: blk .8s steps(2) infinite; fill: #ff3a2e; }
+.btn[data-s="blinkg"] .bt-led { animation: blk .8s steps(2) infinite; fill: #35e06a; }
+.btn[data-s="red"] .bt-led.amber { fill: #ff3a2e; }
+.led { fill: #35373b; stroke: #1b1c1f; stroke-width: 2; }
+.led[data-s] { fill: #ffa51f; filter: drop-shadow(0 0 6px #ffa51f); }
+.led[data-s="blink"] { animation: blk .7s steps(2) infinite; }
+@keyframes blk { 50% { opacity: .15; } }
+.sig-led { fill: #3a3c40; stroke: #1b1c1f; stroke-width: 2; }
+.sig[data-s="g"] .sig-led { fill: #35e06a; filter: drop-shadow(0 0 6px #35e06a); }
+.sig[data-s="r"] .sig-led { fill: #ff3a2e; filter: drop-shadow(0 0 6px #ff3a2e); }
+.mt { fill: #2a2b2e; }
+.mt.on.grn { fill: #35e06a; } .mt.on.amb { fill: #ffa51f; } .mt.on.red { fill: #ff3a2e; }
+.kn-body { fill: #222326; stroke: #7a7d84; stroke-width: 3; }
+.ctl:hover .kn-body { stroke: #fff; }
+.kn-tick { stroke: #c9a23a; stroke-width: 3; stroke-linecap: round; }
+.kn-ptr line { stroke: #fff; stroke-width: 6; stroke-linecap: round; }
+.kn-hub { fill: #0e0f11; }
+.kn-hub.hub-blue { fill: #2f50ff; } .kn-hub.hub-red { fill: #e5322d; } .kn-hub.hub-green { fill: #2fd56a; }
+.fd-track { fill: #0c0d0f; } .fd-tick { stroke: #868a91; stroke-width: 2; }
+.fd-cap rect:first-child { fill: #8d9097; stroke: #1e1f23; stroke-width: 3; }
+.fd-cap.red rect:first-child { fill: #d93a31; } .fd-cap.blue rect:first-child { fill: #3b50d8; }
+.fd-line { fill: #eceef2; }
+.fd-mark { fill: #ffa51f; display: none; }
+.jk-out { fill: #0c0c0e; stroke: #7a7d84; stroke-width: 3; }
+.jk-in { fill: #050506; } .jk-hole { fill: #2a2b2e; stroke: #6b6e74; stroke-width: 2; } .jk-pin { fill: #9aa0a8; } .jk-sil { fill: #c4c7cd; }
+.jk-ring { fill: none; stroke: transparent; stroke-width: 7; }
+.jack.plugged .jk-ring { stroke: var(--ring, #fff); }
+.ctl:hover .jk-out { stroke: #fff; }
+.sw-slot { fill: #0e0f11; stroke: #7a7d84; stroke-width: 2; } .sw-lever { fill: #dfe2e7; }
+.pw-slot { fill: #0e0f11; stroke: #7a7d84; stroke-width: 2; } .pw-lever { fill: #9aa0ab; transition: x .12s; }
+.power[data-s] .pw-lever { fill: #35e06a; }
+.usb-port, .sd-slot { fill: #0c0c0e; stroke: #7a7d84; stroke-width: 3; }
+.jack.plugged .usb-port, .jack.plugged .sd-slot { stroke: #35e06a; }
+.sd-card { fill: #2358d6; }
+.lcd-bg { fill: #dfe6da; stroke: #0b0c0e; stroke-width: 5; }
+.lcd-t { font: 400 26px var(--lcd); fill: #12160f; white-space: pre; }
+.enc-body { fill: #17181b; stroke: #7a7d84; stroke-width: 3; } .enc-ptr line { stroke: #fff; stroke-width: 6; stroke-linecap: round; }
+.chip rect { fill: #101216; stroke-width: 4; } .chip text { fill: #fff; font: 600 23px var(--font); }
+.cab { fill: none; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.cab-edge { fill: none; stroke: rgba(255, 255, 255, .35); stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; }
+.halo { fill: none; stroke: #ffa51f; stroke-width: 7; pointer-events: none; }
+.halo.pulse { animation: hp .65s ease-in-out 4; }
+.halo.guide { stroke: #31d6ff; animation: hg 1.3s ease-in-out infinite; }
+.halo.sel { stroke: #3e63dd; stroke-width: 6; }
+.halo.focus { stroke: #fff; stroke-dasharray: 14 8; }
+@keyframes hp { 50% { stroke-width: 14; opacity: .5; } }
+@keyframes hg { 50% { stroke-width: 12; opacity: .6; } }
+@media (prefers-reduced-motion: reduce) { .halo, .btn[data-s] .bt-led, .led[data-s] { animation: none !important; } }
+
+@media (max-width: 1060px) {
+  .mgrid { grid-template-columns: 1fr; }
+  .side { position: static; max-height: none; }
+}
+.fault .btn-ghost { justify-self: start; }
+
+.lopts { border: 0; padding: 0; margin: var(--space-3) 0; display: grid; gap: var(--space-2); }
+.lopts legend { font-weight: 700; margin-bottom: var(--space-2); padding: 0; }
+.lopt { display: grid; gap: 2px; text-align: left; padding: var(--space-3); border: 1px solid var(--gray-7); border-radius: var(--radius-3); background: var(--color-panel-solid); }
+.lopt b { font-weight: 700; }
+.lopt span { color: var(--gray-11); font-size: var(--font-size-2); line-height: var(--line-height-2); }
+.lopt:hover { border-color: var(--accent-8); }
+.lopt[aria-pressed="true"] { border-color: var(--accent-9); box-shadow: inset 0 0 0 1px var(--accent-9); background: var(--accent-2); }
+.lopt[aria-pressed="true"] b { color: var(--accent-11); }
+
+.title-row { display: flex; align-items: flex-start; flex-wrap: wrap; gap: var(--space-2); }
+.proj-w { margin-top: var(--space-2); font-size: var(--font-size-5); line-height: var(--line-height-5); font-weight: 500; color: var(--gray-11); }
+.proj-bar { margin: var(--space-2) var(--space-1) 0 0; font-size: var(--font-size-5); line-height: var(--line-height-5); color: var(--gray-8); }
+.info-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; margin: var(--space-1) 0 0 var(--space-2); padding: 0; border: 0; border-radius: 50%; background: var(--accent-3); color: var(--accent-11); }
+.info-btn:hover { background: var(--accent-4); }
+.dlg { max-width: 480px; width: calc(100% - 32px); border: 0; border-radius: var(--radius-5); padding: var(--space-5); background: var(--color-panel-solid); color: var(--ink); box-shadow: var(--shadow-5); }
+.dlg::backdrop { background: rgba(0, 0, 0, .4); }
+.dlg h2 { margin: 0 0 var(--space-3); font-size: var(--font-size-6); line-height: var(--line-height-6); }
+.dlg p { margin: 0 0 var(--space-3); }
+.dlg a { color: var(--accent-11); }
+.dlg-act { display: flex; justify-content: flex-end; margin-top: var(--space-4); }
+
+/* ---------- Biblioteca de sons ---------- */
+.sons { display: grid; gap: var(--space-6); max-width: 960px; }
+.sons h2 { font-size: var(--font-size-7); line-height: 1.2; margin-bottom: var(--space-2); }
+.sons h3 { font-size: var(--font-size-5); line-height: var(--line-height-5); margin-bottom: var(--space-2); }
+.sons h4 { font-size: var(--font-size-4); margin: var(--space-4) 0 var(--space-2); }
+.callout-s { display: flex; gap: var(--space-3); align-items: flex-start; margin-top: var(--space-4); padding: var(--space-4); background: var(--accent-3); color: var(--accent-12); border: 1px solid var(--accent-6); border-radius: var(--radius-4); }
+.callout-s svg { flex: none; margin-top: 2px; color: var(--accent-9); }
+.opt-row { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-3); }
+.opt-row label { display: grid; gap: var(--space-1); font-size: var(--font-size-2); font-weight: 500; }
+.sons select { height: 40px; padding: 0 var(--space-3); border: 1px solid var(--gray-7); border-radius: var(--radius-3); background: #fff; color: var(--gray-12); font: inherit; }
+.sec-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
+.sec-a { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+.sec-h .sec-a { margin-top: 0; }
+.prog { display: grid; gap: var(--space-1); margin-bottom: var(--space-3); }
+.pbar { height: 8px; border-radius: 4px; background: var(--gray-4); overflow: hidden; }
+.pbar i { display: block; height: 100%; width: 0; background: var(--accent-9); transition: width .2s; }
+.lib { display: grid; gap: var(--space-3); }
+.lib details { background: #fff; border: 1px solid var(--gray-6); border-radius: var(--radius-4); }
+.lib summary { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); font-weight: 600; cursor: pointer; list-style: none; }
+.lib summary::-webkit-details-marker { display: none; }
+.lib summary::before { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--gray-11); border-bottom: 2px solid var(--gray-11); transform: rotate(-45deg); transition: transform .15s; }
+.lib details[open] > summary::before { transform: rotate(45deg); }
+.lib .sub { padding: 0 var(--space-4) var(--space-3); display: grid; gap: var(--space-2); }
+.lib .sub h5 { margin: var(--space-2) 0 0; font-size: var(--font-size-2); color: var(--gray-11); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.snd { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(200px, 2fr) auto; gap: var(--space-3); align-items: center; padding: var(--space-2) var(--space-3); background: var(--gray-2); border-radius: var(--radius-3); }
+.snd b { font-weight: 500; }
+.snd small { display: block; color: var(--gray-11); font-size: var(--font-size-1); }
+.snd audio { width: 100%; height: 36px; }
+@media (max-width: 720px) { .snd { grid-template-columns: 1fr; } .snd .btn-ghost { justify-self: start; } }
+.drop { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); margin-top: var(--space-3); padding: var(--space-6) var(--space-4); text-align: center; background: #fff; border: 2px dashed var(--accent-7); border-radius: var(--radius-4); color: var(--accent-11); cursor: pointer; }
+.drop:hover, .drop.over, .drop:focus-visible { background: var(--accent-2); border-color: var(--accent-9); }
+.drop input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.cv-list { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+.cv { display: grid; grid-template-columns: 1fr auto; gap: var(--space-3); align-items: center; padding: var(--space-3) var(--space-4); background: #fff; border: 1px solid var(--gray-6); border-radius: var(--radius-3); }
+.cv small { display: block; color: var(--gray-11); }
+.cv.err { border-color: var(--red-7, #eb8e90); background: var(--errbg); }
+.cv.err small { color: var(--err); }
+.btn-ghost:disabled, .btn-primary:disabled { opacity: .55; cursor: progress; }
+@media (max-width: 560px) { .nav a { padding: 0 var(--space-3); font-size: var(--font-size-2); } }
+
+</style>
+</head>
+<body>
+<body>
+<header class="top">
+  <div class="brand">
+    <div>
+      <div class="title-row">
+        <span class="proj-w">Projecte</span><span class="proj-bar" aria-hidden="true">|</span>
+        <h1 class="logo-h1"><span>Radio</span> <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAACcCAMAAADyHmaGAAADAFBMVEX///////784Lr+/v2jiXrLup/7vXL+/v71wnLzkAD+//7HtqrKup7q5NmiiXrykAD//v7+/vz0wnL64bnRw73Kup/+/fr6vXLSw730wnH3s1bmn0zopV76vHL64bv+///+/fz+/Pno0rD98N/oqF7r5Nr9/Pv//v/ykQD++fH+/v/q0rH+9+764Ln2y4fxs2b++fLKu5/npl398+T++/fErpX0kQH97df18vHHtqn71qX49vL2slX97tm4pZn+/f3748D86MzTx8D1wXLxs2X9/fz937n85cb6vXP8+/r969PSxb32pjT2qjz++vb6+PXw7On99Ofy7uv1oCW0oJT2qz7++vTq5Nj+9/Coj4D30JPMvaL5vmy3opj858n979z98uLs49r+9uz3r0r+9erq49n3rUT726/83LL72azRxKz1w3T70Zr71aL85MPk3dD2pTH4zZPLvKH1xXv2yIH60JbJu57zkgT64r34t177+vf2qDf0mRPFrZT6y4361KD73rX54br1oy384b318uz1xHfJua74vGf4uWL6zpL96c75v3D5xXzZzbn3sU/9/v71oSn0nBrNv6Xr5tz29O/u6eDMvbH5wnfzlAfd0875vHHjnUr1niD41ZzOv7XUyLHt597zlgzq4tX6yYj//v3IsJb6wnrx7ebi2cz86s/42aj08ev5x4T5wXPRwrnlo1XioFPGtqrPwajf1sfe1MP6v3bnpVn6xIDZzcfPtJrXy7bn4NT3zo/ur2Ll3tnx7OP4s1Pz7+nb0L3u6ebmqWPJup7Xy8LvqlHYv6XmoVDJuKzo1bjArqT3tVjqo0753LDq4M7p2sLyr1T62KbIsZvjza34u2zfxabc08Dp49/77tfirXXcuZfUwbPyq0jjq2vu1rXTxrrh2dP58ubxunbLup743rnztmzfr3vRp3nuxI/Wv6zVu5/3tVvwtGrfsoPZs4qljH2qkoXuy5/txZXQvKveo1/MtqLNq4bw7er25dO7qJ3z27fw4MStlonntH3aSMsKAAAgAElEQVR42uya70sbeR7HM0zD1wyzm3FgAnNPkiA1abDioNiloRd7IUhKS06uTa3pVbHWbmO3HjFNrmlYS6+h2y3ZbaKlKdTN2pbV6u49iMKCSrt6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" alt="Arts, Institut Escola" width="119" height="62"></h1>
+        <button class="info-btn" type="button" id="info-open" aria-haspopup="dialog" aria-label="Informació sobre el projecte" title="Informació"><svg width="20" height="20" viewBox="0 0 15 15" fill="none" aria-hidden="true"><circle cx="7.5" cy="7.5" r="6.5" stroke="currentColor" stroke-width="1.2"/><path d="M7.5 6.5v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="7.5" cy="4.5" r=".85" fill="currentColor"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Seccions">
+    <a href="index.html#planifica"><b>1</b> Planifica</a>
+    <a href="index.html#manual"><b>2</b> Manual interactiu</a>
+    <a href="sons.html" aria-current="page"><b>3</b> Biblioteca de sons</a>
+  </nav>
+</header>
+<main id="view-sons" class="sons">
+  <section class="sons-intro">
+    <h2>Biblioteca de sons</h2>
+    <p class="lead">Les caretes, separadors i fons de la ràdio, ja en WAV (48 kHz, 16 bits, estèreo) i a punt per posar a la taula de so. A més, un conversor per passar qualsevol àudio a WAV.</p>
+    <div class="callout-s">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg>
+      <div><b>La taula Zoom L-8 només llegeix WAV.</b> Els pads (SOUND PAD) no admeten MP3. El fitxer ha de ser a <b>44,1 o 48 kHz</b>, de <b>16 o 24 bits</b>, mono o estèreo, i la freqüència ha de ser la mateixa que té configurada la taula (SAMPLE RATE).</div>
+    </div>
+  </section>
+
+  <section class="card sons-opts" aria-labelledby="opt-t">
+    <h3 id="opt-t">Format de sortida</h3>
+    <p class="muted">Els sons de la biblioteca ja estan preparats en 48 kHz, 16 bits i estèreo. Només cal canviar-ho si la vostra taula treballa a 44,1 kHz o voleu 24 bits o mono: llavors es converteixen en descarregar-los. També s’aplica al conversor.</p>
+    <div class="opt-row">
+      <label>Freqüència <select id="o-rate"><option value="48000" selected>48 kHz (recomanat)</option><option value="44100">44,1 kHz</option></select></label>
+      <label>Bits <select id="o-bits"><option value="16" selected>16 bits</option><option value="24">24 bits</option></select></label>
+      <label>Canals <select id="o-ch"><option value="2" selected>Estèreo</option><option value="1">Mono</option></select></label>
+    </div>
+  </section>
+
+  <section aria-labelledby="lib-t">
+    <div class="sec-h">
+      <h3 id="lib-t">Biblioteca</h3>
+      <div class="sec-a"><button class="btn-primary" type="button" id="lib-zip">Descarrega-ho tot en WAV (ZIP)</button></div>
+    </div>
+    <div class="prog" id="lib-prog" hidden><div class="pbar"><i id="lib-bar"></i></div><span id="lib-st" class="muted"></span></div>
+    <div id="lib" class="lib"></div>
+  </section>
+
+  <section aria-labelledby="cv-t">
+    <h3 id="cv-t">Conversor d’àudio a WAV</h3>
+    <p class="muted">Arrossega aquí els teus àudios (MP3, M4A, AAC, OGG, FLAC, WAV… o el so d’un vídeo) i en descarregues el WAV. Tot es fa al teu navegador: <b>els fitxers no es pugen enlloc</b>.</p>
+    <label class="drop" id="drop" tabindex="0">
+      <input type="file" id="cv-in" multiple accept="audio/*,video/*,.mp3,.m4a,.aac,.ogg,.oga,.opus,.flac,.wav,.aif,.aiff,.wma,.mp4,.mov,.webm">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <span><b>Arrossega els fitxers aquí</b> o fes clic per triar-los</span>
+    </label>
+    <div id="cv-list" class="cv-list" aria-live="polite"></div>
+    <div class="sec-a" id="cv-act" hidden><button class="btn-primary" type="button" id="cv-zip">Descarrega-ho tot (ZIP)</button> <button class="btn-ghost" type="button" id="cv-clear">Buida la llista</button></div>
+  </section>
+
+  <section class="card" aria-labelledby="pad-t">
+    <h3 id="pad-t">Com posar-los als SOUND PAD de la taula</h3>
+    <ol class="steps">
+      <li>Copia els WAV a la targeta SD, en una carpeta que <b>no sigui la carpeta PROJECT</b>.</li>
+      <li>Prem el botó del mode <b>MIXER</b> perquè s’il·lumini.</li>
+      <li>Prem el botó de configuració <b>SOUND PAD</b> perquè s’il·lumini.</li>
+      <li>Amb l’encoder de selecció, tria el pad (1 a 6) i prem-lo. També pots prémer el pad directament.</li>
+      <li>Tria <b>SOUND ASSIGN</b> i prem; després <b>SD CARD (WAV)</b> i prem. Surten els fitxers de la targeta.</li>
+      <li>Tria el fitxer i prem l’encoder: queda assignat al pad. Per treure’l, tria <b>NONE</b>.</li>
+    </ol>
+    <h4>Com sona cada pad</h4>
+    <p>Dins del mateix menú del pad, <b>PLAY MODE</b> decideix què fa en prémer-lo, i <b>LEVEL</b> n’ajusta el volum:</p>
+    <ul class="steps" style="list-style:disc">
+      <li><b>ONE SHOT</b>: sona una vegada fins al final. Si el prems mentre sona, torna a començar.</li>
+      <li><b>LOOP</b>: cada pulsació engega o atura la repetició en bucle (bo per als fons).</li>
+      <li><b>HOLD</b>: es repeteix mentre el mantens premut i s’atura quan el deixes anar.</li>
+    </ul>
+    <p class="muted">Basat en el manual d’usuari de la Zoom LiveTrak L-8. Pots fer servir un màxim de 6 sons alhora (un per pad).</p>
+  </section>
+</main>
+
+<script>
+(function () {
+'use strict';
+var $ = function (s, r) { return (r || document).querySelector(s); };
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+/* ---------- Biblioteca (estructura de carpetes) ---------- */
+var LIB = [
+  { name: 'Tertúlia', dir: 'tertulia', subs: [
+    { name: 'Careta', dir: 'careta', files: [['Fons-Podcast2', 'Fons Podcast 2', 59.8, 1], ['Fons-Podcast', 'Fons Podcast', 28.0, 1]] } ] },
+  { name: 'Informatiu', dir: 'informatiu', subs: [
+    { name: 'Separador', dir: 'separador', files: [['Separador-Informatiu-1', 'Separador Informatiu 1', 10.0, 1], ['Separador-Informatiu-2', 'Separador Informatiu 2', 10.0, 1], ['Separador-Informatiu-3', 'Separador Informatiu 3', 10.0, 1]] },
+    { name: 'Careta', dir: 'careta', files: [['Careta-Informatiu-1', 'Careta Informatiu 1', 81.0, 1], ['Careta-Informatiu-2', 'Careta Informatiu 2', 96.9, 1], ['Careta-Informatiu-3', 'Careta Informatiu 3', 20.7, 1]] },
+    { name: 'Fons', dir: 'fons', files: [['Fons-Informatiu', 'Fons Informatiu', 199.8, 2]] } ] }
+];
+function fmtDur(s) { var m = Math.floor(s / 60), r = Math.round(s - m * 60); if (r === 60) { m++; r = 0; } return m + ':' + (r < 10 ? '0' : '') + r; }
+function fmtMB(b) { return b >= 1048576 ? (b / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.round(b / 1024) + ' KB'; }
+function isDef(o) { return o.rate === 48000 && o.bits === 16 && o.ch === 2; }
+function opts() { return { rate: +$('#o-rate').value, bits: +$('#o-bits').value, ch: +$('#o-ch').value }; }
+function wavSize(sec, o) { return 44 + Math.ceil(sec * o.rate) * o.ch * (o.bits / 8); }
+function cleanName(n) { return n.replace(/\.[^.]*$/, '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '') || 'so'; }
+
+/* ---------- Conversor: descodifica, remostreja i codifica WAV ---------- */
+function decode(ab) {
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var ctx = new AC();
+  return new Promise(function (res, rej) { ctx.decodeAudioData(ab, res, rej); }).then(function (b) { try { ctx.close(); } catch (e) {} return b; }, function (e) { try { ctx.close(); } catch (x) {} throw e; });
+}
+function toWav(ab, o) {
+  return decode(ab).then(function (buf) {
+    var frames = Math.max(1, Math.ceil(buf.duration * o.rate));
+    var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    var off = new OAC(o.ch, frames, o.rate), src = off.createBufferSource();
+    src.buffer = buf; src.connect(off.destination); src.start(0);
+    return off.startRendering();
+  }).then(function (r) {
+    var n = r.length, ch = r.numberOfChannels, bps = o.bits / 8, data = n * ch * bps;
+    var out = new ArrayBuffer(44 + data), v = new DataView(out);
+    function s(p, t) { for (var i = 0; i < t.length; i++) v.setUint8(p + i, t.charCodeAt(i)); }
+    s(0, 'RIFF'); v.setUint32(4, 36 + data, true); s(8, 'WAVE'); s(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, ch, true);
+    v.setUint32(24, o.rate, true); v.setUint32(28, o.rate * ch * bps, true); v.setUint16(32, ch * bps, true); v.setUint16(34, o.bits, true); s(36, 'data'); v.setUint32(40, data, true);
+    var chs = []; for (var c = 0; c < ch; c++) chs.push(r.getChannelData(c));
+    var p = 44, i, c2, x;
+    for (i = 0; i < n; i++) for (c2 = 0; c2 < ch; c2++) {
+      x = Math.max(-1, Math.min(1, chs[c2][i]));
+      if (o.bits === 16) { v.setInt16(p, x < 0 ? x * 32768 : x * 32767, true); p += 2; }
+      else { var q = Math.round(x < 0 ? x * 8388608 : x * 8388607); v.setUint8(p, q & 255); v.setUint8(p + 1, (q >> 8) & 255); v.setUint8(p + 2, (q >> 16) & 255); p += 3; }
+    }
+    return { blob: new Blob([out], { type: 'audio/wav' }), seconds: r.duration, bytes: out.byteLength };
+  });
+}
+
+/* ---------- ZIP (sense compressió) ---------- */
+var CRC = (function () { var t = [], c, n, k; for (n = 0; n < 256; n++) { c = n; for (k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u8) { var c = 0xFFFFFFFF; for (var i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function makeZip(items) { /* items: [{name, u8}] */
+  var enc = new TextEncoder(), parts = [], cen = [], off = 0, d = new Date();
+  var dt = ((d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1)), dd = (((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate());
+  items.forEach(function (it) {
+    var nm = enc.encode(it.name), crc = crc32(it.u8), sz = it.u8.length;
+    var h = new DataView(new ArrayBuffer(30)); h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true); h.setUint16(10, dt, true); h.setUint16(12, dd, true); h.setUint32(14, crc, true); h.setUint32(18, sz, true); h.setUint32(22, sz, true); h.setUint16(26, nm.length, true); h.setUint16(28, 0, true);
+    parts.push(h.buffer, nm, it.u8);
+    var c = new DataView(new ArrayBuffer(46)); c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true); c.setUint16(12, dt, true); c.setUint16(14, dd, true); c.setUint32(16, crc, true); c.setUint32(20, sz, true); c.setUint32(24, sz, true); c.setUint16(28, nm.length, true); c.setUint32(42, off, true);
+    cen.push(c.buffer, nm);
+    off += 30 + nm.length + sz;
+  });
+  var csz = 0; cen.forEach(function (b) { csz += b.byteLength || b.length; });
+  var e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, items.length, true); e.setUint16(10, items.length, true); e.setUint32(12, csz, true); e.setUint32(16, off, true);
+  return new Blob(parts.concat(cen, [e.buffer]), { type: 'application/zip' });
+}
+function download(blob, name) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
+function blobU8(b) { return b.arrayBuffer().then(function (ab) { return new Uint8Array(ab); }); }
+
+/* ---------- Pintat de la biblioteca ---------- */
+function renderLib() {
+  var o = opts(), h = '';
+  LIB.forEach(function (f, fi) {
+    h += '<details open><summary>' + esc(f.name) + '</summary><div class="sub">';
+    f.subs.forEach(function (s, si) {
+      h += '<h5>' + esc(s.name) + '</h5>';
+      s.files.forEach(function (x, xi) {
+        h += '<div class="snd"><span><b>' + esc(x[1]) + '</b><small>' + fmtDur(x[2]) + ' · WAV ≈ ' + fmtMB(wavSize(x[2], o)) + (x[3] && isDef(o) ? ' · preparat' : '') + '</small></span>' +
+          '<audio controls preload="none" src="sons/' + f.dir + '/' + s.dir + '/' + x[0] + '.mp3"></audio>' +
+          '<button type="button" class="btn-ghost sm" data-dl="' + fi + '.' + si + '.' + xi + '">Descarrega WAV</button></div>';
+      });
+    });
+    h += '</div></details>';
+  });
+  $('#lib').innerHTML = h;
+}
+function fetchWav(f, s, x) {
+  var conv = function () {
+    return fetch('sons/' + f.dir + '/' + s.dir + '/' + x[0] + '.mp3').then(function (r) { if (!r.ok) throw new Error('No s’ha pogut carregar el so'); return r.arrayBuffer(); }).then(function (ab) { return toWav(ab, opts()); });
+  };
+  if (x[3] && isDef(opts())) {
+    return fetch('sons-wav/' + f.dir + '/' + s.dir + '/' + x[0] + '.wav').then(function (r) { if (!r.ok) throw new Error('no'); return r.blob(); }).then(function (bl) { return { blob: bl }; }, conv).catch(conv);
+  }
+  return conv();
+}
+$('#lib').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-dl]'); if (!b) return;
+  var p = b.getAttribute('data-dl').split('.').map(Number), f = LIB[p[0]], s = f.subs[p[1]], x = s.files[p[2]];
+  if (x[3] === 1 && isDef(opts())) { var a = document.createElement('a'); a.href = 'sons-wav/' + f.dir + '/' + s.dir + '/' + x[0] + '.wav'; a.download = x[0] + '.wav'; document.body.appendChild(a); a.click(); a.remove(); return; }
+  var t = b.textContent; b.disabled = true; b.textContent = 'Convertint…';
+  fetchWav(f, s, x).then(function (r) { download(r.blob, x[0] + '.wav'); b.textContent = t; b.disabled = false; })
+    .catch(function (err) { b.textContent = 'Error'; setTimeout(function () { b.textContent = t; b.disabled = false; }, 2500); });
+});
+$('#lib-zip').addEventListener('click', function () {
+  var btn = this, all = [], total = 0, done = 0, items = [];
+  LIB.forEach(function (f) { f.subs.forEach(function (s) { s.files.forEach(function (x) { all.push([f, s, x]); }); }); });
+  total = all.length; btn.disabled = true; $('#lib-prog').hidden = false; $('#lib-bar').style.width = '0';
+  var chain = Promise.resolve();
+  all.forEach(function (a) {
+    chain = chain.then(function () { $('#lib-st').textContent = 'Convertint ' + a[2][1] + '… (' + (done + 1) + ' de ' + total + ')'; return fetchWav(a[0], a[1], a[2]); })
+      .then(function (r) { return blobU8(r.blob); })
+      .then(function (u8) { items.push({ name: 'Sons Radio/' + a[0].name + '/' + a[1].name + '/' + a[2][0] + '.wav', u8: u8 }); done++; $('#lib-bar').style.width = (done / total * 100) + '%'; });
+  });
+  chain.then(function () { download(makeZip(items), 'Sons-Radio-WAV.zip'); $('#lib-st').textContent = 'Fet: ' + total + ' sons descarregats.'; })
+    .catch(function () { $('#lib-st').textContent = 'No s’ha pogut acabar la conversió.'; })
+    .then(function () { btn.disabled = false; });
+});
+['o-rate', 'o-bits', 'o-ch'].forEach(function (id) { $('#' + id).addEventListener('change', function () { renderLib(); convertAll(); }); });
+
+/* ---------- Conversor lliure ---------- */
+var CV = [], busy = false;
+function renderCv() {
+  $('#cv-list').innerHTML = CV.map(function (it, i) {
+    var st = it.state === 'ok' ? 'WAV de ' + fmtMB(it.bytes) + ' · ' + fmtDur(it.seconds) : it.state === 'err' ? 'No he pogut llegir aquest format d’àudio.' : 'Convertint…';
+    return '<div class="cv ' + (it.state === 'err' ? 'err' : '') + '"><span><b>' + esc(it.file.name) + '</b><small>' + (it.state === 'ok' ? '→ ' + esc(it.out) + ' · ' : '') + st + '</small></span>' +
+      (it.state === 'ok' ? '<button type="button" class="btn-ghost sm" data-cv="' + i + '">Descarrega WAV</button>' : '<span></span>') + '</div>';
+  }).join('');
+  $('#cv-act').hidden = !CV.length;
+  $('#cv-zip').hidden = CV.filter(function (c) { return c.state === 'ok'; }).length < 2;
+}
+function convKey() { var o = opts(); return o.rate + '/' + o.bits + '/' + o.ch; }
+function convertAll() {
+  if (busy || !CV.length) { return; }
+  var key = convKey();
+  var next = CV.filter(function (c) { return c.state === 'new' || (c.state === 'ok' && c.key !== key); })[0];
+  if (!next) { renderCv(); return; }
+  busy = true; var o = opts(); next.state = 'busy'; renderCv();
+  next.file.arrayBuffer().then(function (ab) { return toWav(ab, o); })
+    .then(function (r) { next.blob = r.blob; next.bytes = r.bytes; next.seconds = r.seconds; next.out = cleanName(next.file.name) + '.wav'; next.key = o.rate + '/' + o.bits + '/' + o.ch; next.state = 'ok'; })
+    .catch(function () { next.state = 'err'; })
+    .then(function () { busy = false; renderCv(); convertAll(); });
+}
+function addFiles(list) {
+  Array.prototype.forEach.call(list, function (f) { CV.push({ file: f, state: 'new' }); });
+  convertAll();
+}
+$('#cv-in').addEventListener('change', function (e) { addFiles(e.target.files); e.target.value = ''; });
+var drop = $('#drop');
+['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+drop.addEventListener('drop', function (e) { if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files); });
+drop.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#cv-in').click(); } });
+$('#cv-list').addEventListener('click', function (e) { var b = e.target.closest('[data-cv]'); if (b) { var it = CV[+b.getAttribute('data-cv')]; download(it.blob, it.out); } });
+$('#cv-clear').addEventListener('click', function () { CV = CV.filter(function (c) { return c.state === 'busy'; }); renderCv(); });
+$('#cv-zip').addEventListener('click', function () {
+  var ok = CV.filter(function (c) { return c.state === 'ok'; }), used = {};
+  Promise.all(ok.map(function (c) { return blobU8(c.blob); })).then(function (us) {
+    download(makeZip(ok.map(function (c, i) { var n = c.out, k = 1; while (used[n]) { n = c.out.replace(/\.wav$/, '') + '-' + (++k) + '.wav'; } used[n] = 1; return { name: n, u8: us[i] }; })), 'Audios-WAV.zip');
+  });
+});
+renderLib(); renderCv();
+})();
+
+</script>
+<dialog id="info-dialog" class="dlg" aria-labelledby="info-title">
+  <h2 id="info-title">Sobre aquest projecte</h2>
+  <p>Aquest web ha estat creat i mantingut per <strong>Francesc Bordonau</strong> (<a href="mailto:info@einesobertes.cat">info@einesobertes.cat</a>) per acompanyar la implementació de les eines de ràdio a les aules de l’Institut Escola Arts de Barcelona.</p>
+  <p>Si vols més informació de com ho hem implementat, no dubtis a contactar amb mi.</p>
+  <div class="dlg-act"><button class="btn-primary" type="button" id="info-close">Tanca</button></div>
+</dialog>
+<script>
+(function () {
+  var d = document.getElementById('info-dialog'), o = document.getElementById('info-open');
+  o.addEventListener('click', function () { d.showModal(); });
+  document.getElementById('info-close').addEventListener('click', function () { d.close(); });
+  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+})();
+</script>
+
+
+
+</body>
+</html>

@@ -49,7 +49,7 @@ button { cursor: pointer; }
 .logo-h1 span { margin-top: 2px; }
 .logo-h1 img { height: 62px; width: auto; display: block; }
 .brand p { font-size: var(--font-size-2); line-height: var(--line-height-2); color: var(--gray-11); }
-.nav { display: flex; gap: var(--space-1); }
+.nav { display: flex; flex-wrap: wrap; gap: var(--space-1); }
 .nav a { display: inline-flex; align-items: center; gap: var(--space-2); height: 40px; padding: 0 var(--space-4); border-radius: var(--radius-4); color: var(--gray-12); text-decoration: none; font-weight: 500; font-size: var(--font-size-3); }
 .nav a:hover { background: var(--gray-3); }
 .nav a b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: var(--radius-2); background: var(--gray-4); color: var(--gray-12); font-size: var(--font-size-1); }
@@ -306,6 +306,46 @@ textarea { width: 100%; border: 1px solid var(--line); border-radius: var(--radi
 .dlg a { color: var(--accent-11); }
 .dlg-act { display: flex; justify-content: flex-end; margin-top: var(--space-4); }
 
+/* ---------- Biblioteca de sons ---------- */
+.sons { display: grid; gap: var(--space-6); max-width: 960px; }
+.sons h2 { font-size: var(--font-size-7); line-height: 1.2; margin-bottom: var(--space-2); }
+.sons h3 { font-size: var(--font-size-5); line-height: var(--line-height-5); margin-bottom: var(--space-2); }
+.sons h4 { font-size: var(--font-size-4); margin: var(--space-4) 0 var(--space-2); }
+.callout-s { display: flex; gap: var(--space-3); align-items: flex-start; margin-top: var(--space-4); padding: var(--space-4); background: var(--accent-3); color: var(--accent-12); border: 1px solid var(--accent-6); border-radius: var(--radius-4); }
+.callout-s svg { flex: none; margin-top: 2px; color: var(--accent-9); }
+.opt-row { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-3); }
+.opt-row label { display: grid; gap: var(--space-1); font-size: var(--font-size-2); font-weight: 500; }
+.sons select { height: 40px; padding: 0 var(--space-3); border: 1px solid var(--gray-7); border-radius: var(--radius-3); background: #fff; color: var(--gray-12); font: inherit; }
+.sec-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
+.sec-a { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+.sec-h .sec-a { margin-top: 0; }
+.prog { display: grid; gap: var(--space-1); margin-bottom: var(--space-3); }
+.pbar { height: 8px; border-radius: 4px; background: var(--gray-4); overflow: hidden; }
+.pbar i { display: block; height: 100%; width: 0; background: var(--accent-9); transition: width .2s; }
+.lib { display: grid; gap: var(--space-3); }
+.lib details { background: #fff; border: 1px solid var(--gray-6); border-radius: var(--radius-4); }
+.lib summary { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); font-weight: 600; cursor: pointer; list-style: none; }
+.lib summary::-webkit-details-marker { display: none; }
+.lib summary::before { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--gray-11); border-bottom: 2px solid var(--gray-11); transform: rotate(-45deg); transition: transform .15s; }
+.lib details[open] > summary::before { transform: rotate(45deg); }
+.lib .sub { padding: 0 var(--space-4) var(--space-3); display: grid; gap: var(--space-2); }
+.lib .sub h5 { margin: var(--space-2) 0 0; font-size: var(--font-size-2); color: var(--gray-11); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.snd { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(200px, 2fr) auto; gap: var(--space-3); align-items: center; padding: var(--space-2) var(--space-3); background: var(--gray-2); border-radius: var(--radius-3); }
+.snd b { font-weight: 500; }
+.snd small { display: block; color: var(--gray-11); font-size: var(--font-size-1); }
+.snd audio { width: 100%; height: 36px; }
+@media (max-width: 720px) { .snd { grid-template-columns: 1fr; } .snd .btn-ghost { justify-self: start; } }
+.drop { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); margin-top: var(--space-3); padding: var(--space-6) var(--space-4); text-align: center; background: #fff; border: 2px dashed var(--accent-7); border-radius: var(--radius-4); color: var(--accent-11); cursor: pointer; }
+.drop:hover, .drop.over, .drop:focus-visible { background: var(--accent-2); border-color: var(--accent-9); }
+.drop input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.cv-list { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+.cv { display: grid; grid-template-columns: 1fr auto; gap: var(--space-3); align-items: center; padding: var(--space-3) var(--space-4); background: #fff; border: 1px solid var(--gray-6); border-radius: var(--radius-3); }
+.cv small { display: block; color: var(--gray-11); }
+.cv.err { border-color: var(--red-7, #eb8e90); background: var(--errbg); }
+.cv.err small { color: var(--err); }
+.btn-ghost:disabled, .btn-primary:disabled { opacity: .55; cursor: progress; }
+@media (max-width: 560px) { .nav a { padding: 0 var(--space-3); font-size: var(--font-size-2); } }
+
 </style>
 </head>
 <body>
@@ -322,6 +362,7 @@ textarea { width: 100%; border: 1px solid var(--line); border-radius: var(--radi
   <nav class="nav" aria-label="Seccions">
     <a href="#planifica"><b>1</b> Planifica</a>
     <a href="#manual"><b>2</b> Manual interactiu</a>
+    <a href="sons.html"><b>3</b> Biblioteca de sons</a>
   </nav>
 </header>
 
@@ -2532,7 +2573,7 @@ function syncControls_blink() { }
 function route() {
   const manual = location.hash === '#manual';
   $('view-plan').hidden = manual; $('view-manual').hidden = !manual;
-  document.querySelectorAll('.nav a').forEach(a => a.setAttribute('aria-current', (a.getAttribute('href') === '#manual') === manual ? 'page' : 'false'));
+  document.querySelectorAll('.nav a[href^="#"]').forEach(a => a.setAttribute('aria-current', (a.getAttribute('href') === '#manual') === manual ? 'page' : 'false'));
   if (manual) { UIS.dirty = true; setTimeout(() => { if (UIS.lesson >= 0) renderLessons(); }, 50); }
   window.scrollTo(0, 0);
 }
