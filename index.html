@@ -434,6 +434,12 @@ textarea { width: 100%; border: 1px solid var(--line); border-radius: var(--radi
 .pad-w:has(.pad.on) { border-color: var(--accent-9); }
 .pad-w:has(.pad.pz) { border-color: var(--accent-8); }
 .pad-w .pad { padding-top: 34px; min-height: 96px; }
+.pad-c { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.pc { width: 100%; }
+.pad-f { grid-column: 1 / -1; }
+.pc-loop[aria-pressed="true"] { background: var(--accent-9); color: var(--accent-contrast); }
+.pc-loop[aria-pressed="true"]:hover:not(:disabled) { background: var(--accent-10); }
+@media (max-width: 720px) { .pad-c { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pc { height: 40px; } }
 
 </style>
 </head>

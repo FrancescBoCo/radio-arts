@@ -434,6 +434,12 @@ textarea { width: 100%; border: 1px solid var(--line); border-radius: var(--radi
 .pad-w:has(.pad.on) { border-color: var(--accent-9); }
 .pad-w:has(.pad.pz) { border-color: var(--accent-8); }
 .pad-w .pad { padding-top: 34px; min-height: 96px; }
+.pad-c { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.pc { width: 100%; }
+.pad-f { grid-column: 1 / -1; }
+.pc-loop[aria-pressed="true"] { background: var(--accent-9); color: var(--accent-contrast); }
+.pc-loop[aria-pressed="true"]:hover:not(:disabled) { background: var(--accent-10); }
+@media (max-width: 720px) { .pad-c { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pc { height: 40px; } }
 
 </style>
 </head>
@@ -940,6 +946,12 @@ function doFadeIn(i) {
   g.cancelScheduledValues(now); g.setValueAtTime(v0, now); g.linearRampToValueAtTime(v, now + fadeS);
   pl.f = { t0: now, t1: now + fadeS, v0: v0, v1: v, kind: 'in' }; raf();
 }
+function doRestart(i) { tokens[i] = (tokens[i] || 0) + 1; delete paused[i]; start(i); }
+function doLoop(i) {
+  var p = pads[i]; p.mode = p.mode === 'loop' ? 'one' : 'loop'; var pl = play[i];
+  if (pl) { pl.src.loop = p.mode === 'loop'; pl.loop = pl.src.loop; }
+  save(); render();
+}
 function setVol(i, v) {
   pads[i].vol = v; var pl = play[i];
   if (pl) { var now = ctx.currentTime, g = pl.gain.gain; pl.f = null; g.cancelScheduledValues(now); g.setValueAtTime(v / 100, now); }
@@ -968,6 +980,8 @@ var IC = {
   play: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
   pause: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
   out: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>',
+  loop: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>',
+  rest: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>',
   inn: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg>'
 };
 function render() {
@@ -983,6 +997,8 @@ function render() {
       '<button type="button" class="pc pc-pause" data-c="pause" data-i="' + i + '" title="Pausa" aria-label="Pausa"' + d + '>' + IC.pause + '</button>' +
       '<button type="button" class="pc pc-out" data-c="out" data-i="' + i + '" title="Fosa de sortida (fade out)" aria-label="Fade out"' + d + '>' + IC.out + '</button>' +
       '<button type="button" class="pc pc-in" data-c="in" data-i="' + i + '" title="Fosa d’entrada (fade in)" aria-label="Fade in"' + d + '>' + IC.inn + '</button>' +
+      '<button type="button" class="pc pc-rest" data-c="rest" data-i="' + i + '" title="Reinicia el so (des del principi)" aria-label="Reinicia"' + d + '>' + IC.rest + '</button>' +
+      '<button type="button" class="pc pc-loop" data-c="loop" data-i="' + i + '" title="' + (p.mode === 'loop' ? 'Bucle activat: torna a ONE SHOT' : 'ONE SHOT: activa el bucle (LOOP)') + '" aria-label="Bucle" aria-pressed="' + (p.mode === 'loop') + '"' + d + '>' + IC.loop + '</button>' +
       '<input type="range" class="pad-f" data-f="' + i + '" min="0" max="100" value="' + p.vol + '" aria-label="Fader del botó ' + k + '"' + d + '></div></div>';
   });
   $('#pads').innerHTML = h; els = [].slice.call(document.querySelectorAll('#pads .pad')); fds = [].slice.call(document.querySelectorAll('#pads .pad-f'));
@@ -1051,7 +1067,7 @@ padsEl.addEventListener('pointerup', rel); padsEl.addEventListener('pointercance
 padsEl.addEventListener('click', function (e) {
   var b = e.target.closest('.pad-e'); if (b) { openEdit(+b.dataset.e); return; }
   var c = e.target.closest('.pc'); if (!c) return; var i = +c.dataset.i; ac();
-  ({ play: doPlay, pause: doPause, out: doFadeOut, 'in': doFadeIn })[c.dataset.c](i);
+  ({ play: doPlay, pause: doPause, out: doFadeOut, 'in': doFadeIn, rest: doRestart, loop: doLoop })[c.dataset.c](i);
 });
 padsEl.addEventListener('input', function (e) { var f = e.target.closest('.pad-f'); if (f) setVol(+f.dataset.f, +f.value); });
 padsEl.addEventListener('change', function (e) { if (e.target.closest('.pad-f')) save(); });
