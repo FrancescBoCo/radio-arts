@@ -346,6 +346,51 @@ textarea { width: 100%; border: 1px solid var(--line); border-radius: var(--radi
 .btn-ghost:disabled, .btn-primary:disabled { opacity: .55; cursor: progress; }
 @media (max-width: 560px) { .nav a { padding: 0 var(--space-3); font-size: var(--font-size-2); } }
 
+/* ---------- Inici de la biblioteca i samplejador ---------- */
+.choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); margin-top: var(--space-4); }
+.choice { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-5); border: 1px solid var(--gray-6); border-radius: var(--radius-5); background: var(--color-panel-solid); color: var(--ink); text-decoration: none; }
+.choice:hover { border-color: var(--accent-8); background: var(--accent-2); }
+.ch-ico { display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--radius-4); background: var(--accent-3); color: var(--accent-11); }
+.ch-t { font-size: var(--font-size-5); line-height: var(--line-height-5); font-weight: 600; margin-top: var(--space-2); }
+.ch-d { color: var(--gray-11); font-size: var(--font-size-3); line-height: var(--line-height-3); flex: 1; }
+.ch-go { color: var(--accent-11); font-weight: 500; margin-top: var(--space-2); }
+.back-l { margin: var(--space-3) 0 0; }
+.back-l a { text-decoration: none; }
+.s-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin: var(--space-4) 0; }
+.s-bar .sec-a { margin-top: 0; }
+.s-vol { display: flex; align-items: center; gap: var(--space-3); font-weight: 500; }
+.s-vol input { width: 180px; accent-color: var(--accent-9); }
+.kbd { display: inline-block; margin-left: var(--space-1); padding: 1px 6px; border-radius: var(--radius-2); background: rgba(255, 255, 255, .22); font-size: var(--font-size-1); }
+.pads + .muted { margin-top: var(--space-4); }
+.pads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+.pad-w { position: relative; border-radius: var(--radius-4); }
+.pad-w.drop { outline: 2px dashed var(--accent-9); outline-offset: 2px; }
+.pad { min-width: 0; position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; width: 100%; min-height: 104px; padding: var(--space-3); border: 1px solid var(--gray-6); border-radius: var(--radius-4); background: var(--gray-2); color: var(--ink); text-align: left; overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.pad:hover { background: var(--accent-2); border-color: var(--accent-7); }
+.pad.press, .pad.on { background: var(--accent-9); border-color: var(--accent-9); color: var(--accent-contrast); }
+.pad.on::after { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: var(--p, 0%); background: rgba(255, 255, 255, .85); }
+.pad.load { opacity: .6; cursor: progress; }
+.pad.err { background: var(--red-3, #feebec); border-color: var(--red-9); }
+.pad.empty { border-style: dashed; color: var(--gray-11); background: transparent; }
+.pad-k { position: absolute; top: var(--space-2); left: var(--space-2); min-width: 22px; height: 22px; padding: 0 5px; display: grid; place-items: center; border-radius: var(--radius-2); background: var(--gray-4); color: var(--gray-12); font-size: var(--font-size-1); font-weight: 600; }
+.pad.on .pad-k, .pad.press .pad-k { background: rgba(255, 255, 255, .25); color: var(--accent-contrast); }
+.pad-n { font-weight: 600; font-size: var(--font-size-3); line-height: var(--line-height-3); }
+.pad-m { font-size: var(--font-size-1); opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pad-e { position: absolute; top: var(--space-1); right: var(--space-1); width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: var(--radius-3); background: transparent; color: var(--gray-11); }
+.pad-e:hover { background: var(--accent-4); color: var(--accent-11); }
+.pad.on ~ .pad-e { color: var(--accent-contrast); }
+.pad-dlg { max-width: 460px; }
+.fld { display: flex; flex-direction: column; gap: var(--space-1); margin-bottom: var(--space-3); font-weight: 500; font-size: var(--font-size-2); }
+.fld select, .fld input[type="text"] { height: 40px; padding: 0 var(--space-3); border: 1px solid var(--gray-7); border-radius: var(--radius-3); background: var(--color-panel-solid); color: var(--ink); font: inherit; font-weight: 400; }
+.fld input[type="range"] { accent-color: var(--accent-9); }
+.file-b { align-self: flex-start; cursor: pointer; }
+.file-b input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.file-b:focus-within { outline: 2px solid var(--accent-9); outline-offset: 2px; }
+.err-t { color: var(--red-11, #ce2c31); font-weight: 400; }
+@media (max-width: 720px) { .choices { grid-template-columns: 1fr; } .pads { grid-template-columns: repeat(2, minmax(0, 1fr)); } .s-vol input { width: 120px; } }
+@media (hover: none) { .kbd { display: none; } }
+.ref-s { display: block; margin: 0 0 var(--space-4); } .ref-s a { color: var(--accent-11); }
+
 </style>
 </head>
 <body>
@@ -367,9 +412,32 @@ textarea { width: 100%; border: 1px solid var(--line); border-radius: var(--radi
   </nav>
 </header>
 <main id="view-sons" class="sons">
-  <section class="sons-intro">
-    <h2>Biblioteca de sons</h2>
-    <p class="lead">Les caretes, separadors i fons de la ràdio, que es descarreguen en WAV (48 kHz, 16 bits, estèreo) i a punt per posar a la taula de so. A més, un conversor per passar qualsevol àudio a WAV.</p>
+  <div id="v-inici">
+    <section class="sons-intro">
+      <h2>Biblioteca de sons</h2>
+      <p class="lead">Caretes, separadors, fons i efectes de ràdio. Tria què vols fer.</p>
+    </section>
+    <div class="choices" role="group" aria-label="Què vols fer?">
+      <a class="choice" href="#taula">
+        <span class="ch-ico" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 16V9M12 16V6M17 16v-4"/></svg></span>
+        <span class="ch-t">Escull els teus sons</span>
+        <span class="ch-d">Per a la taula de so. Descarrega els sons en WAV, converteix els teus àudios a WAV i aprèn a assignar-los als pads de la Zoom L-8.</span>
+        <span class="ch-go">Entra →</span>
+      </a>
+      <a class="choice" href="#samplejador">
+        <span class="ch-ico" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+        <span class="ch-t">Usa els sons des de l’ordinador</span>
+        <span class="ch-d">Un samplejador al navegador: fes clic als botons per reproduir els sons. Tria el so de cada botó i crea el teu propi samplejador, amb sons típics de ràdio inclosos.</span>
+        <span class="ch-go">Entra →</span>
+      </a>
+    </div>
+  </div>
+
+  <div id="v-taula" hidden>
+    <p class="back-l"><a href="#inici" class="btn-ghost sm">← Canvia d’opció</a></p>
+<section class="sons-intro">
+    <h2>Escull els teus sons</h2>
+    <p class="lead">Les caretes, separadors i fons de la ràdio, que pots descarregar en WAV (48 kHz, 16 bits, estèreo) i posar a la taula de so. A més, un conversor per passar qualsevol àudio a WAV i, al final, com assignar-los als pads.</p>
     <div class="callout-s">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg>
       <div><b>La taula Zoom L-8 només llegeix WAV.</b> Els pads (SOUND PAD) no admeten MP3. El fitxer ha de ser a <b>44,1 o 48 kHz</b>, de <b>16 o 24 bits</b>, mono o estèreo, i la freqüència ha de ser la mateixa que té configurada la taula (SAMPLE RATE).</div>
@@ -396,6 +464,7 @@ textarea { width: 100%; border: 1px solid var(--line); border-radius: var(--radi
   </section>
 
   <section aria-labelledby="cv-t">
+    <p class="callout-s ref-s"><b>Vols més sons?</b> A <a href="https://pixabay.com/sound-effects/" target="_blank" rel="noopener">Pixabay (efectes de so)</a> hi trobaràs efectes i músiques gratuïts. Descarrega’ls en MP3 i passa’ls pel conversor d’aquí sota per tenir-los en WAV. Mira la llicència de cada so abans d’emetre’l.</p>
     <h3 id="cv-t">Conversor d’àudio a WAV</h3>
     <p class="muted">Arrossega aquí els teus àudios (MP3, M4A, AAC, OGG, FLAC, WAV… o el so d’un vídeo) i en descarregues el WAV. Tot es fa al teu navegador: <b>els fitxers no es pugen enlloc</b>.</p>
     <label class="drop" id="drop" tabindex="0">
@@ -426,7 +495,38 @@ textarea { width: 100%; border: 1px solid var(--line); border-radius: var(--radi
     </ul>
     <p class="muted">Basat en el manual d’usuari de la Zoom LiveTrak L-8. Pots fer servir un màxim de 6 sons alhora (un per pad).</p>
   </section>
+
+  </div>
+
+  <div id="v-sampler" hidden>
+    <p class="back-l"><a href="#inici" class="btn-ghost sm">← Canvia d’opció</a></p>
+    <section class="sons-intro">
+      <h2>Samplejador</h2>
+      <p class="lead">Fes clic a un botó (o prem la seva tecla) per reproduir-lo. Amb la roda <b>⚙</b> de cada botó tries el so, el nom i com sona. També pots arrossegar un fitxer d’àudio de l’ordinador a un botó.</p>
+    </section>
+    <div class="s-bar">
+      <label class="s-vol">Volum general <input type="range" id="s-master" min="0" max="100" value="90" aria-label="Volum general"></label>
+      <div class="sec-a"><button class="btn-primary" type="button" id="s-stop">Atura-ho tot <span class="kbd">Esc</span></button> <button class="btn-ghost" type="button" id="s-reset">Restableix els botons</button></div>
+    </div>
+    <div class="pads" id="pads" role="group" aria-label="Botons del samplejador"></div>
+    <p class="muted sm" id="s-note">Vols més sons? Descarrega’ls de <a href="https://pixabay.com/sound-effects/" target="_blank" rel="noopener">Pixabay</a> i carrega’ls a un botó amb la roda ⚙. Els canvis es guarden en aquest navegador. Els fitxers que hi carregues de l’ordinador també es queden guardats aquí, i no es pugen enlloc.</p>
+  </div>
 </main>
+
+<dialog id="pad-dialog" class="dlg pad-dlg" aria-labelledby="pd-t">
+  <h2 id="pd-t">Botó</h2>
+  <label class="fld">So de la biblioteca <select id="pd-lib"></select></label>
+  <div class="fld">O un fitxer de l’ordinador
+    <label class="btn-ghost sm file-b">Carrega un fitxer d’àudio… <input type="file" id="pd-file" accept="audio/*,video/*,.mp3,.m4a,.aac,.ogg,.flac,.wav,.aif,.aiff,.mp4,.mov,.webm"></label>
+    <small id="pd-err" class="err-t" hidden></small>
+  </div>
+  <label class="fld">Nom <input type="text" id="pd-name" maxlength="28"></label>
+  <label class="fld">Com sona
+    <select id="pd-mode"><option value="one">Un cop (ONE SHOT): sona fins al final</option><option value="loop">Bucle (LOOP): prem per engegar i aturar</option><option value="hold">Mentre el prems (HOLD)</option></select>
+  </label>
+  <label class="fld">Volum del botó <input type="range" id="pd-vol" min="0" max="100" value="100"></label>
+  <div class="dlg-act" style="justify-content:space-between"><button class="btn-ghost" type="button" id="pd-clear">Treu el so</button><button class="btn-primary" type="button" id="pd-ok">Fet</button></div>
+</dialog>
 
 <script>
 (function () {
@@ -441,8 +541,13 @@ var LIB = [
   { name: 'Informatiu', dir: 'informatiu', subs: [
     { name: 'Separador', dir: 'separador', files: [['Separador-Informatiu-1', 'Separador Informatiu 1', 10.0], ['Separador-Informatiu-2', 'Separador Informatiu 2', 10.0], ['Separador-Informatiu-3', 'Separador Informatiu 3', 10.0]] },
     { name: 'Careta', dir: 'careta', files: [['Careta-Informatiu-1', 'Careta Informatiu 1', 81.0], ['Careta-Informatiu-2', 'Careta Informatiu 2', 96.9], ['Careta-Informatiu-3', 'Careta Informatiu 3', 20.7]] },
-    { name: 'Fons', dir: 'fons', files: [['Fons-Informatiu', 'Fons Informatiu', 199.8]] } ] }
+    { name: 'Fons', dir: 'fons', files: [['Fons-Informatiu', 'Fons Informatiu', 199.8]] } ] },
+  { name: 'Sons típics de ràdio', dir: 'tipics', subs: [
+    { name: 'Reaccions', dir: 'reaccions', files: [['aplaudiments', 'Aplaudiments', 5.8], ['rimshot', 'Rimshot (ba-dum-tss)', 2.8], ['correcte', 'Resposta correcta', 1.6], ['error-zumbador', 'Error (zumbador)', 0.9]] },
+    { name: 'Efectes i transicions', dir: 'efectes', files: [['redoblament-tambor', 'Redoblament de tambor', 4.8], ['whoosh', 'Whoosh (transició)', 1.8], ['impacte', 'Impacte', 3.8], ['sirena', 'Sirena', 3.6]] },
+    { name: 'Senyals i avisos', dir: 'senyals', files: [['campana', 'Campana', 4.1], ['timbre-porta', 'Timbre de porta', 4.3], ['alerta-noticies', 'Alerta de notícies', 3.6], ['pips-hora', 'Pips de l’hora', 6.7], ['bip-censura', 'Bip de censura', 1.0], ['telefon', 'Telèfon', 4.0]] } ] }
 ];
+window.SONS = { LIB: LIB, fmtDur: fmtDur };
 function fmtDur(s) { var m = Math.floor(s / 60), r = Math.round(s - m * 60); if (r === 60) { m++; r = 0; } return m + ':' + (r < 10 ? '0' : '') + r; }
 function fmtMB(b) { return b >= 1048576 ? (b / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.round(b / 1024) + ' KB'; }
 function isDef(o) { return o.rate === 48000 && o.bits === 16 && o.ch === 2; }
@@ -586,9 +691,262 @@ $('#cv-zip').addEventListener('click', function () {
   });
 });
 renderLib(); renderCv();
+
+/* ---------- Vistes ---------- */
+function route() {
+  var h = (location.hash || '').replace('#', ''), v = h === 'taula' ? 'taula' : h === 'samplejador' ? 'sampler' : 'inici';
+  ['inici', 'taula', 'sampler'].forEach(function (id) { $('#v-' + id).hidden = id !== v; });
+  document.title = (v === 'taula' ? 'Escull els teus sons' : v === 'sampler' ? 'Samplejador' : 'Biblioteca de sons') + ' · Radio Arts';
+  window.scrollTo(0, 0);
+  document.dispatchEvent(new CustomEvent('sonsview', { detail: v }));
+}
+window.addEventListener('hashchange', route);
+route();
 })();
 
 </script>
+<script>
+(function () {
+'use strict';
+if (!window.SONS) return;
+var $ = function (s, r) { return (r || document).querySelector(s); };
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+var KEYS = ['1', '2', '3', '4', 'Q', 'W', 'E', 'R', 'A', 'S', 'D', 'F', 'Z', 'X', 'C', 'V'];
+var CODES = KEYS.map(function (k) { return /\d/.test(k) ? 'Digit' + k : 'Key' + k; });
+var MODES = { one: 'ONE SHOT', loop: 'LOOP', hold: 'HOLD' };
+
+/* ---------- Biblioteca plana ---------- */
+var FLAT = {};
+window.SONS.LIB.forEach(function (f) { f.subs.forEach(function (s) { s.files.forEach(function (x) {
+  var id = f.dir + '/' + s.dir + '/' + x[0];
+  FLAT[id] = { id: id, name: x[1], dur: x[2], url: 'sons/' + id + '.mp3', group: f.name + ' › ' + s.name };
+}); }); });
+
+function lib(id, name, mode, vol) { return { src: { t: 'lib', id: id }, name: name, mode: mode || 'one', vol: vol == null ? 100 : vol }; }
+function defaults() {
+  return [
+    lib('informatiu/careta/Careta-Informatiu-1', 'Careta Inf. 1'), lib('informatiu/careta/Careta-Informatiu-2', 'Careta Inf. 2'),
+    lib('informatiu/careta/Careta-Informatiu-3', 'Careta Inf. 3'), lib('informatiu/fons/Fons-Informatiu', 'Fons Informatiu', 'loop', 45),
+    lib('informatiu/separador/Separador-Informatiu-1', 'Separador 1'), lib('informatiu/separador/Separador-Informatiu-2', 'Separador 2'),
+    lib('informatiu/separador/Separador-Informatiu-3', 'Separador 3'), lib('tertulia/careta/Fons-Podcast', 'Fons Podcast', 'loop', 45),
+    lib('tipics/reaccions/aplaudiments', 'Aplaudiments'), lib('tipics/efectes/redoblament-tambor', 'Redoblament'),
+    lib('tipics/senyals/campana', 'Campana'), lib('tipics/senyals/alerta-noticies', 'Alerta notícies'),
+    lib('tipics/senyals/pips-hora', 'Pips de l’hora'), lib('tipics/efectes/whoosh', 'Whoosh'),
+    lib('tipics/reaccions/rimshot', 'Rimshot'), lib('tipics/reaccions/error-zumbador', 'Error')
+  ];
+}
+
+/* ---------- Estat i persistència ---------- */
+var LS = 'radio-sampler-v1', pads, master = 0.9;
+try { var sv = JSON.parse(localStorage.getItem(LS)); if (sv && sv.pads && sv.pads.length === 16) { pads = sv.pads; master = sv.master == null ? 0.9 : sv.master; } } catch (e) {}
+if (!pads) pads = defaults();
+function save() { try { localStorage.setItem(LS, JSON.stringify({ pads: pads, master: master })); } catch (e) {} }
+
+var dbp;
+function db() {
+  if (dbp) return dbp;
+  dbp = new Promise(function (res, rej) {
+    try {
+      var r = indexedDB.open('radio-sampler', 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore('files'); };
+      r.onsuccess = function () { res(r.result); }; r.onerror = function () { rej(r.error); };
+    } catch (e) { rej(e); }
+  });
+  return dbp;
+}
+function dbPut(k, blob) { return db().then(function (d) { return new Promise(function (res, rej) { var t = d.transaction('files', 'readwrite'); t.objectStore('files').put(blob, k); t.oncomplete = res; t.onerror = function () { rej(t.error); }; }); }); }
+function dbGet(k) { return db().then(function (d) { return new Promise(function (res, rej) { var q = d.transaction('files').objectStore('files').get(k); q.onsuccess = function () { res(q.result); }; q.onerror = function () { rej(q.error); }; }); }); }
+function dbDel(k) { return db().then(function (d) { var t = d.transaction('files', 'readwrite'); t.objectStore('files').delete(k); }).catch(function () {}); }
+
+/* ---------- Àudio ---------- */
+var ctx, mg, cache = {}, play = {}; // play[i] = {src, gain}
+function ac() {
+  if (!ctx) {
+    var C = window.AudioContext || window.webkitAudioContext; ctx = new C();
+    mg = ctx.createGain(); mg.gain.value = master; mg.connect(ctx.destination);
+  }
+  if (ctx.state === 'suspended') ctx.resume();
+  return ctx;
+}
+function srcKey(p) { return p.src ? (p.src.t === 'lib' ? 'l:' + p.src.id : 'f:' + p.src.id) : null; }
+function getBuf(p) {
+  var k = srcKey(p); if (!k) return Promise.reject(new Error('buit'));
+  if (cache[k]) return cache[k];
+  var load = p.src.t === 'lib'
+    ? fetch(FLAT[p.src.id].url).then(function (r) { if (!r.ok) throw new Error('No trobat'); return r.arrayBuffer(); })
+    : dbGet(p.src.id).then(function (b) { if (!b) throw new Error('El fitxer ja no és al navegador'); return b.arrayBuffer(); });
+  cache[k] = load.then(function (ab) { return ac().decodeAudioData(ab); });
+  cache[k].catch(function () { delete cache[k]; });
+  return cache[k];
+}
+
+var els = [];
+function setState(i, st) { var e = els[i]; if (!e) return; e.classList.toggle('on', st === 'on'); e.classList.toggle('load', st === 'load'); e.classList.toggle('err', st === 'err'); e.setAttribute('aria-pressed', st === 'on' ? 'true' : 'false'); }
+function stopPad(i, fade) {
+  var pl = play[i]; if (!pl) return; delete play[i];
+  pl.src.onended = null;
+  try { var t = ctx.currentTime; pl.gain.gain.cancelScheduledValues(t); pl.gain.gain.setValueAtTime(pl.gain.gain.value, t); pl.gain.gain.linearRampToValueAtTime(0, t + (fade || 0.04)); pl.src.stop(t + (fade || 0.04) + 0.01); } catch (e) {}
+  setState(i, '');
+  if (els[i]) els[i].style.removeProperty('--p');
+}
+function stopAll() { Object.keys(play).forEach(function (i) { stopPad(+i, 0.08); }); }
+var tokens = {};
+function start(i) {
+  var p = pads[i]; if (!p.src) { openEdit(i); return; }
+  ac(); var tk = tokens[i] = (tokens[i] || 0) + 1;
+  if (!cache[srcKey(p)]) setState(i, 'load');
+  getBuf(p).then(function (buf) {
+    if (tokens[i] !== tk) return; // cancel·lat abans de carregar
+    stopPad(i, 0.02);
+    var s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf; s.loop = p.mode === 'loop';
+    g.gain.value = p.vol / 100; s.connect(g); g.connect(mg); s.start();
+    var t0 = ctx.currentTime; play[i] = { src: s, gain: g, t0: t0, dur: buf.duration, loop: s.loop };
+    setState(i, 'on');
+    s.onended = function () { if (play[i] && play[i].src === s) { delete play[i]; setState(i, ''); els[i].style.removeProperty('--p'); } };
+    raf();
+  }).catch(function (e) { setState(i, 'err'); els[i].title = e.message || 'Error'; setTimeout(function () { setState(i, ''); }, 2500); });
+}
+function down(i) {
+  var p = pads[i];
+  if (p.mode === 'loop' && play[i]) { tokens[i] = (tokens[i] || 0) + 1; stopPad(i, 0.06); return; }
+  start(i);
+}
+function up(i) { if (pads[i].mode === 'hold') { tokens[i] = (tokens[i] || 0) + 1; stopPad(i, 0.06); } }
+
+var rafId;
+function raf() {
+  if (rafId) return;
+  (function tick() {
+    var any = false;
+    Object.keys(play).forEach(function (k) {
+      var pl = play[k]; any = true;
+      var el = ctx.currentTime - pl.t0, pr = pl.loop ? (el % pl.dur) / pl.dur : Math.min(1, el / pl.dur);
+      if (els[k]) els[k].style.setProperty('--p', (pr * 100).toFixed(1) + '%');
+    });
+    if (any) rafId = requestAnimationFrame(tick); else rafId = 0;
+  })();
+}
+
+/* ---------- Pintat ---------- */
+function render() {
+  var h = '';
+  pads.forEach(function (p, i) {
+    var meta = p.src ? (p.src.t === 'file' ? 'Fitxer teu' : esc(FLAT[p.src.id] ? FLAT[p.src.id].group.split(' › ')[1] : '')) : 'Buit';
+    h += '<div class="pad-w"><button type="button" class="pad' + (p.src ? '' : ' empty') + '" data-i="' + i + '" aria-pressed="false" aria-keyshortcuts="' + KEYS[i] + '">' +
+      '<span class="pad-k">' + KEYS[i] + '</span><span class="pad-n">' + (p.src ? esc(p.name || 'Sense nom') : 'Buit') + '</span>' +
+      '<span class="pad-m">' + (p.src ? MODES[p.mode] + ' · ' : '') + meta + '</span></button>' +
+      '<button type="button" class="pad-e" data-e="' + i + '" aria-label="Configura el botó ' + KEYS[i] + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>';
+  });
+  $('#pads').innerHTML = h; els = [].slice.call(document.querySelectorAll('#pads .pad'));
+  Object.keys(play).forEach(function (i) { setState(+i, 'on'); });
+}
+
+/* ---------- Edició ---------- */
+var cur = -1, draft;
+function fillLib() {
+  var h = '<option value="">— Tria un so de la biblioteca —</option>';
+  window.SONS.LIB.forEach(function (f) { f.subs.forEach(function (s) {
+    h += '<optgroup label="' + esc(f.name + ' › ' + s.name) + '">';
+    s.files.forEach(function (x) { var id = f.dir + '/' + s.dir + '/' + x[0]; h += '<option value="' + id + '">' + esc(x[1]) + ' (' + window.SONS.fmtDur(x[2]) + ')</option>'; });
+    h += '</optgroup>';
+  }); });
+  $('#pd-lib').innerHTML = h;
+}
+function openEdit(i) {
+  cur = i; var p = pads[i]; draft = JSON.parse(JSON.stringify(p));
+  $('#pd-t').textContent = 'Botó ' + KEYS[i];
+  $('#pd-lib').value = p.src && p.src.t === 'lib' ? p.src.id : '';
+  $('#pd-name').value = p.name || ''; $('#pd-mode').value = p.mode; $('#pd-vol').value = p.vol;
+  $('#pd-err').hidden = true; $('#pd-file').value = '';
+  var d = $('#pad-dialog'); if (!d.open) d.showModal();
+}
+function autoName(n) { return n.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').slice(0, 28); }
+$('#pd-lib').addEventListener('change', function () {
+  var v = this.value; if (!v) return;
+  if (draft.src && draft.src.t === 'file') dbDel(draft.src.id);
+  draft.src = { t: 'lib', id: v }; if (!$('#pd-name').value || $('#pd-name').dataset.auto !== '0') { $('#pd-name').value = FLAT[v].name.slice(0, 28); }
+  $('#pd-file').value = '';
+});
+$('#pd-name').addEventListener('input', function () { this.dataset.auto = '0'; });
+function loadFile(file, i) {
+  var id = 'f' + Date.now() + Math.random().toString(36).slice(2, 6);
+  return file.arrayBuffer().then(function (ab) { return ac().decodeAudioData(ab.slice(0)).then(function () { return ab; }); })
+    .then(function (ab) { return dbPut(id, new Blob([ab], { type: file.type || 'audio/mpeg' })); })
+    .then(function () { return id; });
+}
+$('#pd-file').addEventListener('change', function () {
+  var f = this.files[0]; if (!f) return; var er = $('#pd-err'); er.hidden = true;
+  loadFile(f).then(function (id) {
+    draft.src = { t: 'file', id: id }; $('#pd-lib').value = ''; $('#pd-name').value = autoName(f.name); $('#pd-name').dataset.auto = '1';
+  }).catch(function () { er.textContent = 'No he pogut llegir aquest fitxer com a àudio. Prova amb MP3, WAV, M4A, OGG o FLAC.'; er.hidden = false; });
+});
+$('#pd-ok').addEventListener('click', function () {
+  var old = pads[cur];
+  draft.name = $('#pd-name').value.trim().slice(0, 28); draft.mode = $('#pd-mode').value; draft.vol = +$('#pd-vol').value;
+  if (draft.src && !draft.name) draft.name = draft.src.t === 'lib' ? FLAT[draft.src.id].name.slice(0, 28) : 'Fitxer';
+  if (old.src && old.src.t === 'file' && (!draft.src || draft.src.id !== old.src.id)) { dbDel(old.src.id); delete cache['f:' + old.src.id]; }
+  tokens[cur] = (tokens[cur] || 0) + 1; stopPad(cur);
+  pads[cur] = draft; save(); render(); $('#pad-dialog').close();
+});
+$('#pd-clear').addEventListener('click', function () { draft.src = null; draft.name = ''; $('#pd-lib').value = ''; $('#pd-name').value = ''; });
+$('#pad-dialog').addEventListener('cancel', function () { if (draft && draft.src && draft.src.t === 'file' && (!pads[cur].src || pads[cur].src.id !== draft.src.id)) dbDel(draft.src.id); });
+$('#pad-dialog').addEventListener('click', function (e) { if (e.target === this) this.close(); });
+
+/* ---------- Esdeveniments ---------- */
+var padsEl = $('#pads'), held = {};
+padsEl.addEventListener('pointerdown', function (e) {
+  var b = e.target.closest('.pad'); if (!b || e.button) return; var i = +b.dataset.i; held[e.pointerId] = i; b.setPointerCapture && b.setPointerCapture(e.pointerId); down(i);
+});
+function rel(e) { var i = held[e.pointerId]; if (i == null) return; delete held[e.pointerId]; up(i); }
+padsEl.addEventListener('pointerup', rel); padsEl.addEventListener('pointercancel', rel);
+padsEl.addEventListener('click', function (e) { var b = e.target.closest('.pad-e'); if (b) openEdit(+b.dataset.e); });
+padsEl.addEventListener('contextmenu', function (e) { var b = e.target.closest('.pad'); if (b) { e.preventDefault(); openEdit(+b.dataset.i); } });
+padsEl.addEventListener('dragover', function (e) { var w = e.target.closest('.pad-w'); if (w) { e.preventDefault(); w.classList.add('drop'); } });
+padsEl.addEventListener('dragleave', function (e) { var w = e.target.closest('.pad-w'); if (w) w.classList.remove('drop'); });
+padsEl.addEventListener('drop', function (e) {
+  var w = e.target.closest('.pad-w'); if (!w) return; e.preventDefault(); w.classList.remove('drop');
+  var f = e.dataTransfer.files[0]; if (!f) return; var i = +w.querySelector('.pad').dataset.i;
+  loadFile(f).then(function (id) {
+    var o = pads[i]; if (o.src && o.src.t === 'file') { dbDel(o.src.id); delete cache['f:' + o.src.id]; }
+    pads[i] = { src: { t: 'file', id: id }, name: autoName(f.name), mode: 'one', vol: 100 }; save(); render();
+  }).catch(function () { var b = w.querySelector('.pad'); b.classList.add('err'); setTimeout(function () { b.classList.remove('err'); }, 1800); });
+});
+var kd = {};
+document.addEventListener('keydown', function (e) {
+  if ($('#v-sampler').hidden || $('#pad-dialog').open || e.ctrlKey || e.metaKey || e.altKey) return;
+  var t = e.target; if (t && /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return;
+  if (e.key === 'Escape') { stopAll(); return; }
+  var i = CODES.indexOf(e.code); if (i < 0 || e.repeat || kd[i]) return;
+  kd[i] = 1; e.preventDefault(); els[i].classList.add('press'); down(i);
+});
+document.addEventListener('keyup', function (e) { var i = CODES.indexOf(e.code); if (i < 0 || !kd[i]) return; delete kd[i]; els[i].classList.remove('press'); up(i); });
+$('#s-stop').addEventListener('click', stopAll);
+$('#s-master').value = Math.round(master * 100);
+$('#s-master').addEventListener('input', function () { master = this.value / 100; if (mg) mg.gain.value = master; save(); });
+$('#s-reset').addEventListener('click', function () {
+  if (!confirm('Vols restablir els 16 botons als sons per defecte? Es perdran els canvis i els fitxers que hagis carregat.')) return;
+  stopAll(); pads.forEach(function (p) { if (p.src && p.src.t === 'file') dbDel(p.src.id); }); cache = {}; pads = defaults(); save(); render();
+});
+document.addEventListener('sonsview', function (e) { if (e.detail !== 'sampler') { stopAll(); } else preload(); });
+window.addEventListener('pagehide', stopAll);
+
+/* Precàrrega dels sons curts (< 60 s) en entrar */
+var pre = false;
+function preload() {
+  if (pre) return; pre = true;
+  // només es decodifiquen quan hi ha un context actiu; es fa a la primera interacció
+  var go = function () { document.removeEventListener('pointerdown', go, true); document.removeEventListener('keydown', go, true);
+    pads.forEach(function (p) { if (p.src && p.src.t === 'lib' && FLAT[p.src.id] && FLAT[p.src.id].dur < 60) getBuf(p).catch(function () {}); }); };
+  document.addEventListener('pointerdown', go, true); document.addEventListener('keydown', go, true);
+}
+
+fillLib(); render();
+if (location.hash === '#samplejador') preload();
+})();
+
+</script>
+
 <dialog id="info-dialog" class="dlg" aria-labelledby="info-title">
   <h2 id="info-title">Sobre aquest projecte</h2>
   <p>Aquest web ha estat creat i mantingut per <strong>Francesc Bordonau</strong> (<a href="mailto:info@einesobertes.cat">info@einesobertes.cat</a>) per acompanyar la implementació de les eines de ràdio a les aules de l’Institut Escola Arts de Barcelona.</p>
