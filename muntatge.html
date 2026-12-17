@@ -506,6 +506,10 @@ textarea { width: 100%; border: 1px solid var(--line); border-radius: var(--radi
 .bd-sw .sw { width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(0,0,0,.18); }
 .bd-contact { margin-top: var(--space-4); max-width: 62ch; }
 .bd-contact a { color: var(--accent-11); font-weight: 600; }
+.bd-dl { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-3); }
+.bd-dl a { text-decoration: none; }
+.bd-dl .muted { max-width: 44ch; }
+.bd-list a { color: var(--accent-11); font-weight: 500; }
 
 </style>
 </head>
@@ -635,7 +639,8 @@ textarea { width: 100%; border: 1px solid var(--line); border-radius: var(--radi
     <ul class="bd-list wide">
       <li><b>Un cable XLR de color per micro</b> (groc, vermell, blau i lila), amb etiquetes grogues a cada cable per no perdre’s. Veure <a href="#h-colors">per què ho recomanem</a>.</li>
       <li><b>Quatre auriculars AKG K52</b> (33 € cada un), un per persona.</li>
-      <li><b>Suports d’auriculars impresos en 3D.</b> Com que l’escola forma part del projecte Faig, vam imprimir amb una impressora 3D <b>quatre suports, un per a cada auricular</b>. Així els auriculars queden penjats i més ordenats al carro, i no s’enreden amb els cables.</li>
+      <li><b>Suports d’auriculars impresos en 3D.</b> Com que l’escola forma part del projecte Faig, vam imprimir amb una impressora 3D <b>quatre suports, un per a cada auricular</b>. Així els auriculars queden penjats i més ordenats al carro, i no s’enreden amb els cables.
+        <span class="bd-dl"><a class="btn-ghost" href="3d/suport-auricular.stl" download><svg width="16" height="16" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M7.5 2v7.5M4.5 6.5l3 3 3-3M2.5 12.5h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Descarrega l’arxiu 3D (.stl)</a><span class="muted sm">Per imprimir-ne tants com auriculars tinguis. Mides aproximades: 96 × 120 × 88 mm (comprova l’escala al programa de laminat).</span></span></li>
       <li><b>Cables i adaptadors petits</b> (mini-jack, mini-jack a jack) per connectar un ordinador o un mòbil a la taula, guardats en caixes etiquetades.</li>
       <li><b>Dues targetes SD</b> per gravar a la taula, i <b>una regleta de 4 preses amb interruptor i 3 m de cable</b> per endollar-ho tot a la paret amb un sol cable.</li>
     </ul>
