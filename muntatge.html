@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Com ho hem fet · Radio Arts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* Disseny: Radix Themes (accent indigo, grisos slate, radi medium, escala 100%).
+   Els valors de color són els oficials de Radix Colors; la taula de so (SVG) conserva el seu estil de maquinari. */
+:root {
+  --font: system-ui, -apple-system, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+  --font-hw: 'Lexend', system-ui, sans-serif;
+  --lcd: 'VT323', ui-monospace, monospace;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 40px; --space-8: 48px; --space-9: 64px;
+  --radius-1: 3px; --radius-2: 4px; --radius-3: 6px; --radius-4: 8px; --radius-5: 12px; --radius-6: 16px;
+  --font-size-1: 12px; --font-size-2: 14px; --font-size-3: 16px; --font-size-4: 18px; --font-size-5: 20px; --font-size-6: 24px; --font-size-7: 28px; --font-size-8: 35px;
+  --line-height-1: 16px; --line-height-2: 20px; --line-height-3: 24px; --line-height-4: 26px; --line-height-5: 28px; --line-height-6: 30px; --line-height-7: 36px; --line-height-8: 40px;
+  --gray-1:#fcfcfd; --gray-2:#f9f9fb; --gray-3:#f0f0f3; --gray-4:#e8e8ec; --gray-5:#e0e1e6; --gray-6:#d9d9e0; --gray-7:#cdced6; --gray-8:#b9bbc6; --gray-9:#8b8d98; --gray-10:#80838d; --gray-11:#60646c; --gray-12:#1c2024;
+  --accent-1:#fdfdfe; --accent-2:#f7f9ff; --accent-3:#edf2fe; --accent-4:#e1e9ff; --accent-5:#d2deff; --accent-6:#c1d0ff; --accent-7:#abbdf9; --accent-8:#8da4ef; --accent-9:#3e63dd; --accent-10:#3358d4; --accent-11:#3a5bc7; --accent-12:#1f2d5c;
+  --green-3:#e6f6eb; --green-11:#218358; --amber-3:#fff7c2; --amber-11:#ab6400; --red-3:#feebec; --red-9:#e5484d; --red-11:#ce2c31;
+  --accent-contrast:#fff; --color-background:var(--gray-1); --color-panel-solid:#fff;
+  --shadow-5: 0 0 0 1px rgba(0,0,0,.06), 0 12px 32px -16px rgba(0,0,0,.28), 0 12px 60px rgba(0,0,0,.12);
+  /* noms de l'app, assignats als tokens Radix */
+  --bg: var(--gray-2); --surface: var(--color-panel-solid); --ink: var(--gray-12); --muted: var(--gray-11); --line: var(--gray-6);
+  --accent: var(--accent-9); --stage: var(--gray-3);
+  --ok: var(--green-11); --okbg: var(--green-3); --warn: var(--amber-11); --warnbg: var(--amber-3); --err: var(--red-11); --errbg: var(--red-3); --info: var(--accent-11); --infobg: var(--accent-3);
+  color-scheme: only light;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--font-size-3)/var(--line-height-3) var(--font); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, h5 { text-wrap: balance; margin: 0; font-weight: 700; letter-spacing: -.005em; }
+p { margin: 0; }
+button, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent-9); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.muted { color: var(--muted); } .sm { font-size: .875rem; }
+
+/* Capçalera */
+.top { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); align-items: center; justify-content: space-between; padding: var(--space-3) var(--space-5); background: var(--color-panel-solid); border-bottom: 1px solid var(--gray-6); }
+.brand { display: flex; align-items: center; gap: var(--space-3); }
+.brand h1 { font-size: var(--font-size-5); line-height: var(--line-height-5); }
+.brand .logo-h1 { display: flex; align-items: flex-start; gap: var(--space-2); font-size: 42px; line-height: 1; }
+.logo-h1 span { margin-top: 2px; }
+.logo-h1 img { height: 62px; width: auto; display: block; }
+.brand p { font-size: var(--font-size-2); line-height: var(--line-height-2); color: var(--gray-11); }
+.nav { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.nav a { display: inline-flex; align-items: center; gap: var(--space-2); height: 40px; padding: 0 var(--space-4); border-radius: var(--radius-4); color: var(--gray-12); text-decoration: none; font-weight: 500; font-size: var(--font-size-3); }
+.nav a:hover { background: var(--gray-3); }
+.nav a b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: var(--radius-2); background: var(--gray-4); color: var(--gray-12); font-size: var(--font-size-1); }
+.nav a[aria-current="page"] { background: var(--accent-3); color: var(--accent-11); }
+.nav a[aria-current="page"] b { background: var(--accent-9); color: var(--accent-contrast); }
+
+main { max-width: 1320px; margin: 0 auto; padding: var(--space-5) var(--space-5) var(--space-9); }
+.card { background: var(--surface); border: 1px solid var(--gray-6); border-radius: var(--radius-4); padding: var(--space-5); }
+/* Botons Radix: sòlid (principal), soft (secundari), mida 3 (40 px) i mida 2 (.sm, 32 px) */
+.btn-primary, .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: 40px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-4); font-weight: 500; font-size: var(--font-size-3); line-height: 1; }
+.btn-primary { background: var(--accent-9); color: var(--accent-contrast); }
+.btn-primary:hover { background: var(--accent-10); }
+.btn-ghost { background: var(--accent-3); color: var(--accent-11); }
+.btn-ghost:hover { background: var(--accent-4); }
+.btn-primary.sm, .btn-ghost.sm { height: 32px; padding: 0 var(--space-3); border-radius: var(--radius-3); font-size: var(--font-size-2); }
+
+/* Planificador */
+.ask-wrap { max-width: 1100px; display: grid; gap: 16px; }
+.ask-wrap h2 { font-size: 2rem; line-height: 1.15; }
+.lead { color: var(--muted); font-size: 1.05rem; max-width: 62ch; }
+.ask { display: grid; gap: 10px; }
+.ask label { font-weight: 600; font-size: .9rem; }
+textarea { width: 100%; border: 1px solid var(--line); border-radius: var(--radius-3); padding: 12px 14px; background: var(--bg); resize: vertical; line-height: 1.5; }
+.ask-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ex-l { color: var(--muted); font-size: .875rem; margin-left: 6px; }
+.chip-b { border: 0; background: var(--gray-3); height: 32px; border-radius: var(--radius-2); padding: 6px 12px; font-size: .84rem; }
+.chip-b:hover { border-color: var(--accent-11); color: var(--accent-11); }
+.understood { font-size: .9rem; min-height: 1.5em; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chip-u { background: var(--infobg); color: var(--info); border-radius: var(--radius-2); padding: 2px 10px; font-weight: 500; font-size: .84rem; }
+.tune summary { cursor: pointer; font-weight: 600; }
+.tune-grid { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: flex-start; margin-top: 14px; }
+.stp { display: grid; gap: 6px; }
+.stp-l { font-size: .84rem; color: var(--muted); font-weight: 500; }
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: var(--radius-3); overflow: hidden; }
+.stepper button { width: 40px; height: 40px; border: 0; background: var(--bg); font-size: 1.2rem; }
+.stepper button:hover { background: var(--line); }
+.stepper output { min-width: 44px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.togs { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; min-width: 280px; }
+.tog { min-height: 40px; border: 1px solid var(--gray-7); background: var(--color-panel-solid); border-radius: var(--radius-2); padding: 8px 14px; font-size: .9rem; }
+.tog[aria-pressed="true"] { background: var(--accent-9); border-color: var(--accent-9); color: var(--accent-contrast); }
+.sub { font-size: 1rem; margin-top: 20px; }
+.mic-list { display: grid; gap: 8px; margin-top: 10px; }
+.mic-row { display: grid; grid-template-columns: 22px minmax(150px, 1fr) minmax(150px, 220px) 150px; gap: 10px; align-items: center; }
+.mic-row select { border: 1px solid var(--line); border-radius: var(--radius-2); padding: 8px 10px; background: var(--bg); }
+.mr-n small { display: block; color: var(--muted); font-size: .78rem; }
+.sw { display: inline-block; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--ink); vertical-align: -3px; margin-right: 8px; }
+.mic-row .sw { margin: 0; }
+.sw.dark { background: #2a2d33; }
+@media (max-width: 700px) { .mic-row { grid-template-columns: 22px 1fr; } .mic-row select { grid-column: 2; } }
+
+.plan-result { display: grid; gap: 16px; margin-top: 28px; max-width: 1100px; }
+.res-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.res-head h2 { font-size: 1.5rem; }
+.res-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.card h3 { font-size: 1.05rem; margin-bottom: 10px; }
+.diagram-card { padding: 14px; }
+.diagram { width: 100%; height: auto; display: block; }
+.dg-box { fill: var(--stage); stroke: var(--ink); stroke-width: 3; }
+.dg-title { font: 600 30px var(--font); fill: var(--ink); }
+.dg-d { font: 600 19px var(--font); fill: var(--ink); }
+.dg-s { font: 400 15px var(--font); fill: var(--muted); }
+.dg-m { font: 400 12.5px var(--font); fill: var(--muted); }
+.dg-j { font: 500 14px var(--font); fill: var(--muted); }
+.dg-jack { fill: var(--surface); stroke: var(--muted); stroke-width: 3; }
+.dg-jack.used { stroke-width: 6; }
+.dg-ico { fill: var(--surface); stroke: var(--ink); stroke-width: 3; }
+.dg-line { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.dg-line.big { stroke-width: 5; }
+.dg-edge { fill: none; stroke: var(--ink); opacity: .22; stroke-width: 14; stroke-linecap: round; }
+.dg-cab { fill: none; stroke-width: 8; stroke-linecap: round; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 22px; list-style: none; margin: 10px 4px 2px; padding: 0; font-size: .9rem; }
+.legend small { color: var(--muted); }
+.notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.notes li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: start; padding: 10px 12px; border-radius: var(--radius-3); background: var(--infobg); }
+.notes li.warn { background: var(--warnbg); }
+.notes .mk { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-weight: 700; font-size: .78rem; background: var(--info); color: var(--surface); }
+.notes li.warn .mk { background: var(--warn); }
+.steps { margin: 0; padding-left: 1.3rem; display: grid; gap: 14px; }
+.steps > li::marker { font-weight: 700; color: var(--accent-11); }
+.steps ul { margin: 6px 0 0; padding-left: 1.1rem; display: grid; gap: 4px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; font-size: .92rem; }
+.kv dt { font-weight: 600; } .kv dd { margin: 0; color: var(--muted); }
+.mat { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px; }
+
+.scenarios { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--space-4); }
+.scn { display: grid; grid-template-rows: auto 1fr; padding: 0; overflow: hidden; text-align: left; background: var(--surface); border: 1px solid var(--gray-6); border-radius: var(--radius-4); }
+.scn:hover { border-color: var(--accent-8); }
+.scn-img svg { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--gray-6); }
+.scn-txt { display: grid; gap: var(--space-1); padding: var(--space-3) var(--space-4) var(--space-4); }
+.scn-txt b { font-size: var(--font-size-4); line-height: var(--line-height-4); font-weight: 700; }
+.scn-txt span { color: var(--gray-11); font-size: var(--font-size-2); line-height: var(--line-height-2); }
+.scn[aria-pressed="true"] { border-color: var(--accent-9); box-shadow: inset 0 0 0 1px var(--accent-9); background: var(--accent-2); }
+.scn[aria-pressed="true"] .scn-txt b { color: var(--accent-11); }
+
+/* Manual */
+.mbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+.pill { border: 1px solid currentColor; border-radius: var(--radius-2); padding: 6px 14px; font-weight: 600; font-size: .9rem; background: var(--surface); }
+.pill.ok { color: var(--ok); background: var(--okbg); } .pill.warn { color: var(--warn); background: var(--warnbg); }
+.pill.err { color: var(--err); background: var(--errbg); } .pill.info { color: var(--info); background: var(--infobg); }
+.status-line { color: var(--muted); font-size: .92rem; }
+.actbar { display: grid; gap: var(--space-3); margin-bottom: var(--space-4); }
+.actbar .qa { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.actbar .fault { max-width: 760px; }
+.manual-note { margin-top: var(--space-1); color: var(--gray-11); font-size: var(--font-size-2); line-height: var(--line-height-2); }
+.mgrid { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 20px; align-items: start; }
+.console-wrap { overflow-x: auto; border-radius: var(--radius-4); background: var(--stage); border: 1px solid var(--line); padding: 6px; }
+.console { min-width: 680px; }
+.side { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-4); }
+.ptabs { display: flex; position: sticky; top: 0; background: var(--surface); border-bottom: 1px solid var(--line); z-index: 2; }
+.ptab { flex: 1; border: 0; background: none; padding: 12px 6px; font-size: .84rem; font-weight: 500; color: var(--muted); border-bottom: 2px solid transparent; }
+.ptab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent-9); font-weight: 600; }
+.badge:not(:empty) { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: var(--radius-2); background: var(--red-9); color: #fff; font-size: .72rem; line-height: 18px; text-align: center; }
+.pp { padding: 16px; display: grid; gap: 12px; align-content: start; }
+.pp[hidden] { display: none; }
+.pp h3 { font-size: 1.15rem; }
+.readout { background: var(--infobg); color: var(--info); border-radius: var(--radius-2); padding: 6px 10px; font-weight: 600; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.blk h4 { font-size: .74rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 3px; }
+.blk.scope { background: var(--accent-2); border: 1px solid var(--accent-6); border-radius: var(--radius-3); padding: var(--space-3); display: grid; gap: var(--space-2); }
+.blk.scope h4 { color: var(--accent-11); margin: 0; }
+.blk.radio { border-left: 4px solid var(--accent); padding-left: 12px; }
+.info-empty { display: grid; gap: 10px; color: var(--muted); }
+.info-empty h3 { color: var(--ink); }
+.qa { display: flex; flex-wrap: wrap; gap: 6px; }
+.gh { font-size: .74rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-top: 6px; }
+.jr { display: grid; grid-template-columns: 1fr minmax(120px, 1.1fr) auto; gap: 8px; align-items: center; font-size: .85rem; }
+.jr select { border: 1px solid var(--line); border-radius: var(--radius-2); padding: 5px 6px; background: var(--bg); font-size: .82rem; min-width: 0; }
+.talk { display: inline-flex; gap: 5px; align-items: center; font-size: .8rem; }
+.fault { background: var(--warnbg); color: var(--warn); border-radius: var(--radius-3); padding: 10px 12px; font-size: .9rem; display: grid; gap: 6px; }
+.fault.good { background: var(--okbg); color: var(--ok); }
+.solution { font-weight: 600; }
+
+.dg { border: 1px solid var(--line); border-radius: var(--radius-4); overflow: hidden; }
+.dg header { display: flex; gap: 8px; align-items: center; padding: 8px 12px; background: var(--bg); }
+.dg.err header { background: var(--errbg); } .dg.warn header { background: var(--warnbg); } .dg.ok header { background: var(--okbg); }
+.dg h5 { font-size: .9rem; }
+.dg ul { list-style: none; margin: 0; padding: 4px 12px 10px; display: grid; gap: 8px; }
+.dg li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; font-size: .88rem; padding-top: 6px; }
+.ic { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: .72rem; font-weight: 700; background: var(--line); color: var(--ink); }
+.ic.err { background: var(--err); color: var(--surface); } .ic.warn { background: var(--warn); color: var(--surface); }
+.ic.ok { background: var(--ok); color: var(--surface); } .ic.info { background: var(--info); color: var(--surface); }
+.fix { color: var(--muted); margin-top: 2px; }
+.where { margin-top: 4px; border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius-2); padding: 2px 10px; font-size: .78rem; font-weight: 500; }
+.where:hover { border-color: var(--accent-11); color: var(--accent-11); }
+.lesson { text-align: left; display: grid; gap: 2px; border: 1px solid var(--line); background: var(--bg); border-radius: var(--radius-4); padding: 12px 14px; }
+.lesson:hover { border-color: var(--accent); }
+.lesson span { color: var(--muted); font-size: .84rem; }
+.lsteps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.lsteps li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; padding: 8px 10px; border-radius: var(--radius-3); font-size: .9rem; }
+.lsteps li.cur { background: var(--infobg); outline: 2px solid var(--info); }
+.lsteps li.done { color: var(--muted); }
+.lsteps li.done > div:first-of-type { text-decoration: line-through; text-decoration-color: var(--line); }
+.lact { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+
+.jmenu { position: fixed; z-index: 20; background: var(--surface); border: 0; border-radius: var(--radius-4); padding: 6px; box-shadow: var(--shadow-5); display: grid; gap: 2px; min-width: 220px; }
+.jmenu[hidden], .tip[hidden] { display: none; }
+.jm-t { padding: 6px 10px; font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.jmenu button { border: 0; background: none; text-align: left; padding: 8px 10px; border-radius: var(--radius-2); }
+.jmenu button:hover, .jmenu button:focus-visible { background: var(--infobg); }
+.jmenu button.cur { font-weight: 700; }
+.jmenu .rm { color: var(--err); }
+.tip { position: fixed; z-index: 30; background: var(--gray-12); color: var(--gray-1); padding: 4px 9px; border-radius: var(--radius-2); font-size: .8rem; pointer-events: none; font-variant-numeric: tabular-nums; max-width: 340px; }
+
+/* Taula (SVG) */
+#l8 { --font: var(--font-hw); width: 100%; height: auto; display: block; user-select: none; -webkit-user-select: none; touch-action: none; }
+#l8 .ctl { cursor: pointer; outline: none; }
+#l8 .knob, #l8 .fader, #l8 .enc { cursor: grab; }
+#l8 .hit { fill: rgba(0, 0, 0, .001); }
+.hw-body { fill: #1a1b1e; } .hw-top { fill: #46474b; } .hw-low { fill: #37383c; } .hw-bar { fill: #cfd2d8; } .hw-blue { fill: #2d40c4; } .hw-under { fill: #232428; stroke: #3a3c41; stroke-width: 2; }
+.lb { fill: #d6d9df; font: 500 21px var(--font); }
+.lb.sm { font-size: 19px; } .lb.xxs { font-size: 13px; }
+.lb.xs { font-size: 16px; } .lb.bright { fill: #fff; } .lb.ch { font-size: 27px; font-weight: 600; }
+.bar { fill: #1a1c20; font: 600 20px var(--font); letter-spacing: .08em; }
+.brand-t, text.brand { fill: #9aa0ab; font: 600 30px var(--font); letter-spacing: .1em; }
+.bt-base { fill: #2a2b2e; stroke: #62646a; stroke-width: 2; }
+.ctl:hover .bt-base { stroke: #fff; }
+.bt-led { opacity: .2; }
+.bt-led.amber { fill: #ffa51f; } .bt-led.red { fill: #ff3a2e; } .bt-led.blue { fill: #6e9cff; } .bt-led.white { fill: #ffffff; }
+.btn[data-s] .bt-led { opacity: 1; filter: drop-shadow(0 0 7px currentColor); }
+.btn[data-s="green"] .bt-led { fill: #35e06a; }
+.btn[data-s="blinkr"] .bt-led { animation: blk .8s steps(2) infinite; fill: #ff3a2e; }
+.btn[data-s="blinkg"] .bt-led { animation: blk .8s steps(2) infinite; fill: #35e06a; }
+.btn[data-s="red"] .bt-led.amber { fill: #ff3a2e; }
+.led { fill: #35373b; stroke: #1b1c1f; stroke-width: 2; }
+.led[data-s] { fill: #ffa51f; filter: drop-shadow(0 0 6px #ffa51f); }
+.led[data-s="blink"] { animation: blk .7s steps(2) infinite; }
+@keyframes blk { 50% { opacity: .15; } }
+.sig-led { fill: #3a3c40; stroke: #1b1c1f; stroke-width: 2; }
+.sig[data-s="g"] .sig-led { fill: #35e06a; filter: drop-shadow(0 0 6px #35e06a); }
+.sig[data-s="r"] .sig-led { fill: #ff3a2e; filter: drop-shadow(0 0 6px #ff3a2e); }
+.mt { fill: #2a2b2e; }
+.mt.on.grn { fill: #35e06a; } .mt.on.amb { fill: #ffa51f; } .mt.on.red { fill: #ff3a2e; }
+.kn-body { fill: #222326; stroke: #7a7d84; stroke-width: 3; }
+.ctl:hover .kn-body { stroke: #fff; }
+.kn-tick { stroke: #c9a23a; stroke-width: 3; stroke-linecap: round; }
+.kn-ptr line { stroke: #fff; stroke-width: 6; stroke-linecap: round; }
+.kn-hub { fill: #0e0f11; }
+.kn-hub.hub-blue { fill: #2f50ff; } .kn-hub.hub-red { fill: #e5322d; } .kn-hub.hub-green { fill: #2fd56a; }
+.fd-track { fill: #0c0d0f; } .fd-tick { stroke: #868a91; stroke-width: 2; }
+.fd-cap rect:first-child { fill: #8d9097; stroke: #1e1f23; stroke-width: 3; }
+.fd-cap.red rect:first-child { fill: #d93a31; } .fd-cap.blue rect:first-child { fill: #3b50d8; }
+.fd-line { fill: #eceef2; }
+.fd-mark { fill: #ffa51f; display: none; }
+.jk-out { fill: #0c0c0e; stroke: #7a7d84; stroke-width: 3; }
+.jk-in { fill: #050506; } .jk-hole { fill: #2a2b2e; stroke: #6b6e74; stroke-width: 2; } .jk-pin { fill: #9aa0a8; } .jk-sil { fill: #c4c7cd; }
+.jk-ring { fill: none; stroke: transparent; stroke-width: 7; }
+.jack.plugged .jk-ring { stroke: var(--ring, #fff); }
+.ctl:hover .jk-out { stroke: #fff; }
+.sw-slot { fill: #0e0f11; stroke: #7a7d84; stroke-width: 2; } .sw-lever { fill: #dfe2e7; }
+.pw-slot { fill: #0e0f11; stroke: #7a7d84; stroke-width: 2; } .pw-lever { fill: #9aa0ab; transition: x .12s; }
+.power[data-s] .pw-lever { fill: #35e06a; }
+.usb-port, .sd-slot { fill: #0c0c0e; stroke: #7a7d84; stroke-width: 3; }
+.jack.plugged .usb-port, .jack.plugged .sd-slot { stroke: #35e06a; }
+.sd-card { fill: #2358d6; }
+.lcd-bg { fill: #dfe6da; stroke: #0b0c0e; stroke-width: 5; }
+.lcd-t { font: 400 26px var(--lcd); fill: #12160f; white-space: pre; }
+.enc-body { fill: #17181b; stroke: #7a7d84; stroke-width: 3; } .enc-ptr line { stroke: #fff; stroke-width: 6; stroke-linecap: round; }
+.chip rect { fill: #101216; stroke-width: 4; } .chip text { fill: #fff; font: 600 23px var(--font); }
+.cab { fill: none; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.cab-edge { fill: none; stroke: rgba(255, 255, 255, .35); stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; }
+.halo { fill: none; stroke: #ffa51f; stroke-width: 7; pointer-events: none; }
+.halo.pulse { animation: hp .65s ease-in-out 4; }
+.halo.guide { stroke: #31d6ff; animation: hg 1.3s ease-in-out infinite; }
+.halo.sel { stroke: #3e63dd; stroke-width: 6; }
+.halo.focus { stroke: #fff; stroke-dasharray: 14 8; }
+@keyframes hp { 50% { stroke-width: 14; opacity: .5; } }
+@keyframes hg { 50% { stroke-width: 12; opacity: .6; } }
+@media (prefers-reduced-motion: reduce) { .halo, .btn[data-s] .bt-led, .led[data-s] { animation: none !important; } }
+
+@media (max-width: 1060px) {
+  .mgrid { grid-template-columns: 1fr; }
+  .side { position: static; max-height: none; }
+}
+.fault .btn-ghost { justify-self: start; }
+
+.lopts { border: 0; padding: 0; margin: var(--space-3) 0; display: grid; gap: var(--space-2); }
+.lopts legend { font-weight: 700; margin-bottom: var(--space-2); padding: 0; }
+.lopt { display: grid; gap: 2px; text-align: left; padding: var(--space-3); border: 1px solid var(--gray-7); border-radius: var(--radius-3); background: var(--color-panel-solid); }
+.lopt b { font-weight: 700; }
+.lopt span { color: var(--gray-11); font-size: var(--font-size-2); line-height: var(--line-height-2); }
+.lopt:hover { border-color: var(--accent-8); }
+.lopt[aria-pressed="true"] { border-color: var(--accent-9); box-shadow: inset 0 0 0 1px var(--accent-9); background: var(--accent-2); }
+.lopt[aria-pressed="true"] b { color: var(--accent-11); }
+
+.title-row { display: flex; align-items: flex-start; flex-wrap: wrap; gap: var(--space-2); }
+.proj-w { margin-top: var(--space-2); font-size: var(--font-size-5); line-height: var(--line-height-5); font-weight: 500; color: var(--gray-11); }
+.proj-bar { margin: var(--space-2) var(--space-1) 0 0; font-size: var(--font-size-5); line-height: var(--line-height-5); color: var(--gray-8); }
+.info-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; margin: var(--space-1) 0 0 var(--space-2); padding: 0; border: 0; border-radius: 50%; background: var(--accent-3); color: var(--accent-11); }
+.info-btn:hover { background: var(--accent-4); }
+.dlg { max-width: 480px; width: calc(100% - 32px); border: 0; border-radius: var(--radius-5); padding: var(--space-5); background: var(--color-panel-solid); color: var(--ink); box-shadow: var(--shadow-5); }
+.dlg::backdrop { background: rgba(0, 0, 0, .4); }
+.dlg h2 { margin: 0 0 var(--space-3); font-size: var(--font-size-6); line-height: var(--line-height-6); }
+.dlg p { margin: 0 0 var(--space-3); }
+.dlg a { color: var(--accent-11); }
+.dlg-act { display: flex; justify-content: flex-end; margin-top: var(--space-4); }
+
+/* ---------- Biblioteca de sons ---------- */
+.sons { display: grid; gap: var(--space-6); max-width: 960px; }
+.sons h2 { font-size: var(--font-size-7); line-height: 1.2; margin-bottom: var(--space-2); }
+.sons h3 { font-size: var(--font-size-5); line-height: var(--line-height-5); margin-bottom: var(--space-2); }
+.sons h4 { font-size: var(--font-size-4); margin: var(--space-4) 0 var(--space-2); }
+.callout-s { display: flex; gap: var(--space-3); align-items: flex-start; margin-top: var(--space-4); padding: var(--space-4); background: var(--accent-3); color: var(--accent-12); border: 1px solid var(--accent-6); border-radius: var(--radius-4); }
+.callout-s svg { flex: none; margin-top: 2px; color: var(--accent-9); }
+.opt-row { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-3); }
+.opt-row label { display: grid; gap: var(--space-1); font-size: var(--font-size-2); font-weight: 500; }
+.sons select { height: 40px; padding: 0 var(--space-3); border: 1px solid var(--gray-7); border-radius: var(--radius-3); background: #fff; color: var(--gray-12); font: inherit; }
+.sec-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
+.sec-a { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+.sec-h .sec-a { margin-top: 0; }
+.prog { display: grid; gap: var(--space-1); margin-bottom: var(--space-3); }
+.pbar { height: 8px; border-radius: 4px; background: var(--gray-4); overflow: hidden; }
+.pbar i { display: block; height: 100%; width: 0; background: var(--accent-9); transition: width .2s; }
+.lib { display: grid; gap: var(--space-3); }
+.lib details { background: #fff; border: 1px solid var(--gray-6); border-radius: var(--radius-4); }
+.lib summary { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); font-weight: 600; cursor: pointer; list-style: none; }
+.lib summary::-webkit-details-marker { display: none; }
+.lib summary::before { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--gray-11); border-bottom: 2px solid var(--gray-11); transform: rotate(-45deg); transition: transform .15s; }
+.lib details[open] > summary::before { transform: rotate(45deg); }
+.lib .sub { margin-top: 0; padding: 0 var(--space-4) var(--space-3); display: grid; gap: var(--space-2); }
+.lib .sub h5 { margin: var(--space-2) 0 0; font-size: var(--font-size-2); color: var(--gray-11); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.snd { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(200px, 2fr) auto; gap: var(--space-3); align-items: center; padding: var(--space-2) var(--space-3); background: var(--gray-2); border-radius: var(--radius-3); }
+.snd b { font-weight: 500; }
+.snd small { display: block; color: var(--gray-11); font-size: var(--font-size-1); }
+.snd audio { width: 100%; height: 36px; }
+@media (max-width: 720px) { .snd { grid-template-columns: 1fr; } .snd .btn-ghost { justify-self: start; } }
+.drop { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); margin-top: var(--space-3); padding: var(--space-6) var(--space-4); text-align: center; background: #fff; border: 2px dashed var(--accent-7); border-radius: var(--radius-4); color: var(--accent-11); cursor: pointer; }
+.drop:hover, .drop.over, .drop:focus-visible { background: var(--accent-2); border-color: var(--accent-9); }
+.drop input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.cv-list { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+.cv { display: grid; grid-template-columns: 1fr auto; gap: var(--space-3); align-items: center; padding: var(--space-3) var(--space-4); background: #fff; border: 1px solid var(--gray-6); border-radius: var(--radius-3); }
+.cv small { display: block; color: var(--gray-11); }
+.cv.err { border-color: var(--red-7, #eb8e90); background: var(--errbg); }
+.cv.err small { color: var(--err); }
+.btn-ghost:disabled, .btn-primary:disabled { opacity: .55; cursor: progress; }
+@media (max-width: 560px) { .nav a { padding: 0 var(--space-3); font-size: var(--font-size-2); } }
+
+/* ---------- Inici de la biblioteca i samplejador ---------- */
+.choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); margin-top: var(--space-4); }
+.choice { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-5); border: 1px solid var(--gray-6); border-radius: var(--radius-5); background: var(--color-panel-solid); color: var(--ink); text-decoration: none; }
+.choice:hover { border-color: var(--accent-8); background: var(--accent-2); }
+.ch-ico { display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--radius-4); background: var(--accent-3); color: var(--accent-11); }
+.ch-t { font-size: var(--font-size-5); line-height: var(--line-height-5); font-weight: 600; margin-top: var(--space-2); }
+.ch-d { color: var(--gray-11); font-size: var(--font-size-3); line-height: var(--line-height-3); flex: 1; }
+.ch-go { color: var(--accent-11); font-weight: 500; margin-top: var(--space-2); }
+.back-l { margin: var(--space-3) 0 0; }
+.back-l a { text-decoration: none; }
+.s-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin: var(--space-4) 0; }
+.s-bar .sec-a { margin-top: 0; }
+.s-vol { display: flex; align-items: center; gap: var(--space-3); font-weight: 500; }
+.s-vol input { width: 180px; accent-color: var(--accent-9); }
+.kbd { display: inline-block; margin-left: var(--space-1); padding: 1px 6px; border-radius: var(--radius-2); background: rgba(255, 255, 255, .22); font-size: var(--font-size-1); }
+.pads + .muted { margin-top: var(--space-4); }
+.pads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+.pad-w { position: relative; border-radius: var(--radius-4); }
+.pad-w.drop { outline: 2px dashed var(--accent-9); outline-offset: 2px; }
+.pad { min-width: 0; position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; width: 100%; min-height: 104px; padding: var(--space-3); border: 1px solid var(--gray-6); border-radius: var(--radius-4); background: var(--gray-2); color: var(--ink); text-align: left; overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.pad:hover { background: var(--accent-2); border-color: var(--accent-7); }
+.pad.press, .pad.on { background: var(--accent-9); border-color: var(--accent-9); color: var(--accent-contrast); }
+.pad.on::after { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: var(--p, 0%); background: rgba(255, 255, 255, .85); }
+.pad.load { opacity: .6; cursor: progress; }
+.pad.err { background: var(--red-3, #feebec); border-color: var(--red-9); }
+.pad.empty { border-style: dashed; color: var(--gray-11); background: transparent; }
+.pad-k { position: absolute; top: var(--space-2); left: var(--space-2); min-width: 22px; height: 22px; padding: 0 5px; display: grid; place-items: center; border-radius: var(--radius-2); background: var(--gray-4); color: var(--gray-12); font-size: var(--font-size-1); font-weight: 600; }
+.pad.on .pad-k, .pad.press .pad-k { background: rgba(255, 255, 255, .25); color: var(--accent-contrast); }
+.pad-n { font-weight: 600; font-size: var(--font-size-3); line-height: var(--line-height-3); }
+.pad-m { font-size: var(--font-size-1); opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pad-e { position: absolute; top: var(--space-1); right: var(--space-1); width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: var(--radius-3); background: transparent; color: var(--gray-11); }
+.pad-e:hover { background: var(--accent-4); color: var(--accent-11); }
+.pad.on ~ .pad-e { color: var(--accent-contrast); }
+.pad-dlg { max-width: 460px; }
+.fld { display: flex; flex-direction: column; gap: var(--space-1); margin-bottom: var(--space-3); font-weight: 500; font-size: var(--font-size-2); }
+.fld select, .fld input[type="text"] { height: 40px; padding: 0 var(--space-3); border: 1px solid var(--gray-7); border-radius: var(--radius-3); background: var(--color-panel-solid); color: var(--ink); font: inherit; font-weight: 400; }
+.fld input[type="range"] { accent-color: var(--accent-9); }
+.file-b { align-self: flex-start; cursor: pointer; }
+.file-b input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.file-b:focus-within { outline: 2px solid var(--accent-9); outline-offset: 2px; }
+.err-t { color: var(--red-11, #ce2c31); font-weight: 400; }
+@media (max-width: 720px) { .choices { grid-template-columns: 1fr; } .pads { grid-template-columns: repeat(2, minmax(0, 1fr)); } .s-vol input { width: 120px; } }
+@media (hover: none) { .kbd { display: none; } }
+.ref-s { display: block; margin: 0 0 var(--space-4); } .ref-s a { color: var(--accent-11); }
+
+/* Pestanyes (Radix Tabs) i separació de seccions */
+.tabs { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: var(--space-6) 0 var(--space-5); border-bottom: 1px solid var(--gray-6); }
+.tab { height: 44px; padding: 0 var(--space-4); border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; color: var(--gray-11); font: inherit; font-size: var(--font-size-3); font-weight: 500; border-radius: var(--radius-3) var(--radius-3) 0 0; }
+.tab:hover { background: var(--gray-3); color: var(--gray-12); }
+.tab[aria-selected="true"] { color: var(--gray-12); border-bottom-color: var(--accent-9); font-weight: 600; }
+.tpanel { display: grid; gap: var(--space-6); align-content: start; }
+.tpanel[hidden] { display: none; }
+#tp-opts { margin-bottom: var(--space-6); }
+.tpanel > section { margin: 0; }
+.tpanel .sec-h { margin-bottom: var(--space-3); }
+.tpanel h3 { margin-top: 0; }
+.tpanel .callout-s { margin-top: 0; }
+@media (max-width: 560px) { .tab { padding: 0 var(--space-3); font-size: var(--font-size-2); } }
+#tp-taula .muted { margin-top: var(--space-3); } .tpanel .steps { margin-bottom: var(--space-3); }
+.sec-a[hidden], .prog[hidden] { display: none; }
+
+/* Programes i controls de cada botó */
+.prog-pick { display: grid; gap: var(--space-2); margin: var(--space-4) 0 var(--space-5); }
+.pp-t { font-weight: 600; font-size: var(--font-size-2); color: var(--gray-11); }
+.prog-pick p { margin: 0; }
+.seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: var(--radius-4); background: var(--gray-4); justify-self: start; }
+.seg button { height: 34px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-3); background: transparent; color: var(--gray-11); font: inherit; font-weight: 500; }
+.seg button:hover { color: var(--gray-12); }
+.seg button[aria-pressed="true"] { background: var(--color-panel-solid); color: var(--gray-12); box-shadow: var(--shadow-2); font-weight: 600; }
+.s-fade { display: flex; align-items: center; gap: var(--space-2); font-weight: 500; }
+.s-fade select { height: 36px; padding: 0 var(--space-2); border: 1px solid var(--gray-7); border-radius: var(--radius-3); background: var(--color-panel-solid); color: var(--ink); font: inherit; }
+.pad-w { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-1); border: 1px solid var(--gray-6); border-radius: var(--radius-5); background: var(--color-panel-solid); }
+.pad-w .pad { min-height: 84px; }
+.pad-c { display: flex; align-items: center; gap: 4px; padding: var(--space-1); flex-wrap: wrap; }
+.pc { width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: var(--radius-3); background: var(--gray-3); color: var(--gray-12); }
+.pc:hover:not(:disabled) { background: var(--gray-5); }
+.pc:disabled { opacity: .4; }
+.pc-play { color: var(--accent-11); background: var(--accent-3); } .pc-play:hover:not(:disabled) { background: var(--accent-4); }
+.pc-out { color: var(--red-11); background: var(--red-3); } .pc-out:hover:not(:disabled) { background: #fdd8d9; }
+.pc-in { color: var(--green-11); background: var(--green-3); } .pc-in:hover:not(:disabled) { background: #d6f0de; }
+.pad-f { flex: 1 1 100%; width: 100%; margin: 4px 2px 2px; accent-color: var(--accent-9); height: 24px; }
+.pad.pz { border-color: var(--accent-8); background: var(--accent-3); }
+.pad.pz::after { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: var(--p, 0%); background: var(--accent-9); }
+.pad.on::after { background: rgba(255, 255, 255, .85); }
+.pad-w .pad { border: 0; }
+.pad-w:has(.pad.on) { border-color: var(--accent-9); }
+.pad-w:has(.pad.pz) { border-color: var(--accent-8); }
+.pad-w .pad { padding-top: 34px; min-height: 96px; }
+.pad-c { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.pc { width: 100%; }
+.pad-f { grid-column: 1 / -1; }
+.pc-loop[aria-pressed="true"] { background: var(--accent-9); color: var(--accent-contrast); }
+.pc-loop[aria-pressed="true"]:hover:not(:disabled) { background: var(--accent-10); }
+@media (max-width: 720px) { .pad-c { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pc { height: 40px; } }
+
+/* ===== Com ho hem fet ===== */
+.build { display: grid; gap: var(--space-8); max-width: 1040px; }
+.build h2 { font-size: var(--font-size-8); line-height: var(--line-height-8); margin-bottom: var(--space-3); }
+.build h3 { font-size: var(--font-size-6); line-height: var(--line-height-6); margin-bottom: var(--space-3); }
+.build .bd-h { margin-bottom: var(--space-2); }
+.lead.sm { font-size: var(--font-size-3); margin-bottom: var(--space-4); }
+.bd-keys { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+.bd-keys li { display: grid; gap: var(--space-2); align-content: start; padding: var(--space-4); background: var(--surface); border: 1px solid var(--gray-6); border-radius: var(--radius-5); }
+.bd-keys b { font-size: var(--font-size-4); }
+.bd-keys li > span:last-child { color: var(--muted); font-size: var(--font-size-2); line-height: var(--line-height-2); }
+.bd-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-4); background: var(--accent-3); color: var(--accent-11); }
+.bd-row { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+.bd-row.rev { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); }
+.bd-row.rev .bd-fig { order: 2; }
+.bd-row:has(.bd-fig.wide) { grid-template-columns: minmax(0, 440px) minmax(0, 1fr); }
+.bd-fig { margin: 0; display: grid; gap: var(--space-2); }
+.bd-fig img { width: 100%; height: auto; display: block; border-radius: var(--radius-5); border: 1px solid var(--gray-6); background: var(--gray-3); }
+.bd-fig figcaption { color: var(--muted); font-size: var(--font-size-2); line-height: var(--line-height-2); }
+.bd-txt p { margin-bottom: var(--space-3); max-width: 64ch; }
+.bd-list { margin: 0 0 var(--space-3); padding: 0; list-style: none; display: grid; gap: var(--space-3); max-width: 64ch; }
+.bd-list.wide { max-width: none; margin-top: var(--space-4); }
+.bd-list li { padding-left: var(--space-5); position: relative; }
+.bd-list li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-9); }
+.bd-note { color: var(--muted); font-size: var(--font-size-2); }
+.bd-go { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.bd-go a { text-decoration: none; }
+.bd-card p { margin-bottom: var(--space-3); max-width: 70ch; }
+.bd-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); align-items: start; }
+.bd-steps { margin: 0 0 var(--space-4); padding-left: var(--space-5); display: grid; gap: var(--space-3); max-width: 70ch; }
+.bd-sum { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin: var(--space-4) 0; }
+.bd-sum > div { display: grid; gap: var(--space-1); padding: var(--space-4); background: var(--accent-3); border: 1px solid var(--accent-6); border-radius: var(--radius-5); }
+.bd-sum span { color: var(--accent-12); font-size: var(--font-size-2); }
+.bd-sum b { font-size: var(--font-size-7); color: var(--accent-11); font-variant-numeric: tabular-nums; }
+.pt-wrap { overflow-x: auto; margin: var(--space-4) 0; background: var(--surface); border: 1px solid var(--gray-6); border-radius: var(--radius-5); }
+.parts { width: 100%; min-width: 720px; border-collapse: collapse; font-size: var(--font-size-2); }
+.parts caption { text-align: left; padding: var(--space-4); font-weight: 700; font-size: var(--font-size-4); }
+.parts th, .parts td { padding: var(--space-3) var(--space-4); border-top: 1px solid var(--gray-5); text-align: left; vertical-align: middle; }
+.parts thead th { background: var(--gray-3); color: var(--gray-11); font-weight: 600; font-size: var(--font-size-1); text-transform: uppercase; letter-spacing: .04em; }
+.parts tbody th { font-weight: 400; }
+.parts .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.parts .pt-n { display: block; font-weight: 600; }
+.parts .pt-m { display: block; color: var(--muted); }
+.parts tfoot th { text-align: right; font-weight: 700; background: var(--gray-2); }
+.parts tfoot td { background: var(--gray-2); }
+.pt-l { text-align: right; white-space: nowrap; }
+.buy { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 var(--space-3); border-radius: var(--radius-4); background: var(--accent-3); color: var(--accent-11); font-weight: 500; text-decoration: none; }
+.buy:hover { background: var(--accent-4); }
+@media (max-width: 900px) {
+  .bd-keys { grid-template-columns: 1fr; }
+  .bd-row, .bd-row.rev, .bd-row:has(.bd-fig.wide) { grid-template-columns: 1fr; }
+  .bd-row.rev .bd-fig { order: 0; }
+  .bd-fig.tall { max-width: 420px; }
+  .bd-two, .bd-sum { grid-template-columns: 1fr; }
+}
+
+.bd-two .bd-fig img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 40%; }
+.bd-sec, .bd-row, .bd-txt { min-width: 0; }
+.pt-wrap { position: relative; }
+
+.bd-colors { border-color: var(--accent-6); background: var(--accent-2); }
+.bd-sw { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.bd-sw li { display: inline-flex; align-items: center; gap: var(--space-2); padding: 6px var(--space-4) 6px 6px; background: #fff; border: 1px solid var(--gray-6); border-radius: 999px; font-weight: 500; }
+.bd-sw .sw { width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(0,0,0,.18); }
+.bd-contact { margin-top: var(--space-4); max-width: 62ch; }
+.bd-contact a { color: var(--accent-11); font-weight: 600; }
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div>
+      <div class="title-row">
+        <span class="proj-w">Projecte</span><span class="proj-bar" aria-hidden="true">|</span>
+        <h1 class="logo-h1"><span>Radio</span> <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAACcCAMAAADyHmaGAAADAFBMVEX///////784Lr+/v2jiXrLup/7vXL+/v71wnLzkAD+//7HtqrKup7q5NmiiXrykAD//v7+/vz0wnL64bnRw73Kup/+/fr6vXLSw730wnH3s1bmn0zopV76vHL64bv+///+/fz+/Pno0rD98N/oqF7r5Nr9/Pv//v/ykQD++fH+/v/q0rH+9+764Ln2y4fxs2b++fLKu5/npl398+T++/fErpX0kQH97df18vHHtqn71qX49vL2slX97tm4pZn+/f3748D86MzTx8D1wXLxs2X9/fz937n85cb6vXP8+/r969PSxb32pjT2qjz++vb6+PXw7On99Ofy7uv1oCW0oJT2qz7++vTq5Nj+9/Coj4D30JPMvaL5vmy3opj858n979z98uLs49r+9uz3r0r+9erq49n3rUT726/83LL72azRxKz1w3T70Zr71aL85MPk3dD2pTH4zZPLvKH1xXv2yIH60JbJu57zkgT64r34t177+vf2qDf0mRPFrZT6y4361KD73rX54br1oy384b318uz1xHfJua74vGf4uWL6zpL96c75v3D5xXzZzbn3sU/9/v71oSn0nBrNv6Xr5tz29O/u6eDMvbH5wnfzlAfd0875vHHjnUr1niD41ZzOv7XUyLHt597zlgzq4tX6yYj//v3IsJb6wnrx7ebi2cz86s/42aj08ev5x4T5wXPRwrnlo1XioFPGtqrPwajf1sfe1MP6v3bnpVn6xIDZzcfPtJrXy7bn4NT3zo/ur2Ll3tnx7OP4s1Pz7+nb0L3u6ebmqWPJup7Xy8LvqlHYv6XmoVDJuKzo1bjArqT3tVjqo0753LDq4M7p2sLyr1T62KbIsZvjza34u2zfxabc08Dp49/77tfirXXcuZfUwbPyq0jjq2vu1rXTxrrh2dP58ubxunbLup743rnztmzfr3vRp3nuxI/Wv6zVu5/3tVvwtGrfsoPZs4qljH2qkoXuy5/txZXQvKveo1/MtqLNq4bw7er25dO7qJ3z27fw4MStlonntH3aSMsKAAAgAElEQVR42uya70sbeR7HM0zD1wyzm3FgAnNPkiA1abDioNiloRd7IUhKS06uTa3pVbHWbmO3HjFNrmlYS6+h2y3ZbaKlKdTN2pbV6u49iMKCSrt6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" alt="Arts, Institut Escola" width="119" height="62"></h1>
+        <button class="info-btn" type="button" id="info-open" aria-haspopup="dialog" aria-label="Informació sobre el projecte" title="Informació"><svg width="20" height="20" viewBox="0 0 15 15" fill="none" aria-hidden="true"><circle cx="7.5" cy="7.5" r="6.5" stroke="currentColor" stroke-width="1.2"/><path d="M7.5 6.5v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="7.5" cy="4.5" r=".85" fill="currentColor"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Seccions">
+    <a href="index.html#planifica"><b>1</b> Planifica</a>
+    <a href="index.html#manual"><b>2</b> Manual interactiu</a>
+    <a href="sons.html"><b>3</b> Biblioteca de sons</a>
+    <a href="muntatge.html" aria-current="page"><b>4</b> Com ho hem fet</a>
+  </nav>
+</header>
+<main id="view-build" class="build">
+
+  <section class="bd-intro">
+    <h2>Com ho hem fet</h2>
+    <p class="lead">La ràdio de l’escola cap en un carro amb rodes: una taula de so que grava sola, quatre micros, quatre auriculars i tots els cables. Aquí t’expliquem què hem comprat, per què, i què faries tu si haguessis de començar de zero.</p>
+    <div class="callout-s bd-contact"><svg width="18" height="18" viewBox="0 0 15 15" fill="none" aria-hidden="true"><circle cx="7.5" cy="7.5" r="6.5" stroke="currentColor" stroke-width="1.2"/><path d="M7.5 6.5v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="7.5" cy="4.5" r=".85" fill="currentColor"/></svg><div>Si tens dubtes o vols saber més de com ho hem implementat a l’escola, contacta amb mi: <a href="mailto:info@einesobertes.cat">info@einesobertes.cat</a>.</div></div>
+    <ul class="bd-keys" aria-label="Les tres decisions clau">
+      <li><span class="bd-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.4a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1L20 8H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg></span><b>Un carro</b><span>Tota la ràdio es mou i es guarda en un sol lloc, i funciona a qualsevol aula.</span></li>
+      <li><span class="bd-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10v4M11 8v8M15 11v2M18 9.5v5"/></svg></span><b>Una taula que grava sola</b><span>Es grava a una targeta SD: no cal cap ordinador per fer un programa.</span></li>
+      <li><span class="bd-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><b>L’ordinador, només si cal</b><span>El fem servir per llançar sons i músiques quan ho necessitem.</span></li>
+    </ul>
+  </section>
+
+  <section class="bd-sec" aria-labelledby="h-carro">
+    <div class="bd-row">
+      <figure class="bd-fig tall">
+        <img src="fotos/carro.webp" width="1100" height="1467" loading="lazy" alt="El carro de la ràdio vist des de dalt: a la tapa de fusta hi ha la taula de so Zoom LiveTrak L-8 amb cables XLR connectats; a la balda del mig, els micros amb protecció de gomaespuma taronja; a la de baix, els auriculars i la regleta.">
+        <figcaption>El carro complet: la taula a dalt, els micros al mig i els auriculars i la corrent a baix.</figcaption>
+      </figure>
+      <div class="bd-txt">
+        <h3 id="h-carro">Per què un carro d’IKEA</h3>
+        <p>Volíem que la ràdio fos <b>una eina que es pot fer servir a qualsevol aula i en qualsevol situació</b>, no una instal·lació fixa en un estudi. Per això ho hem muntat tot en un carro RÅSKOG d’IKEA amb tapa (46 €):</p>
+        <ul class="bd-list">
+          <li><b>Es mou fàcilment.</b> Un alumne el pot portar d’una aula a una altra, o a l’exterior si hi ha una presa de corrent.</li>
+          <li><b>Tot és al mateix lloc.</b> No es perd cap cable ni cap micro: el que cal per fer ràdio viu al carro.</li>
+          <li><b>Cada cosa té el seu pis.</b> Dalt, la taula de so (la tapa de fusta fa de superfície de treball); al mig, els micros amb els seus peus; a baix, els auriculars i la regleta amb la corrent.</li>
+          <li><b>Un sol endoll.</b> Amb una regleta amb interruptor, tot el carro s’engega i s’apaga amb un sol gest.</li>
+          <li><b>És barat i es pot copiar.</b> Es troba a qualsevol botiga IKEA i en pots escollir un altre de semblant.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bd-sec" aria-labelledby="h-taula">
+    <div class="bd-row rev">
+      <figure class="bd-fig tall">
+        <img src="fotos/taula-dalt.webp" width="1100" height="1467" loading="lazy" alt="La taula Zoom LiveTrak L-8 vista des de dalt, amb quatre cables XLR de colors (groc, vermell, blau i lila) endollats a les quatre primeres entrades de micro, amb etiquetes grogues que posen XLR-CANON.">
+        <figcaption>La Zoom LiveTrak L-8 amb els quatre micros endollats, cadascun amb el seu cable de color.</figcaption>
+      </figure>
+      <div class="bd-txt">
+        <h3 id="h-taula">Per què aquesta taula: Zoom LiveTrak L-8 (334 €)</h3>
+        <p>L’hem escollit perquè <b>permet fer gravacions sense necessitat d’un ordinador</b> i perquè és prou senzilla perquè la utilitzin alumnes:</p>
+        <ul class="bd-list">
+          <li><b>Grava directament a la targeta SD.</b> Es connecten els micros, es prem el botó de gravar i ja tens el programa. Després el passes a l’ordinador només si el vols editar.</li>
+          <li><b>Sis entrades de micro</b> amb el seu control de volum (gain), i dues entrades estèreo de línia per a música o un mòbil.</li>
+          <li><b>Quatre sortides d’auriculars independents</b>, de manera que cada persona pot ajustar el seu volum sense molestar els altres.</li>
+          <li><b>Pads per llançar sons.</b> Els jingles, les caretes i els efectes de la biblioteca de sons s’hi poden carregar i disparar amb un sol toc.</li>
+          <li><b>També funciona com a targeta de so USB</b>, per si un dia vols connectar-la a un ordinador o emetre en directe.</li>
+        </ul>
+        <p class="bd-go"><a class="btn-ghost" href="index.html#manual">Aprèn a fer-la servir al manual interactiu</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bd-sec" aria-labelledby="h-pc">
+    <div class="card bd-card">
+      <h3 id="h-pc">L’ordinador és opcional</h3>
+      <p>Amb la taula, els micros i els auriculars ja es pot fer un programa complet. L’ordinador només el connectem <b>quan volem llançar sons i músiques</b>: la biblioteca de sons té un <b>samplejador</b> al navegador, amb botons per reproduir caretes, separadors, fons i efectes. Es connecta a una entrada estèreo de la taula amb un cable mini-jack i, si cal, un adaptador a jack.</p>
+      <p>Això vol dir que no cal reservar un ordinador per a cada ràdio, i que si falla la xarxa o l’ordinador, <b>el programa segueix sent possible</b>.</p>
+      <p class="bd-go"><a class="btn-ghost" href="sons.html#samplejador">Obre el samplejador</a> <a class="btn-ghost" href="sons.html#taula">Descarrega els sons per als pads</a></p>
+    </div>
+  </section>
+
+  <section class="bd-sec" aria-labelledby="h-micros">
+    <div class="bd-row">
+      <figure class="bd-fig wide">
+        <img src="fotos/micros.webp" width="1500" height="1125" loading="lazy" alt="A la balda del mig del carro hi ha micros amb protecció de gomaespuma taronja, sobre peus de sobretaula amb base rodona, amb els cables XLR connectats.">
+        <figcaption>Els micros, amb protecció de gomaespuma, sobre peus de sobretaula a la balda del mig.</figcaption>
+      </figure>
+      <div class="bd-txt">
+        <h3 id="h-micros">Els micros: què hem aprofitat i què recomanem</h3>
+        <p><b>El nostre cas.</b> A l’escola ja teníem <b>dos micros EM-89D</b> i <b>dos M04 TicDvision</b>, amb els seus peus. Els hem aprofitat, així que no surten al pressupost (cost 0 €).</p>
+        <p><b>Si comences de zero, et recomanem els Røde PodMic.</b> Són micros dinàmics pensats per a veu i ràdio: no necessiten alimentació fantasma (el 48V es queda sempre apagat) i toleren bé el soroll d’una aula. Compta <b>4 micros (75 € cada un)</b> amb <b>4 peus de sobretaula ASP S8BB (14,60 € cada un)</b>: en total, uns 358,40 €.</p>
+        <p class="bd-note">Si ja tens micros de condensador també els pots fer servir, però necessiten 48V i recullen més soroll de l’aula; per això els dinàmics són més còmodes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bd-sec" aria-labelledby="h-colors">
+    <div class="card bd-card bd-colors">
+      <h3 id="h-colors">Cables canon (XLR) de colors: ho recomanem molt</h3>
+      <p>Cada micro va connectat amb un <b>cable canon d’un color diferent</b>: groc, vermell, blau i lila. Ho hem triat perquè <b>l’alumne o el professor que porta la taula de so pugui saber, d’un cop d’ull, quin micro i quin canal ha de modificar</b>.</p>
+      <ul class="bd-sw" aria-label="Colors dels cables">
+        <li><span class="sw" style="background:#f2c200"></span>Groc</li>
+        <li><span class="sw" style="background:#e5322d"></span>Vermell</li>
+        <li><span class="sw" style="background:#3e63dd"></span>Blau</li>
+        <li><span class="sw" style="background:#8e44d6"></span>Lila</li>
+      </ul>
+      <p><b>Com ajuda a aprendre:</b> si es sent massa fort o massa fluix un micro, no cal seguir el cable a cegues ni preguntar quin canal és. Es mira el color del cable que surt d’aquell micro, es troba el mateix color a la taula i es toca el volum (GAIN) o el fader d’aquest canal. L’alumne relaciona <b>micro → cable → canal</b> sense memoritzar números.</p>
+      <p><b>Per què ho recomanem:</b> costa poc (els nostres són a uns 6,80 € cada un) i fa que l’aprenentatge sigui més visual, més autònom i amb menys errors d’endollar. Fes-ho igual al teu centre: un color per micro i, si pots, una etiqueta a cada extrem del cable.</p>
+    </div>
+  </section>
+
+  <section class="bd-sec" aria-labelledby="h-cables">
+    <h3 id="h-cables" class="bd-h">Auriculars, cables i corrent</h3>
+    <div class="bd-two">
+      <figure class="bd-fig">
+        <img src="fotos/cables.webp" width="1100" height="1467" loading="lazy" alt="Cistella amb cables XLR enrotllats i caixes transparents on es guarden els cables de mini-jack, amb etiquetes grogues que posen MINI JACK.">
+        <figcaption>Cables XLR enrotllats i caixes per als cables petits, tot etiquetat.</figcaption>
+      </figure>
+      <figure class="bd-fig">
+        <img src="fotos/auriculars.webp" width="1500" height="1125" loading="lazy" alt="A la balda de baix del carro, quatre auriculars de diadema penjats i, a sota, la regleta blanca i els cables d’alimentació.">
+        <figcaption>Els auriculars, ben recollits, i la regleta amb els cables de corrent a la balda de baix.</figcaption>
+      </figure>
+    </div>
+    <ul class="bd-list wide">
+      <li><b>Un cable XLR de color per micro</b> (groc, vermell, blau i lila), amb etiquetes grogues a cada cable per no perdre’s. Veure <a href="#h-colors">per què ho recomanem</a>.</li>
+      <li><b>Quatre auriculars AKG K52</b> (33 € cada un), un per persona.</li>
+      <li><b>Cables i adaptadors petits</b> (mini-jack, mini-jack a jack) per connectar un ordinador o un mòbil a la taula, guardats en caixes etiquetades.</li>
+      <li><b>Dues targetes SD</b> per gravar a la taula, i <b>una regleta de 4 preses amb interruptor i 3 m de cable</b> per endollar-ho tot a la paret amb un sol cable.</li>
+    </ul>
+  </section>
+
+  <section class="bd-sec" aria-labelledby="h-llista">
+    <h3 id="h-llista" class="bd-h">Llista de parts, preus i on comprar-ho</h3>
+    <p class="lead sm">Són els preus del moment en què vam fer el pressupost i poden haver canviat. Cada fila té l’enllaç a la botiga.</p>
+    <div class="pt-wrap"><table class="parts"><caption>Què hem comprat</caption><thead><tr><th scope="col">Peça</th><th scope="col">On comprar-ho</th><th scope="col" class="num">Unitats</th><th scope="col" class="num">Preu unitat</th><th scope="col" class="num">Total</th><th scope="col"><span class="sr">Enllaç</span></th></tr></thead><tbody><tr><th scope="row"><span class="pt-n">Taula de so</span><span class="pt-m">Zoom Livetrak L-8</span></th><td>Alfasoni</td><td class="num">1</td><td class="num">334,00 €</td><td class="num"><b>334,00 €</b></td><td class="pt-l"><a class="buy" href="https://alfasoni.com/grabadores-workstation/zoom-livetrak-l-8-65427.html" target="_blank" rel="noopener noreferrer">Compra <svg width="14" height="14" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v7A1.5 1.5 0 0 0 3.5 13h7a1.5 1.5 0 0 0 1.5-1.5V9M8.5 2H13v4.5M13 2 7 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr"> Taula de so a Alfasoni</span></a></td></tr><tr><th scope="row"><span class="pt-n">Cable XLR groc</span><span class="pt-m">Adam Hall 3 Star Mmf 0100 Yel</span></th><td>Alfasoni</td><td class="num">1</td><td class="num">6,80 €</td><td class="num"><b>6,80 €</b></td><td class="pt-l"><a class="buy" href="https://alfasoni.com/cables-de-microfono/adam-hall-3-star-mmf-0100-yel-108908.html" target="_blank" rel="noopener noreferrer">Compra <svg width="14" height="14" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v7A1.5 1.5 0 0 0 3.5 13h7a1.5 1.5 0 0 0 1.5-1.5V9M8.5 2H13v4.5M13 2 7 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr"> Cable XLR groc a Alfasoni</span></a></td></tr><tr><th scope="row"><span class="pt-n">Cable XLR vermell</span><span class="pt-m">Adam Hall 3 Star Mmf 0100 Red</span></th><td>Alfasoni</td><td class="num">1</td><td class="num">6,80 €</td><td class="num"><b>6,80 €</b></td><td class="pt-l"><a class="buy" href="https://alfasoni.com/cables-de-microfono/adam-hall-3-star-mmf-0100-red-108906.html" target="_blank" rel="noopener noreferrer">Compra <svg width="14" height="14" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v7A1.5 1.5 0 0 0 3.5 13h7a1.5 1.5 0 0 0 1.5-1.5V9M8.5 2H13v4.5M13 2 7 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr"> Cable XLR vermell a Alfasoni</span></a></td></tr><tr><th scope="row"><span class="pt-n">Cable XLR blau</span><span class="pt-m">Adam Hall 3 Star Mmf 0100 Bl</span></th><td>Alfasoni</td><td class="num">1</td><td class="num">6,80 €</td><td class="num"><b>6,80 €</b></td><td class="pt-l"><a class="buy" href="https://alfasoni.com/cables-de-microfono/adam-hall-3-star-mmf-0100-bl-108903.html" target="_blank" rel="noopener noreferrer">Compra <svg width="14" height="14" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v7A1.5 1.5 0 0 0 3.5 13h7a1.5 1.5 0 0 0 1.5-1.5V9M8.5 2H13v4.5M13 2 7 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr"> Cable XLR blau a Alfasoni</span></a></td></tr><tr><th scope="row"><span class="pt-n">Cable XLR lila</span><span class="pt-m">Adam Hall 3 Star Mmf 0100 Pur</span></th><td>Alfasoni</td><td class="num">1</td><td class="num">6,80 €</td><td class="num"><b>6,80 €</b></td><td class="pt-l"><a class="buy" href="https://alfasoni.com/cables-de-microfono/adam-hall-3-star-mmf-0100-pur-108905.html" target="_blank" rel="noopener noreferrer">Compra <svg width="14" height="14" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v7A1.5 1.5 0 0 0 3.5 13h7a1.5 1.5 0 0 0 1.5-1.5V9M8.5 2H13v4.5M13 2 7 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr"> Cable XLR lila a Alfasoni</span></a></td></tr><tr><th scope="row"><span class="pt-n">Adaptador mini-jack → jack</span><span class="pt-m">Asp A295m Gold</span></th><td>Alfasoni</td><td class="num">2</td><td class="num">3,80 €</td><td class="num"><b>7,60 €</b></td><td class="pt-l"><a class="buy" href="https://alfasoni.com/adaptadores-para-audio/asp-a295m-gold-46430.html" target="_blank" rel="noopener noreferrer">Compra <svg width="14" height="14" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v7A1.5 1.5 0 0 0 3.5 13h7a1.5 1.5 0 0 0 1.5-1.5V9M8.5 2H13v4.5M13 2 7 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr"> Adaptador mini-jack → jack a Alfasoni</span></a></td></tr><tr><th scope="row"><span class="pt-n">Cable mini-jack → mini-jack</span><span class="pt-m">Cordial Es 0.5 Ww</span></th><td>Alfasoni</td><td class="num">2</td><td class="num">2,83 €</td><td class="num"><b>5,66 €</b></td><td class="pt-l"><a class="buy" href="https://alfasoni.com/cables-de-audio-singulares/cordial-es-0-5-ww-98207.html" target="_blank" rel="noopener noreferrer">Compra <svg width="14" height="14" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v7A1.5 1.5 0 0 0 3.5 13h7a1.5 1.5 0 0 0 1.5-1.5V9M8.5 2H13v4.5M13 2 7 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr"> Cable mini-jack → mini-jack a Alfasoni</span></a></td></tr><tr><th scope="row"><span class="pt-n">Auriculars</span><span class="pt-m">AKG K52</span></th><td>Alfasoni</td><td class="num">4</td><td class="num">33,00 €</td><td class="num"><b>132,00 €</b></td><td class="pt-l"><a class="buy" href="https://alfasoni.com/auriculares-de-estudio/akg-k52-51674.html" target="_blank" rel="noopener noreferrer">Compra <svg width="14" height="14" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v7A1.5 1.5 0 0 0 3.5 13h7a1.5 1.5 0 0 0 1.5-1.5V9M8.5 2H13v4.5M13 2 7 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr"> Auriculars a Alfasoni</span></a></td></tr><tr><th scope="row"><span class="pt-n">Targeta SD</span><span class="pt-m">SanDisk Extreme SDXC 64 GB</span></th><td>Amazon</td><td class="num">2</td><td class="num">27,49 €</td><td class="num"><b>54,98 €</b></td><td class="pt-l"><a class="buy" href="https://www.amazon.es/dp/B09X7DY7Q4" target="_blank" rel="noopener noreferrer">Compra <svg width="14" height="14" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v7A1.5 1.5 0 0 0 3.5 13h7a1.5 1.5 0 0 0 1.5-1.5V9M8.5 2H13v4.5M13 2 7 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr"> Targeta SD a Amazon</span></a></td></tr><tr><th scope="row"><span class="pt-n">Carro amb tapa</span><span class="pt-m">RÅSKOG / NORRÅVA</span></th><td>IKEA</td><td class="num">1</td><td class="num">45,98 €</td><td class="num"><b>45,98 €</b></td><td class="pt-l"><a class="buy" href="https://www.ikea.com/es/ca/p/raskog-norrava-carret-amb-tapa-marro-vermellos-s99622236/" target="_blank" rel="noopener noreferrer">Compra <svg width="14" height="14" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v7A1.5 1.5 0 0 0 3.5 13h7a1.5 1.5 0 0 0 1.5-1.5V9M8.5 2H13v4.5M13 2 7 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr"> Carro amb tapa a IKEA</span></a></td></tr><tr><th scope="row"><span class="pt-n">Regleta amb interruptor</span><span class="pt-m">GRIFEMA, 4 preses, interruptor, 3 m</span></th><td>Amazon</td><td class="num">1</td><td class="num">7,89 €</td><td class="num"><b>7,89 €</b></td><td class="pt-l"><a class="buy" href="https://www.amazon.es/dp/B0DBL3DP5Q" target="_blank" rel="noopener noreferrer">Compra <svg width="14" height="14" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v7A1.5 1.5 0 0 0 3.5 13h7a1.5 1.5 0 0 0 1.5-1.5V9M8.5 2H13v4.5M13 2 7 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr"> Regleta amb interruptor a Amazon</span></a></td></tr></tbody><tfoot><tr><th scope="row" colspan="4">Total de la ràdio tal com la tenim</th><td class="num"><b>615,31 €</b></td><td></td></tr></tfoot></table></div>
+    <div class="bd-sum">
+      <div><span>Ràdio tal com la tenim</span><b>615,31 €</b></div>
+      <div><span>Si comences de zero (amb 4 PodMic i 4 peus)</span><b>973,71 €</b></div>
+    </div>
+    <div class="pt-wrap"><table class="parts"><caption>Què ja teníem (cost 0 €)</caption><thead><tr><th scope="col">Peça</th><th scope="col">On comprar-ho</th><th scope="col" class="num">Unitats</th><th scope="col" class="num">Preu unitat</th><th scope="col" class="num">Total</th><th scope="col"><span class="sr">Enllaç</span></th></tr></thead><tbody><tr><th scope="row"><span class="pt-n">Micròfon</span><span class="pt-m">EM-89D</span></th><td>Ja el teníem</td><td class="num">2</td><td class="num">0 €</td><td class="num"><b>0 €</b></td><td class="pt-l"><span class="muted">—</span></td></tr><tr><th scope="row"><span class="pt-n">Micròfon</span><span class="pt-m">M04 TicDvision</span></th><td>Ja el teníem</td><td class="num">2</td><td class="num">0 €</td><td class="num"><b>0 €</b></td><td class="pt-l"><span class="muted">—</span></td></tr></tbody></table></div>
+    <div class="pt-wrap"><table class="parts"><caption>Si comences de zero: els micros que recomanem</caption><thead><tr><th scope="col">Peça</th><th scope="col">On comprar-ho</th><th scope="col" class="num">Unitats</th><th scope="col" class="num">Preu unitat</th><th scope="col" class="num">Total</th><th scope="col"><span class="sr">Enllaç</span></th></tr></thead><tbody><tr><th scope="row"><span class="pt-n">Micròfons (4)</span><span class="pt-m">Røde PodMic</span></th><td>Alfasoni</td><td class="num">4</td><td class="num">75,00 €</td><td class="num"><b>300,00 €</b></td><td class="pt-l"><a class="buy" href="https://alfasoni.com/microfonos-para-locucion-y-broadcast/rode-podmic-68452.html" target="_blank" rel="noopener noreferrer">Compra <svg width="14" height="14" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v7A1.5 1.5 0 0 0 3.5 13h7a1.5 1.5 0 0 0 1.5-1.5V9M8.5 2H13v4.5M13 2 7 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr"> Micròfons (4) a Alfasoni</span></a></td></tr><tr><th scope="row"><span class="pt-n">Peu de micro de sobretaula</span><span class="pt-m">ASP S8BB</span></th><td>Alfasoni</td><td class="num">4</td><td class="num">14,60 €</td><td class="num"><b>58,40 €</b></td><td class="pt-l"><a class="buy" href="https://alfasoni.com/soportes-de-sobremesa/asp-s8bb-44440.html" target="_blank" rel="noopener noreferrer">Compra <svg width="14" height="14" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v7A1.5 1.5 0 0 0 3.5 13h7a1.5 1.5 0 0 0 1.5-1.5V9M8.5 2H13v4.5M13 2 7 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr"> Peu de micro de sobretaula a Alfasoni</span></a></td></tr></tbody><tfoot><tr><th scope="row" colspan="4">Suplement per als 4 micros i els peus</th><td class="num"><b>358,40 €</b></td><td></td></tr></tfoot></table></div>
+    <div class="callout-s"><svg width="18" height="18" viewBox="0 0 15 15" fill="none" aria-hidden="true"><circle cx="7.5" cy="7.5" r="6.5" stroke="currentColor" stroke-width="1.2"/><path d="M7.5 6.5v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="7.5" cy="4.5" r=".85" fill="currentColor"/></svg><div>Els cables XLR, els adaptadors i les targetes SD es poden canviar per equivalents d’altres marques. El que sí és important: <b>cables XLR</b> per als micros, una <b>taula amb gravació a SD</b> i <b>auriculars amb connexió jack</b>.</div></div>
+  </section>
+
+  <section class="bd-sec" aria-labelledby="h-aplica">
+    <div class="card bd-card">
+      <h3 id="h-aplica">Com aplicar-ho al teu centre</h3>
+      <ol class="bd-steps">
+        <li><b>Decideix quantes veus.</b> Nosaltres hem fet quatre micros i quatre auriculars. És una mida còmoda per a una tertúlia.</li>
+        <li><b>Mira què ja tens.</b> Micros, auriculars i cables que ja són a l’escola es poden aprofitar: es resta el seu preu de la llista.</li>
+        <li><b>Compra la resta amb la llista de dalt.</b> Si has de comprar-ho tot, el mínim indispensable és la taula, els micros amb cable XLR i els auriculars. Compra els cables XLR de <b>colors diferents</b>, un per micro.</li>
+        <li><b>Munta el carro</b> amb les tres baldes: taula a dalt, micros al mig, auriculars i regleta a baix. Connecta cada micro amb el seu cable de color i etiqueta els cables.</li>
+        <li><b>Practica abans amb el web.</b> El <a href="index.html#planifica">planificador</a> i el <a href="index.html#manual">manual interactiu</a> t’ensenyen on endollar cada cosa i com ajustar els controls, sense tocar res de veritat.</li>
+        <li><b>Prova el so</b> amb els alumnes i grava un primer programa curt.</li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<dialog id="info-dialog" class="dlg" aria-labelledby="info-title">
+  <h2 id="info-title">Sobre aquest projecte</h2>
+  <p>Aquest web ha estat creat i mantingut per <strong>Francesc Bordonau</strong> (<a href="mailto:info@einesobertes.cat">info@einesobertes.cat</a>) per acompanyar la implementació de les eines de ràdio a les aules de l’Institut Escola Arts de Barcelona.</p>
+  <p>Si vols més informació de com ho hem implementat, no dubtis a contactar amb mi.</p>
+  <div class="dlg-act"><button class="btn-primary" type="button" id="info-close">Tanca</button></div>
+</dialog>
+<script>
+(function () {
+  var d = document.getElementById('info-dialog'), o = document.getElementById('info-open');
+  o.addEventListener('click', function () { d.showModal(); });
+  document.getElementById('info-close').addEventListener('click', function () { d.close(); });
+  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+})();
+</script>
+</body>
+</html>
